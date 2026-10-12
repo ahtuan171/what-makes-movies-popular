@@ -218,3 +218,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Project-specific ----
+# Data files are large and are not committed (see README -> How to run)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+/9616 UNIQUE IMDB.csv
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Editors, OS and tooling
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
