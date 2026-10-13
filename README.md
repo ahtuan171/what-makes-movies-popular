@@ -1,134 +1,143 @@
-# What Makes Movies Popular?
+# Điều gì làm nên một bộ phim nổi tiếng? (What Makes Movies Popular?)
 
-Final project for **CSC17104 – Programming for Data Science**, Faculty of Information Technology, University of Science, VNU-HCM (fit@hcmus).
+Đồ án cuối kỳ môn **CSC17104 – Lập trình cho Khoa học Dữ liệu**, Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (fit@hcmus).
 
-We run a complete, reproducible data science workflow on a public movie dataset: collecting and documenting the data, exploring and cleaning it, formulating questions, and answering them with analysis, visualisation and machine learning. The central theme is **what drives a movie's popularity, audience rating and box-office performance**: genre, budget, language, runtime, release period, production company and more.
+Nhóm thực hiện một quy trình khoa học dữ liệu hoàn chỉnh, có thể tái lập trên một bộ dữ liệu phim công khai: thu thập và ghi chép nguồn dữ liệu, khám phá và làm sạch dữ liệu, đặt câu hỏi, rồi trả lời bằng phân tích, trực quan hoá và học máy. Chủ đề xuyên suốt là **điều gì quyết định độ nổi tiếng, điểm đánh giá của khán giả và doanh thu phòng vé của một bộ phim**: thể loại, ngân sách, ngôn ngữ, thời lượng, giai đoạn phát hành, hãng sản xuất và nhiều yếu tố khác.
 
-Tools: Python, NumPy, pandas, Matplotlib, scikit-learn, Jupyter, Conda, Git & GitHub.
+Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn, JupyterLab, Conda, Git & GitHub.
 
-## Team
+## Nhóm thực hiện
 
-| Student ID | Full name | Role |
+| MSSV | Họ và tên | Vai trò |
 |---|---|---|
-| 24120238 | Phạm Anh Tuấn | Team lead |
-| 24120236 | Bùi Đặng Khả Tuân | Member |
-| 24120164 | Nguyễn Thế Anh | Member |
+| 24120238 | Phạm Anh Tuấn | Nhóm trưởng |
+| 24120236 | Bùi Đặng Khả Tuân | Thành viên |
+| 24120164 | Nguyễn Thế Anh | Thành viên |
 
-### Question ownership and task breakdown
+### Phân công câu hỏi và công việc
 
-The course requires **2 × n questions** (n = 3 members → 6 questions), one owner per question, two questions per member, and at least one question answered with a machine learning model. The questions are not finalised yet; this table will be filled in as the group agrees on them.
+Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Các câu hỏi chưa được chốt; bảng này sẽ được điền khi nhóm thống nhất.
 
-| # | Question | Owner | Type |
+| # | Câu hỏi | Người phụ trách | Loại |
 |---|---|---|---|
-| 1 | _TBD_ | Phạm Anh Tuấn | _TBD_ |
-| 2 | _TBD_ | Phạm Anh Tuấn | _TBD_ |
-| 3 | _TBD_ | Bùi Đặng Khả Tuân | _TBD_ |
-| 4 | _TBD_ | Bùi Đặng Khả Tuân | _TBD_ |
-| 5 | _TBD_ | Nguyễn Thế Anh | _TBD_ |
-| 6 | _TBD_ | Nguyễn Thế Anh | _TBD_ |
+| 1 | _Chưa xác định_ | Phạm Anh Tuấn | _Chưa xác định_ |
+| 2 | _Chưa xác định_ | Phạm Anh Tuấn | _Chưa xác định_ |
+| 3 | _Chưa xác định_ | Bùi Đặng Khả Tuân | _Chưa xác định_ |
+| 4 | _Chưa xác định_ | Bùi Đặng Khả Tuân | _Chưa xác định_ |
+| 5 | _Chưa xác định_ | Nguyễn Thế Anh | _Chưa xác định_ |
+| 6 | _Chưa xác định_ | Nguyễn Thế Anh | _Chưa xác định_ |
 
-## Dataset
+## Dữ liệu
 
-**9500+ Popular Movies TMDB**, published on Kaggle by the account `tushargoel04`.
+**9500+ Popular Movies TMDB**, được đăng trên Kaggle bởi tài khoản `tushargoel04`.
 
-- Kaggle page: https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb
-- Declared origin: TMDB (The Movie Database), https://www.themoviedb.org/
-- License shown on Kaggle: **CC BY-NC-SA 4.0** (non-commercial use only; attribution and ShareAlike apply)
-- Local file: `9616 UNIQUE IMDB.csv` (the name is misleading: the data comes from TMDB, not IMDb, and it holds 9,961 distinct movie ids, not 9,616)
+- Trang Kaggle: https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb
+- Nguồn gốc được khai báo: TMDB (The Movie Database), https://www.themoviedb.org/
+- Giấy phép hiển thị trên Kaggle: **CC BY-NC-SA 4.0** (chỉ dùng phi thương mại; áp dụng yêu cầu ghi nguồn và chia sẻ tương tự)
+- Tệp cục bộ: `9616 UNIQUE IMDB.csv` (tên tệp gây nhầm lẫn: dữ liệu đến từ TMDB chứ không phải IMDb, và có 9.961 `id` phim khác nhau chứ không phải 9.616)
 
-Provenance, licensing caveats and what could not be verified (original author, collection method, collection date) are documented in [DATA_SOURCES.md](DATA_SOURCES.md). In short, the collection method is **not published** by the uploader, so we describe it as "unverified" and do not claim API access or scraping.
+Nguồn gốc, các lưu ý về giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](DATA_SOURCES.md). Tóm lại, người đăng **không công bố** phương pháp thu thập, vì vậy nhóm mô tả là **chưa xác minh** và không khẳng định việc dùng API hay cào dữ liệu.
 
-### Shape and structure
+### Lý do chọn bộ dữ liệu
 
-- **83,739 rows × 14 columns**, covering **9,961 distinct movies** (`id`), released between **1920 and 2023**.
-- The file is in **long format**: for almost every movie (9,942 of 9,961) there is one row per *(genre, production company)* combination. 8,122 movies have more than one genre, so a movie appears up to 105 times with every other column repeated. Analyses must deduplicate to one row per movie, or aggregate deliberately, before computing any statistic.
-- 61 rows are exact duplicates of another row.
+Bản đầy đủ nằm ở mục 0 của [notebooks/01_collection_exploration.ipynb](notebooks/01_collection_exploration.ipynb); khi sửa ở đâu thì sửa cả hai nơi.
 
-| Column | Description |
+1. Chủ đề phim ảnh gần gũi, ai cũng có trải nghiệm riêng nên câu hỏi và kết quả dễ trình bày và dễ kiểm chứng bằng trực giác. Bộ dữ liệu có cả biến định lượng (`budget`, `revenue`, `runtime`, `vote_average`, `popularity`), biến phân loại (`genres`, `original_language`, `production_companies`) và biến thời gian (`release_date`, 1920–2023), đủ để đặt 6 câu hỏi ở nhiều góc độ, trong đó có một câu dùng học máy.
+2. Dữ liệu thô: số 0 dùng thay cho giá trị thiếu, dạng long format lặp phim nhiều lần, chuỗi giữ chỗ như `Not provided`. Điều này phù hợp yêu cầu và buộc nhóm phải ghi lại từng quyết định tiền xử lý.
+3. Kết quả có ý nghĩa thực tế: nhà sản xuất, hãng phát hành và nền tảng streaming quan tâm yếu tố nào đi cùng với độ nổi tiếng, điểm đánh giá và doanh thu.
+4. Quy mô phù hợp (83.739 dòng, 9.961 phim, 14 cột) và giấy phép cho phép dùng trong học tập.
+
+### Kích thước và cấu trúc
+
+- **83.739 dòng × 14 cột**, gồm **9.961 phim khác nhau** (`id`), phát hành từ năm **1920 đến 2023**.
+- Tệp ở dạng **long format**: với hầu hết các phim (9.942 trên 9.961) có một dòng cho mỗi tổ hợp *(thể loại, hãng sản xuất)*. 8.122 phim có nhiều hơn một thể loại, nên một phim có thể xuất hiện tới 105 lần với các cột còn lại bị lặp lại. Cần loại trùng về một dòng mỗi phim, hoặc gộp có chủ đích, trước khi tính bất kỳ thống kê nào.
+- 61 dòng trùng khớp hoàn toàn với một dòng khác.
+
+| Cột | Mô tả |
 |---|---|
-| `id` | TMDB movie id |
-| `title` | Movie title |
-| `release_date` | Release date and time, format `dd-mm-YYYY HH:MM` |
-| `genres` | A single genre label per row (e.g. Drama, Action, Comedy) |
-| `original_language` | Original language, as a name (e.g. English, Japanese) |
-| `vote_average` | Mean audience rating, 0–10 |
-| `vote_count` | Number of votes behind `vote_average` |
-| `popularity` | TMDB popularity score (a snapshot, not a stable measure) |
-| `overview` | Plot summary (free text) |
-| `budget` | Production budget in USD |
-| `production_companies` | A single production company per row |
-| `revenue` | Box-office revenue in USD |
-| `runtime` | Duration in minutes |
-| `tagline` | Marketing tagline (free text) |
+| `id` | Mã phim trên TMDB |
+| `title` | Tên phim |
+| `release_date` | Ngày và giờ phát hành, định dạng `dd-mm-YYYY HH:MM` |
+| `genres` | Một nhãn thể loại mỗi dòng (ví dụ: Drama, Action, Comedy) |
+| `original_language` | Ngôn ngữ gốc, dưới dạng tên (ví dụ: English, Japanese) |
+| `vote_average` | Điểm đánh giá trung bình của khán giả, từ 0–10 |
+| `vote_count` | Số lượt bình chọn làm nên `vote_average` |
+| `popularity` | Điểm độ nổi tiếng của TMDB (chỉ là ảnh chụp tại một thời điểm, không phải thước đo ổn định) |
+| `overview` | Tóm tắt nội dung (văn bản tự do) |
+| `budget` | Ngân sách sản xuất, tính bằng USD |
+| `production_companies` | Một hãng sản xuất mỗi dòng |
+| `revenue` | Doanh thu phòng vé, tính bằng USD |
+| `runtime` | Thời lượng, tính bằng phút |
+| `tagline` | Khẩu hiệu quảng bá (văn bản tự do) |
 
-### Known data quality issues
+### Các vấn đề chất lượng dữ liệu đã biết
 
-Found in a first inspection; the full treatment belongs in `notebooks/01_collection_exploration.ipynb`.
+Được phát hiện trong lần kiểm tra đầu tiên; phần xử lý đầy đủ nằm trong `notebooks/01_collection_exploration.ipynb`.
 
-- **Zero used as "missing"**: of the 9,961 movies, 4,828 have `budget = 0`, 4,537 have `revenue = 0` and 147 have `runtime = 0`. These are unknown values, not real zeros, and must be handled explicitly rather than averaged in. Money columns span a very wide range (revenue up to about 2.9 billion USD), so they are heavily right-skewed.
-- **Rating without votes**: 212 movies have `vote_count = 0`, and 214 have `vote_average = 0`, so their rating carries no information.
-- **Text placeholders instead of empty cells**: `overview` contains `Not provided` and `tagline` contains `No Tagline` (17,261 rows).
-- **Language skew**: English dominates (7,201 of 9,961 movies), followed by Japanese (716), Korean (394), Spanish (355) and French (298).
-- **Popularity is a snapshot**: the minimum `popularity` is about 7.4, which reflects how the "popular" list was selected, so the data is not a random sample of all films.
-- **Scope**: the Kaggle description mentions TV shows as well as movies; the scope we use will be stated from the actual file.
+- **Số 0 được dùng để biểu thị dữ liệu thiếu**: trong 9.961 phim, 4.828 phim có `budget = 0`, 4.537 phim có `revenue = 0` và 147 phim có `runtime = 0`. Đây là các giá trị chưa biết chứ không phải số 0 thật, và phải được xử lý rõ ràng thay vì đưa vào tính trung bình. Các cột tiền tệ trải trên khoảng giá trị rất rộng (doanh thu lên tới khoảng 2,9 tỷ USD), nên bị lệch phải mạnh.
+- **Có điểm đánh giá nhưng không có lượt bình chọn**: 212 phim có `vote_count = 0`, và 214 phim có `vote_average = 0`, nên điểm đánh giá của các phim này không mang thông tin.
+- **Chuỗi giữ chỗ thay vì ô trống**: `overview` chứa `Not provided` và `tagline` chứa `No Tagline` (17.261 dòng).
+- **Lệch về ngôn ngữ**: tiếng Anh chiếm ưu thế (7.201 trên 9.961 phim), tiếp theo là tiếng Nhật (716), tiếng Hàn (394), tiếng Tây Ban Nha (355) và tiếng Pháp (298).
+- **Độ nổi tiếng chỉ là tại một thời điểm**: giá trị `popularity` nhỏ nhất vào khoảng 7,4, phản ánh cách chọn ra danh sách "phim nổi tiếng", nên dữ liệu không phải là mẫu ngẫu nhiên của mọi bộ phim.
+- **Phạm vi**: mô tả trên Kaggle có nhắc tới cả chương trình truyền hình lẫn phim; phạm vi nhóm sử dụng sẽ được nêu dựa trên tệp dữ liệu thực tế.
 
-### Related public work
+## Câu hỏi
 
-According to the check recorded in [DATA_SOURCES.md](DATA_SOURCES.md) (2026-10-12), the Kaggle page lists **0 public notebooks** for this dataset. We will re-check before submission, and any notebook we find that touches our questions will be listed here with an explanation of how ours differ.
+_Sẽ được hoàn thành sau khi thống nhất sáu câu hỏi._ Trong đó nêu rõ câu hỏi, động cơ (đối tượng nào và nó hỗ trợ quyết định nào), cùng các tiêu chí mà câu hỏi đáp ứng (kết hợp dữ liệu, định hình lại dữ liệu và yếu tố thời gian, biến dẫn xuất, kiểm soát biến gây nhiễu, định lượng độ bất định, kiểm tra độ vững). Ít nhất một câu sẽ là câu hỏi học máy với cách chia dữ liệu theo thời gian hoặc theo nhóm, một mô hình cơ sở đơn giản (baseline), hai mô hình trở lên trong `Pipeline` của scikit-learn, kiểm định chéo chỉ trên tập huấn luyện, phân tích lỗi và diễn giải mô hình.
 
-## Questions
+## Kết quả chính
 
-_To be completed once the six questions are agreed._ Each question will state the question itself, its motivation (who cares and which decision it informs), and which depth criteria it covers (combining data, reshaping and time, derived variables, controlling for a confounder, quantifying uncertainty, robustness check). At least one will be a machine learning question with a time- or group-aware split, a trivial baseline, two or more models inside a scikit-learn `Pipeline`, cross-validation on the training set only, error analysis and model interpretation.
+_Sẽ được hoàn thành sau khi phân tích._
 
-## Key findings
+## Cấu trúc kho mã nguồn
 
-_To be completed after the analysis._
-
-## Repository structure
-
-Target layout (follows the course requirements; items marked with ⏳ are not created yet):
+Cấu trúc thư mục (theo yêu cầu của môn học; các mục đánh dấu ⏳ chưa hoàn thành: còn để trống hoặc chưa được tạo):
 
 ```
 what-makes-movies-popular/
 ├── README.md
-├── DATA_SOURCES.md              # dataset provenance, license and caveats
-├── Project-Description.pdf      # course assignment brief
+├── DATA_SOURCES.md              # nguồn gốc, giấy phép và lưu ý về dữ liệu
+├── Project-Description.pdf      # đề bài của môn học
 ├── LICENSE
-├── environment.yml              # ⏳ Conda environment
-├── LLM_USAGE.md                 # ⏳ record of LLM tool usage
+├── environment.yml              # môi trường Conda `movie_ds-env`
+├── 00_environment_smoke_test.ipynb   # kiểm tra môi trường (smoke test)
+├── LLM_USAGE.md                 # ⏳ ghi chép việc sử dụng công cụ LLM
 ├── data/
-│   ├── raw/                     # ⏳ original CSV (not committed)
-│   └── processed/               # ⏳ cleaned data (not committed)
-├── src/                         # ⏳ reusable Python modules
+│   ├── raw/                     # tệp CSV gốc (không commit)
+│   └── processed/               # dữ liệu đã làm sạch (không commit)
+├── src/                         # các module Python tái sử dụng
 ├── notebooks/
-│   ├── 01_collection_exploration.ipynb   # ⏳
+│   ├── 01_collection_exploration.ipynb
 │   ├── 02_analysis.ipynb                 # ⏳
 │   └── 03_ml_question.ipynb              # ⏳
-└── slides.pdf                   # ⏳
+└── slides.pdf                   # ⏳ chưa được tạo
 ```
 
-## How to run
+## Cách chạy
 
-> The environment file and notebooks are not in the repository yet; these steps describe the intended workflow and will be confirmed when they are added.
-
-1. **Clone the repository**
+1. **Clone kho mã nguồn**
    ```bash
    git clone https://github.com/ahtuan171/what-makes-movies-popular.git
    cd what-makes-movies-popular
    ```
-2. **Create the environment**
+2. **Tạo và kích hoạt môi trường** (tên môi trường là `movie_ds-env`, gồm Python 3.15.0, JupyterLab, IPyKernel, NumPy, pandas, SciPy, scikit-learn, Matplotlib và Seaborn với phiên bản cố định trong `environment.yml`)
    ```bash
    conda env create -f environment.yml
-   conda activate what-makes-movies-popular
+   conda activate movie_ds-env
    ```
-3. **Download the data.** Data files are large and are *not* committed (see `.gitignore`). Download the CSV from the [Kaggle page](https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb) and place it in `data/raw/`.
-4. **Run the notebooks in order** (`jupyter lab`): `01_collection_exploration` → `02_analysis` → `03_ml_question`.
+3. **Đăng ký kernel** (chỉ cần nếu JupyterLab chưa hiện kernel của môi trường)
+   ```bash
+   python -m ipykernel install --user --name movie_ds-env --display-name "Python (movie_ds-env)"
+   ```
+4. **Kiểm tra môi trường.** Chạy `jupyter lab`, mở `00_environment_smoke_test.ipynb`, chọn kernel thuộc `movie_ds-env` rồi chọn **Kernel → Restart Kernel and Run All Cells**. Cả 9 mục phải có `✅ PASS` và không có `⚠️`. Nếu sửa phiên bản trong `environment.yml`, nhớ cập nhật phiên bản mong đợi trong notebook này.
+5. **Tải dữ liệu.** Các tệp dữ liệu lớn và *không* được commit (xem `.gitignore`). Tải tệp CSV từ [trang Kaggle](https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb) và đặt vào `data/raw/` (tên tệp: `9616 UNIQUE IMDB.csv`).
+6. **Chạy các notebook theo thứ tự** trong `notebooks/`: `01_collection_exploration` → `02_analysis` → `03_ml_question`.
 
-## Academic integrity and use of LLMs
+## Liêm chính học thuật và việc sử dụng LLM
 
-LLM tools may be used only as a tutor (explaining concepts, errors and library functions), not to write the analysis. Each significant use is recorded in `LLM_USAGE.md`. Every member must be able to explain every line of the submission.
+Công cụ LLM chỉ được dùng như một người hướng dẫn (giải thích khái niệm, lỗi và các hàm thư viện), không dùng để viết phần phân tích. Mỗi lần sử dụng đáng kể đều được ghi lại trong `LLM_USAGE.md`. Mọi thành viên phải có khả năng giải thích từng dòng của bài nộp.
 
-## License and attribution
+## Giấy phép và ghi nguồn
 
-- Project code and documents: [MIT License](LICENSE).
-- Data: © its original creators. The dataset is shown on Kaggle under CC BY-NC-SA 4.0 and is declared to come from TMDB; it is used here for non-commercial, educational purposes only. This product uses the TMDB data declared by the dataset's uploader but is not endorsed or certified by TMDB. See [DATA_SOURCES.md](DATA_SOURCES.md) for details and caveats.
+- Mã nguồn và tài liệu của dự án: [Giấy phép MIT](LICENSE).
+- Dữ liệu: © những người tạo ra nó. Bộ dữ liệu được hiển thị trên Kaggle theo giấy phép CC BY-NC-SA 4.0 và được khai báo là đến từ TMDB; nhóm chỉ dùng cho mục đích giáo dục, phi thương mại. Sản phẩm này sử dụng dữ liệu TMDB do người đăng bộ dữ liệu khai báo nhưng không được TMDB bảo trợ hay chứng nhận. Xem [DATA_SOURCES.md](DATA_SOURCES.md) để biết chi tiết và các lưu ý.
