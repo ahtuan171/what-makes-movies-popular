@@ -1,0 +1,28 @@
+# CSC17104 - Programming for Data Science
+# Movie TMDB dataset project
+
+name: movie_ds-env
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Core tools
+  - python=3.15.0
+
+  # Jupyter Notebook
+  - jupyterlab=4.6.4
+  - ipykernel=7.4.0
+
+  # Data science core
+  - numpy=2.5.4
+  - pandas=3.0.6
+  - scipy=1.18.1
+
+  # Machine learning
+  - scikit-learn=1.9.1
+
+  # Visualization
+  - matplotlib=3.11.2
+  - seaborn=0.13.2
