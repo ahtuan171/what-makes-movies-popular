@@ -83,6 +83,9 @@ Bản đầy đủ nằm ở mục 0 của [notebooks/01_collection_exploration.
 
 ## Câu hỏi
 
+1. **Trong các phim có ngân sách và doanh thu được ghi nhận, mối liên hệ giữa ngân sách và doanh thu khác nhau thế nào theo thể loại và giai đoạn phát hành?** 
+2. **Thời lượng liên hệ thế nào với điểm khán giả trong từng thể loại và giai đoạn phát hành khi xét số lượt bình chọn?** 
+
 _Sẽ được hoàn thành sau khi thống nhất sáu câu hỏi._ Trong đó nêu rõ câu hỏi, động cơ (đối tượng nào và nó hỗ trợ quyết định nào), cùng các tiêu chí mà câu hỏi đáp ứng (kết hợp dữ liệu, định hình lại dữ liệu và yếu tố thời gian, biến dẫn xuất, kiểm soát biến gây nhiễu, định lượng độ bất định, kiểm tra độ vững). Ít nhất một câu sẽ là câu hỏi học máy với cách chia dữ liệu theo thời gian hoặc theo nhóm, một mô hình cơ sở đơn giản (baseline), hai mô hình trở lên trong `Pipeline` của scikit-learn, kiểm định chéo chỉ trên tập huấn luyện, phân tích lỗi và diễn giải mô hình.
 
 ## Kết quả chính
@@ -131,7 +134,16 @@ what-makes-movies-popular/
    ```
 4. **Kiểm tra môi trường.** Chạy `jupyter lab`, mở `00_environment_smoke_test.ipynb`, chọn kernel thuộc `movie_ds-env` rồi chọn **Kernel → Restart Kernel and Run All Cells**. Cả 9 mục phải có `✅ PASS` và không có `⚠️`. Nếu sửa phiên bản trong `environment.yml`, nhớ cập nhật phiên bản mong đợi trong notebook này.
 5. **Tải dữ liệu.** Các tệp dữ liệu lớn và *không* được commit (xem `.gitignore`). Tải tệp CSV từ [trang Kaggle](https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb) và đặt vào `data/raw/` (tên tệp: `9616 UNIQUE IMDB.csv`).
-6. **Chạy các notebook theo thứ tự** trong `notebooks/`: `01_collection_exploration` → `02_analysis` → `03_ml_question`.
+6. **Sinh dữ liệu đã làm sạch.** Sau khi kích hoạt môi trường và tải CSV, chạy từ thư mục repo:
+   ```bash
+   python src/cleaning.py
+   ```
+   Lệnh tái tạo ba tệp trong `data/processed/`:
+   - `movies.csv`: một dòng mỗi phim, kiểm tra đủ **9.961 ID duy nhất**. Hai cột `genres` và `production_companies` là danh sách không trùng được lưu bằng chuỗi JSON; Danh sách rỗng nghĩa là không có nhãn được ghi nhận.
+   - `movies_long.csv`: giữ các tổ hợp thể loại/hãng sản xuất có trong dữ liệu gốc sau khi bỏ **61 dòng trùng hoàn toàn**, còn **83.678 dòng**;
+   - `cleaning_report.json`: số dòng đầu vào/đầu ra, số dòng trùng và số giá trị thiếu theo cột ở cấp phim.
+   
+7. **Chạy các notebook theo thứ tự** trong `notebooks/`: `01_collection_exploration` → `02_analysis` → `03_ml_question`.
 
 ## Liêm chính học thuật và việc sử dụng LLM
 
