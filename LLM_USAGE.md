@@ -11,3 +11,5 @@ Các số liệu và kết luận EDA cần được đối chiếu với output
 ## Khung Notebook 02 cho Q2 và Q4
 
 LLM hỗ trợ tạo bố cục ban đầu cho `notebooks/02_analysis_Q2_Q4.ipynb`, dựa trên cách tổ chức notebook Q1/Q3 và yêu cầu của issue #13. Nội dung mới chỉ gồm câu hỏi dẫn hướng, các mục cần hoàn thiện và ô code trống; nhóm tự viết code, thực hiện phân tích và xác minh kết luận.
+
+Sau khi nhóm bổ sung Q4, LLM rà soát heading, cách mô tả phạm vi phân tích và lỗi kiểm tra đường dẫn dữ liệu `data/processed/movies.csv`. Nhóm cần kiểm tra lại các con số và diễn giải trước khi nộp bài.
