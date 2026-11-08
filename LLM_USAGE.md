@@ -1,17 +1,28 @@
-# Sử dụng LLM trong quá trình EDA
+# LLM Usage Documentation
 
-Nhóm dùng LLM để hỗ trợ rà soát và diễn đạt nội dung trong `notebooks/01_collection_exploration.ipynb`:
+Dự án sử dụng ChatGPT để hỗ trợ học tập, giải thích phương pháp và rà soát kết quả trong quá trình thực hiện đồ án CSC17104 – Lập trình cho Khoa học Dữ liệu.
 
-- Làm rõ cách đọc các kết quả EDA, nhất là khác biệt giữa số dòng và số phim duy nhất, số 0 và giá trị thiếu, cùng giới hạn khi diễn giải tương quan.
-- Rà soát các nhận xét in ra từ ô code để tránh kết luận nhân quả khi dữ liệu chỉ cho thấy mối liên hệ; sửa lỗi trình bày khi hai câu nhận xét bị dính vào nhau.
-- Kiểm tra cấu trúc JSON của notebook và cú pháp các ô code sau khi chỉnh sửa.
+## 1. Notebook 01 — Data Exploration
 
-Các số liệu và kết luận EDA cần được đối chiếu với output từ dữ liệu của nhóm. LLM chỉ hỗ trợ biên tập và kiểm tra, không thay thế việc chạy notebook và xác minh kết quả.
+- Hỗ trợ rà soát cách diễn giải EDA, phân biệt dữ liệu thô và dữ liệu ở cấp phim.
+- Giải thích các vấn đề về missing values, duplicate records, correlation và giới hạn của dữ liệu.
+- Gợi ý cải thiện Markdown, cấu trúc notebook và kiểm tra cú pháp code.
 
-## Khung Notebook 02 cho Q2 và Q4
+## 2. Notebook 02 — Q4: Runtime & Ratings
 
-LLM hỗ trợ tạo bố cục ban đầu cho `notebooks/02_analysis_Q2_Q4.ipynb`, dựa trên cách tổ chức notebook Q1/Q3 và yêu cầu của issue #13. Nội dung mới chỉ gồm câu hỏi dẫn hướng, các mục cần hoàn thiện và ô code trống; nhóm tự viết code, thực hiện phân tích và xác minh kết luận.
+- Hướng dẫn triển khai các phương pháp thống kê như Pearson, Spearman, Bootstrap Confidence Interval và phân tích hồi quy điều chỉnh.
+- Hỗ trợ rà soát code, biểu đồ, kết quả thống kê và cách diễn giải, tránh suy luận quan hệ nhân quả từ dữ liệu quan sát.
 
-Sau khi nhóm bổ sung Q4, LLM rà soát heading, cách mô tả phạm vi phân tích và lỗi kiểm tra đường dẫn dữ liệu `data/processed/movies.csv`. Nhóm cần kiểm tra lại các con số và diễn giải trước khi nộp bài.
+## 3. Notebook 02 — Q2: ML Research
 
-Theo góp ý rà soát Q4, LLM hỗ trợ thêm kiểm tra độ nhạy với phim dưới 40/60 phút, hồi quy mô tả điều chỉnh đồng thời thể loại, thập niên và số phiếu, chỉnh trục biểu đồ ngưỡng phiếu, và cập nhật mục 1.7 từ kết quả chạy lại. Nhóm cần tự đánh giá giả định mô hình trước khi dùng kết luận.
+- Hướng dẫn khám phá biến mục tiêu `popularity`, lựa chọn đặc trưng và nhận diện nguy cơ data leakage.
+- Gợi ý chiến lược chia dữ liệu, baseline, mô hình và thước đo đánh giá.
+- Hỗ trợ xây dựng tài liệu thiết kế `docs/Q2_ML_DESIGN.md` để chuẩn bị triển khai Notebook 03.
+
+## 4. Verification & Responsibility
+
+LLM được sử dụng như công cụ hỗ trợ, không thay thế quá trình phân tích và đánh giá của nhóm.
+
+Nhóm chịu trách nhiệm kiểm tra code, chạy notebook trên dữ liệu thực tế, xác minh kết quả và giải thích các quyết định kỹ thuật. Những nội dung do LLM đề xuất chỉ được sử dụng sau khi được nhóm xem xét và điều chỉnh phù hợp.
+
+Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả thực nghiệm, không dựa vào nhận định chưa được kiểm chứng của LLM.
