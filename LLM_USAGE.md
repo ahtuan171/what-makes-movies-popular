@@ -7,3 +7,7 @@ Nhóm dùng LLM để hỗ trợ rà soát và diễn đạt nội dung trong `n
 - Kiểm tra cấu trúc JSON của notebook và cú pháp các ô code sau khi chỉnh sửa.
 
 Các số liệu và kết luận EDA cần được đối chiếu với output từ dữ liệu của nhóm. LLM chỉ hỗ trợ biên tập và kiểm tra, không thay thế việc chạy notebook và xác minh kết quả.
+
+## Khung Notebook 02 cho Q2 và Q4
+
+LLM hỗ trợ tạo bố cục ban đầu cho `notebooks/02_analysis_Q2_Q4.ipynb`, dựa trên cách tổ chức notebook Q1/Q3 và yêu cầu của issue #13. Nội dung mới chỉ gồm câu hỏi dẫn hướng, các mục cần hoàn thiện và ô code trống; nhóm tự viết code, thực hiện phân tích và xác minh kết luận.
