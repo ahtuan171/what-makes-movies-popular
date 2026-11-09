@@ -6,24 +6,31 @@ Tuân thủ quy định liêm chính học thuật của môn học **CSC17104 �
 
 ## 1. Phân tích Chuyên sâu Câu hỏi 3 và Câu hỏi 1 (Q3 & Q1)
 
-* **Thời điểm:** 05/11/2026
+* **Thời điểm:** 05/11/2026 – 09/11/2026
 * **Nhánh thực hiện:** `feat/q3-q1-finances`
 * **Công cụ sử dụng:** Antigravity AI Coding Assistant (Gemini 3.8 Flash High)
-* **Người thực hiện:** Nhóm thực hiện đồ án (Bùi Đặng Khả Tuân phụ trách Q3, Phạm Anh Tuấn phụ trách Q1)
+* **Người thực hiện:** Bùi Đặng Khả Tuân (phụ trách cả Q1 và Q3 theo phân công tại Issue #14)
 
 ### Mục đích & Yêu cầu đưa ra (Prompt / Query):
 1. Phân tích chi tiết yêu cầu của nhiệm vụ nghiên cứu Q3 (Financial Missingness & Sample Selection Bias) và Q1 (Budget & Revenue Relationships, Multi-label Genres, Approximate ROI).
 2. Hướng dẫn thiết kế cấu trúc luồng phân tích chuẩn khoa học dữ liệu để trả lời hai câu hỏi trên tệp `data/processed/movies.csv`.
 3. Giải thích công thức tính khoảng tin cậy tỷ lệ Wilson Score cho tỷ lệ bao phủ dữ liệu tài chính (Q3) và thuật toán Bootstrap Confidence Interval cho trung vị Approximate ROI theo từng thể loại (Q1).
-4. Phân biệt rõ sự khác nhau giữa **Approximate ROI** và **Lợi nhuận ròng (Net Profit)** trong kinh tế điện ảnh (tỷ lệ ăn chia rạp chiếu, chi phí P&A, quy tắc hòa vốn 2.0x–2.5x của Hollywood).
+4. Phân biệt rõ sự khác nhau giữa **Approximate ROI** và **Lợi nhuận ròng (Net Profit)** trong kinh tế điện ảnh (tỷ lệ ăn chia rạp chiếu, chi phí P&A, quy tắc hòa vốn tham khảo 2.0x–2.5x của Hollywood).
 5. Hỗ trợ cú pháp Matplotlib/Seaborn để xây dựng biểu đồ ma trận nhiệt (Heatmap), biểu đồ chuyển dịch cơ cấu mẫu (Diverging bar chart), biểu đồ tương quan log-scale và biểu đồ thanh sai số Forest Plot.
+6. **Hoàn thiện theo phản hồi review PR:**
+   - Đồng bộ thống nhất toàn bộ số liệu giữa output code và văn bản markdown (Median popularity 19,10 vs 16,39; số cặp phim – thể loại là 12.361).
+   - Diễn đạt lại cẩn trọng về cơ chế dữ liệu thiếu: Bác bỏ giả thuyết MCAR, chỉ ra mối liên hệ với các biến quan sát được (MAR) và nêu MNAR như giả thuyết ngành chứ không khẳng định tuyệt đối.
+   - Bổ sung phân tích phân tầng (Stratified Analysis theo phân khúc ngân sách) và mô hình hồi quy đa biến OLS kiểm soát đồng thời các biến gây nhiễu (D4: Confounders).
+   - Làm dịu và diễn giải thận trọng về quy tắc hòa vốn 2.0x–2.5x (chỉ là heuristic tham khảo, không bảo đảm hòa vốn kế toán).
 
-### Cách thức nhóm tiếp thu, kiểm chứng và tùy biến (How it was evaluated and used):
+### Cách thức tiếp thu, kiểm chứng và tùy biến (How it was evaluated and used):
 * **Kiểm tra tính đúng đắn toán học & thống kê:**
-  - Nhóm tự kiểm tra lại công thức Wilson Score Interval và thuật toán Bootstrap 1.000 mẫu lặp ngẫu nhiên thông qua hàm thư viện `scipy.stats` và `numpy.random.default_rng(42)`, đảm bảo không bị rò rỉ hay bias.
+  - Tự kiểm tra lại công thức Wilson Score Interval và thuật toán Bootstrap 1.000 mẫu lặp ngẫu nhiên thông qua hàm thư viện `scipy.stats` và `numpy.random.default_rng(42)`, đảm bảo không bị rò rỉ hay bias.
   - Tự kiểm chứng tính toàn vẹn của dữ liệu: $9.961$ phim ban đầu $\rightarrow$ $4.487$ phim có đủ `budget` và `revenue` hợp lệ.
 * **Xử lý thể loại đa nhãn (Multi-label genres):**
-  - Nhóm đã tự kiểm tra cơ chế giải mã chuỗi JSON và áp dụng `explode()` trong pandas, xác nhận tổng số cặp (phim - thể loại) là $12.391$ dòng và ghi chú rõ ràng cảnh báo không cộng gộp số lượng giữa các thể loại.
+  - Tự kiểm tra cơ chế giải mã chuỗi JSON và áp dụng `explode()` trong pandas, xác nhận tổng số cặp (phim - thể loại) sau khi loại bỏ chuỗi rỗng là **$12.361$ dòng** và ghi chú rõ ràng cảnh báo không cộng gộp số lượng giữa các thể loại.
+* **Kiểm soát biến gây nhiễu (Confounders):**
+  - Tự thiết kế phân tầng ngân sách 3 mức ($< \$15\text{M}$, $\$15\text{M} - \$50\text{M}$, $> \$50\text{M}$) và mô hình OLS để làm rõ bức tranh thực tế về tỷ suất sinh lời của từng thể loại.
 * **Đảm bảo tính độc lập và liêm chính:**
-  - Toàn bộ kết luận phân tích, nhận định kinh tế và giải thích nguyên nhân dữ liệu khuyết thiếu (MNAR, đại dịch COVID-19, phát hành streaming) đều do nhóm tự phân tích dựa trên kết quả số liệu thực tế được tính toán.
+  - Toàn bộ kết luận phân tích, nhận định kinh tế và giải thích nguyên nhân dữ liệu khuyết thiếu đều được phân tích dựa trên kết quả số liệu thực tế được tính toán.
   - Tất cả mã nguồn đều chạy cục bộ, có thể tái lập 100% trong môi trường Conda `movie_ds-env` của đồ án.
