@@ -4,7 +4,19 @@ Tuân thủ quy định liêm chính học thuật của môn học **CSC17104 �
 
 ---
 
-## 1. Phân tích Chuyên sâu Câu hỏi 3 và Câu hỏi 1 (Q3 & Q1)
+## 1. Sử dụng LLM trong quá trình EDA (Khám phá dữ liệu)
+
+Nhóm dùng LLM để hỗ trợ rà soát và diễn đạt nội dung trong `notebooks/01_collection_exploration.ipynb`:
+
+- Làm rõ cách đọc các kết quả EDA, nhất là khác biệt giữa số dòng và số phim duy nhất, số 0 và giá trị thiếu, cùng giới hạn khi diễn giải tương quan.
+- Rà soát các nhận xét in ra từ ô code để tránh kết luận nhân quả khi dữ liệu chỉ cho thấy mối liên hệ; sửa lỗi trình bày khi hai câu nhận xét bị dính vào nhau.
+- Kiểm tra cấu trúc JSON của notebook và cú pháp các ô code sau khi chỉnh sửa.
+
+Các số liệu và kết luận EDA cần được đối chiếu với output từ dữ liệu của nhóm. LLM chỉ hỗ trợ biên tập và kiểm tra, không thay thế việc chạy notebook và xác minh kết quả.
+
+---
+
+## 2. Phân tích Chuyên sâu Câu hỏi 3 và Câu hỏi 1 (Q3 & Q1)
 
 * **Thời điểm:** 05/11/2026 – 09/11/2026
 * **Nhánh thực hiện:** `feat/q3-q1-finances`
