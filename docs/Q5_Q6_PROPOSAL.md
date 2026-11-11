@@ -22,17 +22,16 @@ thay vì chỉ so sánh trung bình thô giữa các ngôn ngữ.
 - `vote_count`: số lượt bình chọn và điều kiện lọc độ tin cậy.
 - `release_date`: tạo năm và thập niên phát hành.
 
-### Tập mẫu và quy tắc lọc
+### Tập mẫu và quy tắc lọc đã thực hiện
 
 - Bắt đầu từ `data/processed/movies.csv`, một dòng cho mỗi phim.
-- Loại phim không có lượt bình chọn (`vote_count = 0`).
+- Mẫu chính yêu cầu `vote_count >= 20`.
 - Kiểm tra riêng phim có `vote_average = 0` nhưng vẫn có lượt bình chọn.
-- Chỉ so sánh các ngôn ngữ có đủ quan sát; ngưỡng dự kiến là `n >= 50`
-  và sẽ được chốt sau khi xem phân bố thực tế.
+- Chỉ so sánh các ngôn ngữ có ít nhất 50 phim trong mẫu chính.
 - Không tự động gộp các nhãn như `cn` và `Chinese` khi chưa xác minh ý nghĩa.
 - Báo số phim trước và sau từng bước lọc.
 
-### Phương pháp phân tích
+### Phương pháp đã thực hiện
 
 - Thống kê cỡ mẫu, trung bình, trung vị và IQR của `vote_average` theo ngôn
   ngữ; đồng thời mô tả phân bố `vote_count`.
@@ -42,13 +41,17 @@ thay vì chỉ so sánh trung bình thô giữa các ngôn ngữ.
   p-value.
 - So sánh trong từng thập niên có đủ quan sát để kiểm tra ảnh hưởng của
   giai đoạn phát hành.
+- Với mỗi cặp ngôn ngữ–thập niên đủ ít nhất 20 phim ở cả nhóm đang xét và
+  English, tính chênh lệch trung vị và bootstrap CI 95%.
+- Trình bày 9 CI gộp so với English ở mức khám phá vì chưa điều chỉnh cho
+  multiple comparisons.
 
-### Biểu đồ dự kiến
+### Biểu đồ đã thực hiện
 
 1. Boxplot hoặc violin plot `vote_average` theo ngôn ngữ, kèm cỡ mẫu.
 2. Heatmap hoặc point plot trung vị `vote_average` theo ngôn ngữ và thập
    niên.
-3. Nếu dữ liệu phù hợp, point/forest plot chênh lệch trung vị kèm CI 95%.
+3. Forest plot chênh lệch trung vị so với English kèm CI 95%.
 
 ### Kiểm tra độ vững và giới hạn
 
@@ -59,6 +62,21 @@ thay vì chỉ so sánh trung bình thô giữa các ngôn ngữ.
   ngôn ngữ làm cho phim được đánh giá cao hoặc thấp hơn.
 - Khác biệt còn có thể liên quan đến thể loại, thị trường phát hành, nhóm
   khán giả và các yếu tố chưa được quan sát.
+- `Chinese` và `cn` được giữ riêng vì dataset không đủ thông tin để xác
+  nhận đây là hai ngôn ngữ hay hai cách mã hóa không nhất quán.
+
+### Kết quả chính sau phân tích
+
+- Mẫu chính còn 8.615 phim thuộc 10 nhãn ngôn ngữ. Kruskal–Wallis có
+  p-value rất nhỏ nhưng epsilon² = 0,0476, cho thấy hiệu ứng tổng thể khiêm
+  tốn; kiểm định không xác định mọi cặp ngôn ngữ khác nhau.
+- Có 23 phép so sánh với English đủ cỡ mẫu trong 6 thập niên. Japanese có
+  chênh lệch dương trong 5/5 thập niên đủ mẫu; Korean trong 3/3, nhưng các
+  CI chưa điều chỉnh multiple comparisons nên chỉ mang tính khám phá.
+- Kết quả nhạy với ngưỡng phiếu: Korean đổi từ -0,10 điểm ở mẫu
+  `vote_count > 0` thành +0,70 ở mẫu `>= 20`. Ngưỡng `>= 20` chỉ giữ
+  45,33% phim Korean so với 97,08% phim English, nên đây là thay đổi thành
+  phần mẫu chứ không phải bằng chứng về nguyên nhân.
 
 ## Q6 — Số lượng thể loại và mức độ phổ biến
 
@@ -82,18 +100,18 @@ mô tả mối liên hệ giữa độ đa dạng thể loại và mức độ �
 - `popularity`: mức độ phổ biến được TMDB ghi nhận.
 - `release_date`: tạo năm và thập niên phát hành.
 
-### Tập mẫu và quy tắc lọc
+### Tập mẫu và quy tắc lọc đã thực hiện
 
 - Bắt đầu từ `data/processed/movies.csv`, một dòng cho mỗi phim.
 - Giải mã `genres` từ chuỗi JSON và loại placeholder `Unspecified` khỏi
   danh sách thể loại hợp lệ.
 - Tạo `genre_count`; báo riêng số phim không có thể loại hợp lệ.
 - Kiểm tra `popularity` bị thiếu hoặc âm trước khi dùng `log1p` để vẽ.
-- Dự kiến so sánh các nhóm 1, 2 và từ 3 thể loại trở lên; cách nhóm cuối
-  cùng sẽ được chốt sau khi xem phân bố và cỡ mẫu.
+- So sánh chính các nhóm 1, 2 và từ 3 thể loại trở lên; kiểm tra độ nhạy
+  bằng cách tách thành 1/2/3/≥4.
 - Báo số phim trước và sau từng bước lọc.
 
-### Phương pháp phân tích
+### Phương pháp đã thực hiện
 
 - Thống kê cỡ mẫu, trung vị và IQR của `popularity` theo `genre_count`.
 - Tính tương quan Spearman giữa số thể loại và `popularity`.
@@ -101,22 +119,36 @@ mô tả mối liên hệ giữa độ đa dạng thể loại và mức độ �
 - Phân tích theo từng thập niên có đủ quan sát; phân tích toàn mẫu đóng vai
   trò mô tả tổng quan.
 
-### Biểu đồ dự kiến
+### Biểu đồ đã thực hiện
 
 1. Boxplot `log1p(popularity)` theo nhóm số lượng thể loại, kèm cỡ mẫu.
 2. Point hoặc line plot trung vị `popularity` theo số thể loại và thập niên.
-3. Nếu cần, bar chart số phim theo `genre_count` để thể hiện chênh lệch cỡ
-   mẫu.
+3. Bar chart số phim theo `genre_count` để thể hiện chênh lệch cỡ mẫu.
 
 ### Kiểm tra độ vững và giới hạn
 
 - So sánh cách nhóm `1/2/>=3` với `1/2/3/>=4` nếu cỡ mẫu cho phép.
 - So sánh kết quả trên dữ liệu gốc với kết quả winsorize để đánh giá ảnh
   hưởng của các giá trị cực trị; không mặc định xóa các phim này.
+- Loại 1% phim có popularity cao nhất và bootstrap CI 95% cho Spearman để
+  có robustness check thực sự thay đổi mẫu.
 - `popularity` là ảnh chụp tại một thời điểm chưa xác định và tập dữ liệu
   đã được chọn từ các phim phổ biến, nên không đại diện cho toàn bộ phim.
 - `genre_count` có thể phản ánh cách gắn nhãn hoặc độ đầy đủ metadata. Không
   kết luận rằng gắn thêm thể loại sẽ làm phim nổi tiếng hơn.
+
+### Kết quả chính sau phân tích
+
+- Mẫu Q6 còn 9.899 phim. Liên hệ tổng thể là dương nhưng rất yếu:
+  Spearman rho = 0,0974 và epsilon² = 0,0110.
+- Trung vị popularity của nhóm 1 và 2 thể loại gần như bằng nhau (16,782
+  và 16,790); nhóm 3 là 18,491 còn nhóm ≥4 giảm nhẹ còn 18,296. Kết quả
+  không cho thấy popularity tăng đều theo số thể loại.
+- Theo thập niên đủ mẫu, rho thay đổi từ -0,0969 ở 1970s (p = 0,0945) đến
+  0,2000 ở 2020s. Không xem giá trị âm ở 1970s là bằng chứng xác nhận liên
+  hệ âm.
+- Loại 99 phim trên P99 làm rho đổi từ 0,0974 xuống 0,0961; kết luận về
+  liên hệ rất yếu không thay đổi.
 
 ## Phân biệt với Q1–Q4
 
@@ -133,8 +165,12 @@ Q1–Q4 hoặc với nhau.
 
 - [ ] Nhóm chấp thuận Q5.
 - [ ] Nhóm chấp thuận Q6.
-- [ ] Các điều chỉnh sau thảo luận đã được ghi lại.
+- [x] Phân tích Q5 và Q6 đã được triển khai trong notebook.
+- [x] Các điều chỉnh sau code review đã được ghi lại.
+- [x] Notebook đã được chạy lại trên `movies.csv` và kiểm tra không có cell
+  lỗi.
 
-Chỉ bắt đầu phân tích sâu và viết kết luận sau khi nhóm chấp thuận hai câu
-hỏi. Mọi kết quả sẽ được lấy từ notebook chạy lại trên `movies.csv`; tài
-liệu này chưa đưa ra kết quả thực nghiệm.
+Q5 và Q6 đã được triển khai; trạng thái chấp thuận của nhóm vẫn để mở cho
+đến khi các thành viên review kết quả và giới hạn. Notebook là nguồn chính
+cho code, output và số liệu chi tiết; tài liệu này ghi lại phương án thực tế
+đã dùng và các kết luận đã hiệu chỉnh sau review.
