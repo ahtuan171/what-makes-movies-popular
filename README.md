@@ -16,7 +16,7 @@ Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn
 
 ### Phân công câu hỏi và công việc
 
-Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Các câu hỏi chưa được chốt; bảng này sẽ được điền khi nhóm thống nhất.
+Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Bảng được cập nhật theo tiến độ thống nhất và triển khai của nhóm.
 
 | # | Câu hỏi | Người phụ trách | Loại |
 |---|---|---|---|
@@ -24,8 +24,8 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 | 2 | _Chưa xác định_ | Phạm Anh Tuấn | _Chưa xác định_ |
 | 3 | _Chưa xác định_ | Bùi Đặng Khả Tuân | _Chưa xác định_ |
 | 4 | _Chưa xác định_ | Bùi Đặng Khả Tuân | _Chưa xác định_ |
-| 5 | _Chưa xác định_ | Nguyễn Thế Anh | _Chưa xác định_ |
-| 6 | _Chưa xác định_ | Nguyễn Thế Anh | _Chưa xác định_ |
+| 5 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích, non-ML |
+| 6 | Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? | Nguyễn Thế Anh | Phân tích, non-ML |
 
 ## Dữ liệu
 
@@ -83,14 +83,17 @@ Bản đầy đủ nằm ở mục 0 của [notebooks/01_collection_exploration.
 
 ## Câu hỏi
 
-1. **Trong các phim có ngân sách và doanh thu được ghi nhận, mối liên hệ giữa ngân sách và doanh thu khác nhau thế nào theo thể loại và giai đoạn phát hành?** 
-2. **Thời lượng liên hệ thế nào với điểm khán giả trong từng thể loại và giai đoạn phát hành khi xét số lượt bình chọn?** 
+- **Q1:** Trong các phim có ngân sách và doanh thu được ghi nhận, mối liên hệ giữa ngân sách và doanh thu khác nhau thế nào theo thể loại và giai đoạn phát hành?
+- **Q2:** Thời lượng liên hệ thế nào với điểm khán giả trong từng thể loại và giai đoạn phát hành khi xét số lượt bình chọn?
+- **Q5:** Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không?
+- **Q6:** Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành?
 
-_Sẽ được hoàn thành sau khi thống nhất sáu câu hỏi._ Trong đó nêu rõ câu hỏi, động cơ (đối tượng nào và nó hỗ trợ quyết định nào), cùng các tiêu chí mà câu hỏi đáp ứng (kết hợp dữ liệu, định hình lại dữ liệu và yếu tố thời gian, biến dẫn xuất, kiểm soát biến gây nhiễu, định lượng độ bất định, kiểm tra độ vững). Ít nhất một câu sẽ là câu hỏi học máy với cách chia dữ liệu theo thời gian hoặc theo nhóm, một mô hình cơ sở đơn giản (baseline), hai mô hình trở lên trong `Pipeline` của scikit-learn, kiểm định chéo chỉ trên tập huấn luyện, phân tích lỗi và diễn giải mô hình.
+Các câu hỏi còn lại sẽ được cập nhật khi phần phân tích tương ứng được nhóm chốt. Mỗi câu cần nêu rõ động cơ, đối tượng quan tâm, quyết định được hỗ trợ và các tiêu chí chiều sâu đáp ứng. Ít nhất một câu là câu hỏi học máy với cách chia dữ liệu phù hợp, baseline, từ hai mô hình trở lên trong `Pipeline`, kiểm định chéo chỉ trên tập huấn luyện, phân tích lỗi và diễn giải mô hình.
 
 ## Kết quả chính
 
-_Sẽ được hoàn thành sau khi phân tích._
+- **Q5 — Ngôn ngữ và điểm đánh giá:** Trong mẫu chính gồm 8.615 phim có ít nhất 20 lượt bình chọn, khác biệt phân phối điểm giữa 10 nhóm ngôn ngữ có ý nghĩa thống kê nhưng độ lớn hiệu ứng tổng thể khiêm tốn (Kruskal–Wallis epsilon² = 0,0476). Kết quả nhạy với ngưỡng số phiếu: chênh lệch trung vị của Korean so với English đổi từ −0,10 điểm ở mẫu `vote_count > 0` thành +0,70 điểm ở mẫu `vote_count >= 20`, đồng thời chỉ 45,33% phim Korean được giữ lại so với 97,08% phim English. Vì vậy, đây là thay đổi thành phần mẫu, không phải bằng chứng rằng ngôn ngữ gây ra khác biệt điểm số.
+- **Q6 — Số thể loại và popularity:** Trong 9.899 phim có thể loại hợp lệ, số nhãn thể loại và `popularity` có liên hệ dương rất yếu (Spearman rho = 0,0974; epsilon² = 0,0110). Trung vị popularity của phim có 1 và 2 thể loại gần như bằng nhau; nhóm 3 thể loại cao hơn nhưng nhóm từ 4 thể loại lại giảm nhẹ, nên kết quả không cho thấy quy luật tăng đều. Khi loại 1% phim có popularity cao nhất, rho chỉ giảm còn 0,0961. `genre_count` có thể phản ánh độ đầy đủ metadata và kết quả không chứng minh gắn thêm thể loại sẽ làm phim nổi tiếng hơn.
 
 ## Cấu trúc kho mã nguồn
 
