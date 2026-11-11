@@ -14,18 +14,26 @@ Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn
 | 24120236 | Bùi Đặng Khả Tuân | Thành viên |
 | 24120164 | Nguyễn Thế Anh | Thành viên |
 
+### Trạng thái phân tích hiện tại
+
+- Q1 + Q3: [PR #16](https://github.com/ahtuan171/what-makes-movies-popular/pull/16), phân tích ngân sách/doanh thu và thiếu dữ liệu tài chính (đang review).
+- Q4 + thiết kế Q2: [PR #18](https://github.com/ahtuan171/what-makes-movies-popular/pull/18) (đang review). **Q2 hiện mới là research design cho Notebook 03, chưa train/evaluate ML**.
+- Q5 + Q6: [PR #19](https://github.com/ahtuan171/what-makes-movies-popular/pull/19), ngôn ngữ/điểm đánh giá và số thể loại/popularity (đang review).
+
+**Q2** là phân loại hồi cứu nhãn popularity trong snapshot TMDB; temporal split chỉ kiểm tra tính ổn định theo năm phát hành, **không** chứng minh khả năng dự báo trước phát hành. Xem [docs/Q2_ML_DESIGN.md](docs/Q2_ML_DESIGN.md).
+
 ### Phân công câu hỏi và công việc
 
-Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Các câu hỏi chưa được chốt; bảng này sẽ được điền khi nhóm thống nhất.
+Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Các câu hỏi Q1–Q6 đã có phương án trong các PR #16, #18, #19; các phương án đang chờ duyệt.
 
 | # | Câu hỏi | Người phụ trách | Loại |
 |---|---|---|---|
-| 1 | _Chưa xác định_ | Phạm Anh Tuấn | _Chưa xác định_ |
-| 2 | _Chưa xác định_ | Phạm Anh Tuấn | _Chưa xác định_ |
-| 3 | _Chưa xác định_ | Bùi Đặng Khả Tuân | _Chưa xác định_ |
-| 4 | _Chưa xác định_ | Bùi Đặng Khả Tuân | _Chưa xác định_ |
-| 5 | _Chưa xác định_ | Nguyễn Thế Anh | _Chưa xác định_ |
-| 6 | _Chưa xác định_ | Nguyễn Thế Anh | _Chưa xác định_ |
+| 1 | Ngân sách và doanh thu theo thể loại/giai đoạn | Bùi Đặng Khả Tuân | Non-ML · PR #16 |
+| 2 | Nhận diện mức popularity cao trong snapshot TMDB | Phạm Anh Tuấn | ML · **chỉ thiết kế**, PR #18; huấn luyện Notebook 03 |
+| 3 | Thiếu dữ liệu tài chính và chuyển dịch mẫu | Bùi Đặng Khả Tuân | Non-ML · PR #16 |
+| 4 | Thời lượng và điểm đánh giá | Phạm Anh Tuấn | Non-ML · PR #18 |
+| 5 | Ngôn ngữ gốc và điểm đánh giá | Nguyễn Thế Anh | Non-ML · PR #19 |
+| 6 | Số lượng thể loại và popularity | Nguyễn Thế Anh | Non-ML · PR #19 |
 
 ## Dữ liệu
 
