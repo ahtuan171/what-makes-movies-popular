@@ -30,10 +30,13 @@ Các số liệu và kết luận EDA cần được đối chiếu với output
 4. Phân biệt rõ sự khác nhau giữa **Approximate ROI** và **Lợi nhuận ròng (Net Profit)** trong kinh tế điện ảnh (tỷ lệ ăn chia rạp chiếu, chi phí P&A, quy tắc hòa vốn tham khảo 2.0x–2.5x của Hollywood).
 5. Hỗ trợ cú pháp Matplotlib/Seaborn để xây dựng biểu đồ ma trận nhiệt (Heatmap), biểu đồ chuyển dịch cơ cấu mẫu (Diverging bar chart), biểu đồ tương quan log-scale và biểu đồ thanh sai số Forest Plot.
 6. **Hoàn thiện theo phản hồi review PR:**
-   - Đồng bộ thống nhất toàn bộ số liệu giữa output code và văn bản markdown (Median popularity 19,10 vs 16,39; số cặp phim – thể loại là 12.361).
-   - Diễn đạt lại cẩn trọng về cơ chế dữ liệu thiếu: Bác bỏ giả thuyết MCAR, chỉ ra mối liên hệ với các biến quan sát được (MAR) và nêu MNAR như giả thuyết ngành chứ không khẳng định tuyệt đối.
-   - Bổ sung phân tích phân tầng (Stratified Analysis theo phân khúc ngân sách) và mô hình hồi quy đa biến OLS kiểm soát đồng thời các biến gây nhiễu (D4: Confounders).
-   - Làm dịu và diễn giải thận trọng về quy tắc hòa vốn 2.0x–2.5x (chỉ là heuristic tham khảo, không bảo đảm hòa vốn kế toán).
+   - Đồng bộ thống nhất toàn bộ số liệu giữa output code và văn bản markdown (Median popularity 19,10 vs 16,39; số cặp phim – thể loại là 10.870 cặp sau khi làm sạch).
+   - Diễn đạt lại cẩn trọng về cơ chế dữ liệu thiếu: Bác bỏ giả thuyết MCAR, chỉ ra mối liên hệ với các biến quan sát được, khẳng định rõ không thể xác định MAR hay MNAR chỉ từ dữ liệu quan sát được, và cảnh báo nguy cơ Selection Bias khi phân tích complete-case.
+   - Bổ sung chỉ số độ lớn hiệu ứng (Rank-biserial correlation r) cho kiểm định Mann-Whitney U nhằm tránh dựa dẫm đơn thuần vào p-value siêu nhỏ do cỡ mẫu lớn.
+   - Bổ sung phân tích phân tầng theo [Thể loại x Thời kỳ phát hành (genre × era)] bên cạnh phân tầng ngân sách, hoàn thiện việc kiểm soát biến gây nhiễu thời gian (D4).
+   - Tách biệt rành mạch giữa kết quả quan sát trong dữ liệu với các giả thuyết bối cảnh bên ngoài (COVID-19, streaming, Hollywood, thiên lệch sống sót).
+   - Ghi chú rõ ràng về bản chất của thể loại đa nhãn sau khi explode (các nhóm không độc lập thống kê, CI chỉ phản ánh độ biến thiên nội bộ thể loại).
+   - Làm dịu và diễn giải thận trọng về quy tắc hòa vốn 2.0x–2.5x (rule of thumb tham khảo, không bảo đảm hòa vốn kế toán) và lưu ý USD danh nghĩa chưa điều chỉnh lạm phát.
 
 ### Cách thức tiếp thu, kiểm chứng và tùy biến (How it was evaluated and used):
 * **Kiểm tra tính đúng đắn toán học & thống kê:**
