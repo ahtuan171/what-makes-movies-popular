@@ -52,13 +52,15 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 
 ## 8. Notebook 02 — Q3: Financial Missingness & Sample Selection (PR #16)
 
-- LLM support was used to review missingness coverage, complete-case sample shifts, the Mann–Whitney comparison, and appropriate effect-size and uncertainty reporting.
+- GitHub Copilot supported review of missingness coverage, complete-case sample shifts, the Mann–Whitney comparison, and appropriate effect-size and uncertainty reporting.
 - The review led to cautious language: observed associations argue against a simple MCAR interpretation but do not distinguish MAR from MNAR; complete-case filtering may introduce selection bias. Contextual explanations such as COVID-19, streaming, and survivorship are treated as hypotheses, not findings identified by this dataset.
+- The final notebook run used `movie_ds-env` and the official processed CSV: 13/13 code cells passed. It reproduced 9,961 total movies, 4,487 complete cases, English share 72.29% to 90.97%, and Mann–Whitney rank-biserial `r = 0.182` (n = 4,487 and 5,474; medians 19.10 and 16.39).
 
 ## 9. Notebook 02 — Q1: Budget, Revenue & Approximate ROI (PR #16)
 
-- LLM support was used to review log-scale correlations, genre/era and budget stratification, descriptive regression, bootstrap intervals, and sensitivity analysis.
+- GitHub Copilot supported review of log-scale correlations, genre/era and budget stratification, descriptive regression, bootstrap intervals, and sensitivity analysis.
 - `revenue / budget` is labeled a revenue-to-budget ratio; `approx_roi = (revenue - budget) / budget` is labeled approximate ROI. Neither is net accounting profit. The 2.0x–2.5x comparison is presented only as an illustrative scenario, not a universal break-even rule.
 - Genre/era comparisons are descriptive and overlap because genres are multi-label. Financial amounts are nominal USD; findings do not establish causal genre effects or generalize beyond the selected sample.
+- The final run verified log-budget/log-revenue Pearson `r = 0.641`, Spearman `rho = 0.675`, and the 4,487-film sample. Removing seven budgets below USD 10,000 left the full-sample median approximate ROI and all 17 eligible genre median-rank positions unchanged; the multivariable model was also refit on the trimmed sample and its changed in-sample R2 is reported with that sample-size caveat.
 
 Notebook outputs and conclusions are checked against the project data by the team. LLM assistance does not replace execution, verification, or the team's responsibility for the submitted analysis.
