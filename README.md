@@ -14,26 +14,18 @@ Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn
 | 24120236 | Bùi Đặng Khả Tuân | Thành viên |
 | 24120164 | Nguyễn Thế Anh | Thành viên |
 
-### Trạng thái phân tích hiện tại
-
-- Q1 + Q3: [PR #16](https://github.com/ahtuan171/what-makes-movies-popular/pull/16), phân tích ngân sách/doanh thu và thiếu dữ liệu tài chính (đang review).
-- Q4 + thiết kế Q2: [PR #18](https://github.com/ahtuan171/what-makes-movies-popular/pull/18) (đang review). **Q2 hiện mới là research design cho Notebook 03, chưa train/evaluate ML**.
-- Q5 + Q6: [PR #19](https://github.com/ahtuan171/what-makes-movies-popular/pull/19), ngôn ngữ/điểm đánh giá và số thể loại/popularity (đang review).
-
-**Q2** là phân loại hồi cứu nhãn popularity trong snapshot TMDB; temporal split chỉ kiểm tra tính ổn định theo năm phát hành, **không** chứng minh khả năng dự báo trước phát hành. Xem [docs/Q2_ML_DESIGN.md](docs/Q2_ML_DESIGN.md).
-
 ### Phân công câu hỏi và công việc
 
-Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Các câu hỏi Q1–Q6 đã có phương án trong các PR #16, #18, #19; các phương án đang chờ duyệt.
+Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Bảng được cập nhật theo tiến độ thống nhất và triển khai của nhóm.
 
 | # | Câu hỏi | Người phụ trách | Loại |
 |---|---|---|---|
-| 1 | Ngân sách và doanh thu theo thể loại/giai đoạn | Bùi Đặng Khả Tuân | Non-ML · PR #16 |
-| 2 | Nhận diện mức popularity cao trong snapshot TMDB | Phạm Anh Tuấn | ML · **chỉ thiết kế**, PR #18; huấn luyện Notebook 03 |
-| 3 | Thiếu dữ liệu tài chính và chuyển dịch mẫu | Bùi Đặng Khả Tuân | Non-ML · PR #16 |
-| 4 | Thời lượng và điểm đánh giá | Phạm Anh Tuấn | Non-ML · PR #18 |
-| 5 | Ngôn ngữ gốc và điểm đánh giá | Nguyễn Thế Anh | Non-ML · PR #19 |
-| 6 | Số lượng thể loại và popularity | Nguyễn Thế Anh | Non-ML · PR #19 |
+| 1 | Mối liên hệ giữa ngân sách và doanh thu theo thể loại và thời kỳ phát hành | Bùi Đặng Khả Tuân | Phân tích, non-ML · PR #16 |
+| 2 | Phân loại hồi cứu phim có popularity cao trong snapshot TMDB | Phạm Anh Tuấn | ML · mới thiết kế, PR #18; triển khai ở Notebook 03 |
+| 3 | Thiếu dữ liệu tài chính và thiên lệch khi chọn mẫu complete-case | Bùi Đặng Khả Tuân | Phân tích, non-ML · PR #16 |
+| 4 | Mối liên hệ giữa thời lượng và điểm đánh giá, có xét thể loại, thời kỳ và lượt bình chọn | Phạm Anh Tuấn | Phân tích, non-ML · PR #18 |
+| 5 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích, non-ML |
+| 6 | Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? | Nguyễn Thế Anh | Phân tích, non-ML |
 
 ## Dữ liệu
 
@@ -91,14 +83,21 @@ Bản đầy đủ nằm ở mục 0 của [notebooks/01_collection_exploration.
 
 ## Câu hỏi
 
-1. **Trong các phim có ngân sách và doanh thu được ghi nhận, mối liên hệ giữa ngân sách và doanh thu khác nhau thế nào theo thể loại và giai đoạn phát hành?** 
-2. **Thời lượng liên hệ thế nào với điểm khán giả trong từng thể loại và giai đoạn phát hành khi xét số lượt bình chọn?** 
+- **Q1:** Trong các phim có đủ dữ liệu tài chính, ngân sách và doanh thu liên hệ ra sao theo thể loại và giai đoạn phát hành? (PR #16)
+- **Q2:** Các metadata của phim có giúp phân loại hồi cứu phim thuộc nhóm popularity cao trong snapshot TMDB tốt hơn baseline không? **Mới là thiết kế ML tại PR #18; chưa huấn luyện, đánh giá hoặc kết luận.**
+- **Q3:** Việc thiếu dữ liệu ngân sách và doanh thu làm thay đổi cơ cấu mẫu phân tích như thế nào? (PR #16)
+- **Q4:** Thời lượng phim có liên hệ với điểm đánh giá như thế nào khi xét thể loại, giai đoạn phát hành và số lượt bình chọn? (PR #18)
+- **Q5:** Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành không? (PR #19)
+- **Q6:** Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? (PR #19)
 
-_Sẽ được hoàn thành sau khi thống nhất sáu câu hỏi._ Trong đó nêu rõ câu hỏi, động cơ (đối tượng nào và nó hỗ trợ quyết định nào), cùng các tiêu chí mà câu hỏi đáp ứng (kết hợp dữ liệu, định hình lại dữ liệu và yếu tố thời gian, biến dẫn xuất, kiểm soát biến gây nhiễu, định lượng độ bất định, kiểm tra độ vững). Ít nhất một câu sẽ là câu hỏi học máy với cách chia dữ liệu theo thời gian hoặc theo nhóm, một mô hình cơ sở đơn giản (baseline), hai mô hình trở lên trong `Pipeline` của scikit-learn, kiểm định chéo chỉ trên tập huấn luyện, phân tích lỗi và diễn giải mô hình.
+Q1/Q3 và Q2/Q4 đang ở các PR riêng, nên chỉ cập nhật tình trạng hoàn thành khi các nhánh tương ứng được review và merge. Mỗi câu hỏi cần có kết luận dựa trên output tái lập; Q2 cần triển khai model, baseline và đánh giá ở Notebook 03.
 
 ## Kết quả chính
 
-_Sẽ được hoàn thành sau khi phân tích._
+- **Q4 — Thời lượng và điểm đánh giá (PR #18):** Trong mẫu 9.665 phim hợp lệ, Pearson r = 0,2622 và Spearman ρ = 0,3007. Các mô hình điều chỉnh genre, decade và số phiếu cho thấy liên hệ dương có điều kiện; không suy ra rằng tăng thời lượng sẽ làm tăng điểm đánh giá. Kiểm tra phi tuyến và kiểm toán Q2 vừa được bổ sung, **cần chạy lại và lưu output trên `data/processed/movies.csv` trước khi coi là đã xác minh đầy đủ**.
+- **Q2 — Nghiên cứu ML (PR #18):** Đã chốt thiết kế phân loại hồi cứu popularity trong một snapshot TMDB và giao thức kiểm chứng; **chưa train model, chưa có kết quả đánh giá ML**.
+- **Q5 — Ngôn ngữ và điểm đánh giá:** Trong mẫu chính gồm 8.615 phim có ít nhất 20 lượt bình chọn, khác biệt phân phối điểm giữa 10 nhóm ngôn ngữ có ý nghĩa thống kê nhưng độ lớn hiệu ứng tổng thể khiêm tốn (Kruskal–Wallis epsilon² = 0,0476). Kết quả nhạy với ngưỡng số phiếu: chênh lệch trung vị của Korean so với English đổi từ −0,10 điểm ở mẫu `vote_count > 0` thành +0,70 điểm ở mẫu `vote_count >= 20`, đồng thời chỉ 45,33% phim Korean được giữ lại so với 97,08% phim English. Vì vậy, đây là thay đổi thành phần mẫu, không phải bằng chứng rằng ngôn ngữ gây ra khác biệt điểm số.
+- **Q6 — Số thể loại và popularity:** Trong 9.899 phim có thể loại hợp lệ, số nhãn thể loại và `popularity` có liên hệ dương rất yếu (Spearman rho = 0,0974; epsilon² = 0,0110). Trung vị popularity của phim có 1 và 2 thể loại gần như bằng nhau; nhóm 3 thể loại cao hơn nhưng nhóm từ 4 thể loại lại giảm nhẹ, nên kết quả không cho thấy quy luật tăng đều. Khi loại 1% phim có popularity cao nhất, rho chỉ giảm còn 0,0961. `genre_count` có thể phản ánh độ đầy đủ metadata và kết quả không chứng minh gắn thêm thể loại sẽ làm phim nổi tiếng hơn.
 
 ## Cấu trúc kho mã nguồn
 
@@ -119,7 +118,9 @@ what-makes-movies-popular/
 ├── src/                         # các module Python tái sử dụng
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb
-│   ├── 02_analysis.ipynb                 # ⏳
+│   ├── 02_analysis_q3_q1.ipynb           # PR #16; đang review
+│   ├── 02_analysis_Q2_Q4.ipynb           # PR #18; phần Q2 mới thiết kế
+│   ├── 02_analysis_Q5_Q6.ipynb           # PR #19; đã merge
 │   └── 03_ml_question.ipynb              # ⏳
 └── slides.pdf                   # ⏳ chưa được tạo
 ```

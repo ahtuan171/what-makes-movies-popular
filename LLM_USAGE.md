@@ -8,28 +8,44 @@ Dự án sử dụng ChatGPT để hỗ trợ học tập, giải thích phươn
 - Giải thích các vấn đề về missing values, duplicate records, correlation và giới hạn của dữ liệu.
 - Gợi ý cải thiện Markdown, cấu trúc notebook và kiểm tra cú pháp code.
 
-## 2. Notebook 02 — Q4: Runtime & Ratings
+## 2. Notebook 02 — Q5: Original Language & Ratings
 
-- Hướng dẫn triển khai các phương pháp thống kê như Pearson, Spearman, Bootstrap Confidence Interval và phân tích hồi quy điều chỉnh.
-- Hỗ trợ rà soát code, biểu đồ, kết quả thống kê và cách diễn giải, tránh suy luận quan hệ nhân quả từ dữ liệu quan sát.
+- Hỗ trợ thiết kế quy tắc lọc theo `vote_count`, báo cáo cỡ mẫu và phân tích sự thay đổi thành phần mẫu khi thay đổi ngưỡng số phiếu.
+- Hướng dẫn sử dụng Kruskal–Wallis, epsilon-squared và bootstrap confidence interval để mô tả khác biệt điểm giữa các nhóm ngôn ngữ.
+- Hỗ trợ bổ sung so sánh với English trong cùng thập niên, rà soát vấn đề multiple comparisons và điều chỉnh cách diễn giải để không suy luận quan hệ nhân quả.
+- Rà soát chất lượng nhãn `Chinese` và `cn`; giữ hai nhãn riêng khi dữ liệu chưa đủ bằng chứng để chuẩn hóa hoặc gộp.
 
-## 3. Notebook 02 — Q2: ML Research
+## 3. Notebook 02 — Q6: Genre Count & Popularity
 
-- Hướng dẫn khám phá biến mục tiêu `popularity`, lựa chọn đặc trưng và nhận diện nguy cơ data leakage.
-- Gợi ý chiến lược chia dữ liệu, baseline, mô hình và thước đo đánh giá.
-- Hỗ trợ xây dựng tài liệu thiết kế `docs/Q2_ML_DESIGN.md` để chuẩn bị triển khai Notebook 03.
+- Hỗ trợ giải mã danh sách thể loại, tạo `genre_count` và xây dựng các nhóm số lượng thể loại.
+- Hướng dẫn triển khai Spearman correlation, Kruskal–Wallis, bootstrap confidence interval và phân tích theo thập niên.
+- Hỗ trợ kiểm tra độ vững bằng cách thay đổi cách nhóm, winsorize tại P99 và loại 1% phim có `popularity` cao nhất.
+- Rà soát kết luận theo độ lớn hiệu ứng, làm rõ mối liên hệ rất yếu, không tăng đều và giới hạn do cách gắn nhãn metadata.
 
-## 4. Verification & Responsibility
+## 4. Documentation & Code Review
+
+- Hỗ trợ soạn và cập nhật `docs/Q5_Q6_PROPOSAL.md` theo phương pháp và kết quả thực tế đã triển khai.
+- Hỗ trợ rà soát code review trên GitHub, kiểm tra cấu trúc JSON của notebook, phát hiện lỗi cú pháp và đối chiếu số liệu trong Markdown với output.
+- Hỗ trợ viết các kiểm tra hồi quy cục bộ nhằm xác nhận những phần phân tích được yêu cầu trong review vẫn còn trong notebook.
+
+## 5. Verification & Responsibility
 
 LLM được sử dụng như công cụ hỗ trợ, không thay thế quá trình phân tích và đánh giá của nhóm.
 
-Nhóm chịu trách nhiệm kiểm tra code, chạy notebook trên dữ liệu thực tế, xác minh kết quả và giải thích các quyết định kỹ thuật. Những nội dung do LLM đề xuất chỉ được sử dụng sau khi được nhóm xem xét và điều chỉnh phù hợp.
+Notebook Q5–Q6 đã được chạy lại toàn bộ bằng môi trường `movie_ds-env` trên `data/processed/movies.csv`. Nhóm chịu trách nhiệm kiểm tra code, đọc biểu đồ, xác minh kết quả và giải thích các quyết định kỹ thuật. Những nội dung do LLM đề xuất chỉ được sử dụng sau khi được nhóm xem xét và điều chỉnh phù hợp.
 
-Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả thực nghiệm, không dựa vào nhận định chưa được kiểm chứng của LLM.
+Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả thực nghiệm, không dựa vào nhận định chưa được kiểm chứng của LLM. Mỗi thành viên phải có khả năng giải thích phần code và phân tích mình phụ trách.
 
+## 6. Notebook 02 — Q4: Runtime & Ratings (PR #18)
 
-## 5. PR #18 — Rà soát bổ sung theo comment (11/11/2026)
+- ChatGPT hỗ trợ rà soát Pearson/Spearman, bootstrap CI, biểu đồ và hồi quy mô tả có điều chỉnh cùng lúc `genre`, `decade`, `log1p(vote_count)`.
+- Theo phản hồi code review, bổ sung so sánh mô hình tuyến tính và bậc hai, kiểm tra residual và nhấn mạnh giới hạn in-sample R², nhóm genre chồng lấn, nhiều phép so sánh và không suy luận nhân quả.
+- Phần diễn giải R² trong notebook dựa trên kết quả kiểm tra được reviewer ghi lại; cần đối chiếu sau khi chạy lại toàn bộ.
 
-- ChatGPT hỗ trợ phân tích review và đề xuất chỉnh phần Q4: so sánh hồi quy tuyến tính/phi tuyến bậc hai, có và không điều chỉnh `log1p(vote_count)`, kiểm tra residual; nhắc giới hạn subgroup chồng lấn và multiple comparisons.
-- ChatGPT hỗ trợ thiết kế lại phần Q2 theo retrospective classification của một TMDB snapshot: cutoff P75 development cố định, các temporal folds, bảng kiểm tra missingness/feature availability, kế hoạch Notebook 03, tránh dùng test để thiết kế mô hình.
-- Mã và văn bản bổ sung được triển khai trực tiếp vào branch PR #18 bằng GitHub connector. **Các cell mới chưa được chạy thực nghiệm trên `data/processed/movies.csv`; output cũ chỉ là kết quả từ phiên bản trước.** Nhóm chịu trách nhiệm `Restart & Run All`, kiểm tra kết quả và tự giải thích các quyết định.
+## 7. Notebook 02 — Q2: ML Research Design (PR #18)
+
+- ChatGPT hỗ trợ xác định bài toán phân loại hồi cứu trong TMDB snapshot, không trình bày như dự báo trước phát hành.
+- Hỗ trợ thiết kế nhãn P75 cố định trên development, temporal folds, phát hiện data leakage, lựa chọn baseline và hai mô hình ở Notebook 03.
+- Theo review, sửa kiểm toán missingness của `genres` và `production_companies`: giải mã JSON, loại `Unspecified` và các nhãn giữ chỗ. Thêm các assertions trên dữ liệu mẫu.
+- **Giới hạn kiểm chứng:** Hai cell mới về phi tuyến và feature audit chưa được chạy lại trên CSV gốc trong lần sửa PR này; output vẫn để trống một cách minh bạch. `data/processed/movies.csv` không được lưu trong repo. Cần chạy `Restart & Run All` với dữ liệu chính thức trước khi xem các thống kê bổ sung là đã xác nhận.
+
