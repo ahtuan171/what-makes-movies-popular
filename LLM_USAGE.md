@@ -38,14 +38,15 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 
 ## 6. Notebook 02 — Q4: Runtime & Ratings (PR #18)
 
-- ChatGPT hỗ trợ rà soát Pearson/Spearman, bootstrap CI, biểu đồ và hồi quy mô tả có điều chỉnh cùng lúc `genre`, `decade`, `log1p(vote_count)`.
-- Theo phản hồi code review, bổ sung so sánh mô hình tuyến tính và bậc hai, kiểm tra residual và nhấn mạnh giới hạn in-sample R², nhóm genre chồng lấn, nhiều phép so sánh và không suy luận nhân quả.
-- Phần diễn giải R² trong notebook dựa trên kết quả kiểm tra được reviewer ghi lại; cần đối chiếu sau khi chạy lại toàn bộ.
+- LLM hỗ trợ rà soát Pearson/Spearman, Bootstrap CI, biểu đồ và hồi quy mô tả điều chỉnh đồng thời `genre`, `decade`, `log1p(vote_count)`; GitHub Copilot hỗ trợ kiểm tra cục bộ trước merge.
+- Notebook được chạy lại từ kernel sạch bằng `movie_ds-env`: 21/21 cell chạy thành công, không có traceback; output đã lưu trong notebook. Kết quả gồm Pearson r = 0,2622, Spearman ρ = 0,3007, hồi quy tuyến tính R² trong mẫu = 0,3734 và bậc hai R² trong mẫu = 0,3757.
+- Diễn giải nêu rõ chênh lệch R² nhỏ, không đo năng lực dự đoán ngoài mẫu; nhóm genre chồng lấn, nhiều so sánh subgroup chưa hiệu chỉnh, `vote_count` làm thay đổi liên hệ có điều kiện và không suy luận nhân quả.
 
 ## 7. Notebook 02 — Q2: ML Research Design (PR #18)
 
 - ChatGPT hỗ trợ xác định bài toán phân loại hồi cứu trong TMDB snapshot, không trình bày như dự báo trước phát hành.
 - Hỗ trợ thiết kế nhãn P75 cố định trên development, temporal folds, phát hiện data leakage, lựa chọn baseline và hai mô hình ở Notebook 03.
-- Theo review, sửa kiểm toán missingness của `genres` và `production_companies`: giải mã JSON, loại `Unspecified` và các nhãn giữ chỗ. Thêm các assertions trên dữ liệu mẫu.
-- **Giới hạn kiểm chứng:** Hai cell mới về phi tuyến và feature audit chưa được chạy lại trên CSV gốc trong lần sửa PR này; output vẫn để trống một cách minh bạch. `data/processed/movies.csv` không được lưu trong repo. Cần chạy `Restart & Run All` với dữ liệu chính thức trước khi xem các thống kê bổ sung là đã xác nhận.
+- Kiểm toán missingness của `genres` và `production_companies` giải mã JSON, loại `Unspecified` và các nhãn giữ chỗ; assertions bao phủ giá trị null/blank, danh sách rỗng, placeholder-only, nhãn hợp lệ và danh sách hỗn hợp.
+- Trên CSV đã tạo bằng pipeline chính thức, development/holdout lần lượt có 6.543/3.418 phim; cutoff P75 = 24,036 chỉ tính từ development. Missing `genres`: 32/30; `production_companies`: 195/363. Ba cửa sổ temporal CV đề xuất đều có cả hai lớp.
+- Q2 vẫn là research design: chưa train hay đánh giá mô hình. Snapshot date của TMDB không rõ và ngưỡng được định nghĩa trên toàn development trước CV, nên đánh giá dự kiến không mô phỏng forecast thuần thời gian thực.
 
