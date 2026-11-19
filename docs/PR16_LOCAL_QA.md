@@ -86,10 +86,10 @@ The notebook was also executed in fresh in-memory copies with the working direct
 - `notebooks/01_collection_exploration.ipynb` is byte-for-byte identical to latest `main` and is not in the PR diff.
 - README retains the Q1-Q6 ownership table; Q2 is identified as research design only; Q4/Q5/Q6 content and the merged Q2/Q4 and Q5/Q6 notebooks/docs remain from main.
 - No conflict markers or dataset files are included. Current files changed relative to main are `LLM_USAGE.md` and `notebooks/02_analysis_q3_q1.ipynb`; this report is also added for PR review.
-- Pushed head: `7f01a34f9b036f627d3071c0312363f4a54a7edd`; PR #16 remains open and targets `main`. After the push, GitHub reports `mergeable: MERGEABLE` and `mergeStateStatus: CLEAN`. GitHub reports no CI checks on this branch; local full-notebook verification passed.
+- The analysis commit `7f01a34f9b036f627d3071c0312363f4a54a7edd` and this QA report are pushed to PR #16; the branch remains open against `main`. At the latest check after the report push, GitHub returned `mergeable: UNKNOWN` and `mergeStateStatus: UNKNOWN` while recalculating the updated head. `origin/main` remains an ancestor and there are no local conflicts. GitHub reports no CI checks on this branch; local full-notebook verification passed.
 
 ## Final Verdict
 
-**READY TO MERGE**
+**READY WITH MINOR NOTES**
 
-Local notebook, data, interpretation, integration, and push checks passed; GitHub reports the PR branch cleanly mergeable against current `main`. The non-fatal font fallback and absence of automated CI checks are documented. Scientific limitations remain explicit. The PR is not merged.
+Local notebook, data, interpretation, integration, and push checks passed. The only remaining note is that GitHub has not yet refreshed mergeability for the latest QA-report commit; the branch contains current `main` and has no local conflicts. The non-fatal font fallback and absence of automated CI checks are documented. Scientific limitations remain explicit. The PR is not merged.
