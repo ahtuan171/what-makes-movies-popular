@@ -35,3 +35,18 @@ LLM được sử dụng như công cụ hỗ trợ, không thay thế quá trì
 Notebook Q5–Q6 đã được chạy lại toàn bộ bằng môi trường `movie_ds-env` trên `data/processed/movies.csv`. Nhóm chịu trách nhiệm kiểm tra code, đọc biểu đồ, xác minh kết quả và giải thích các quyết định kỹ thuật. Những nội dung do LLM đề xuất chỉ được sử dụng sau khi được nhóm xem xét và điều chỉnh phù hợp.
 
 Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả thực nghiệm, không dựa vào nhận định chưa được kiểm chứng của LLM. Mỗi thành viên phải có khả năng giải thích phần code và phân tích mình phụ trách.
+
+## 6. Notebook 02 — Q4: Runtime & Ratings (PR #18)
+
+- LLM hỗ trợ rà soát Pearson/Spearman, Bootstrap CI, biểu đồ và hồi quy mô tả điều chỉnh đồng thời `genre`, `decade`, `log1p(vote_count)`; GitHub Copilot hỗ trợ kiểm tra cục bộ trước merge.
+- Notebook được chạy lại từ kernel sạch bằng `movie_ds-env`: 21/21 cell chạy thành công, không có traceback; output đã lưu trong notebook. Kết quả gồm Pearson r = 0,2622, Spearman ρ = 0,3007, hồi quy tuyến tính R² trong mẫu = 0,3734 và bậc hai R² trong mẫu = 0,3757.
+- Diễn giải nêu rõ chênh lệch R² nhỏ, không đo năng lực dự đoán ngoài mẫu; nhóm genre chồng lấn, nhiều so sánh subgroup chưa hiệu chỉnh, `vote_count` làm thay đổi liên hệ có điều kiện và không suy luận nhân quả.
+
+## 7. Notebook 02 — Q2: ML Research Design (PR #18)
+
+- ChatGPT hỗ trợ xác định bài toán phân loại hồi cứu trong TMDB snapshot, không trình bày như dự báo trước phát hành.
+- Hỗ trợ thiết kế nhãn P75 cố định trên development, temporal folds, phát hiện data leakage, lựa chọn baseline và hai mô hình ở Notebook 03.
+- Kiểm toán missingness của `genres` và `production_companies` giải mã JSON, loại `Unspecified` và các nhãn giữ chỗ; assertions bao phủ giá trị null/blank, danh sách rỗng, placeholder-only, nhãn hợp lệ và danh sách hỗn hợp.
+- Trên CSV đã tạo bằng pipeline chính thức, development/holdout lần lượt có 6.543/3.418 phim; cutoff P75 = 24,036 chỉ tính từ development. Missing `genres`: 32/30; `production_companies`: 195/363. Ba cửa sổ temporal CV đề xuất đều có cả hai lớp.
+- Q2 vẫn là research design: chưa train hay đánh giá mô hình. Snapshot date của TMDB không rõ và ngưỡng được định nghĩa trên toàn development trước CV, nên đánh giá dự kiến không mô phỏng forecast thuần thời gian thực.
+
