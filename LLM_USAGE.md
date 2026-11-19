@@ -1,51 +1,64 @@
-# Nhật ký Sử dụng Công cụ AI / LLM (LLM Usage Log)
+# LLM Usage Documentation
 
-Tuân thủ quy định liêm chính học thuật của môn học **CSC17104 – Lập trình cho Khoa học Dữ liệu**, Khoa CNTT, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM (fit@hcmus). Mọi sự hỗ trợ từ công cụ trí tuệ nhân tạo (LLM) đều được ghi chép minh bạch dưới đây.
+Dự án sử dụng ChatGPT để hỗ trợ học tập, giải thích phương pháp và rà soát kết quả trong quá trình thực hiện đồ án CSC17104 – Lập trình cho Khoa học Dữ liệu.
 
----
+## 1. Notebook 01 — Data Exploration
 
-## 1. Sử dụng LLM trong quá trình EDA (Khám phá dữ liệu)
+- Hỗ trợ rà soát cách diễn giải EDA, phân biệt dữ liệu thô và dữ liệu ở cấp phim.
+- Giải thích các vấn đề về missing values, duplicate records, correlation và giới hạn của dữ liệu.
+- Gợi ý cải thiện Markdown, cấu trúc notebook và kiểm tra cú pháp code.
 
-Nhóm dùng LLM để hỗ trợ rà soát và diễn đạt nội dung trong `notebooks/01_collection_exploration.ipynb`:
+## 2. Notebook 02 — Q5: Original Language & Ratings
 
-- Làm rõ cách đọc các kết quả EDA, nhất là khác biệt giữa số dòng và số phim duy nhất, số 0 và giá trị thiếu, cùng giới hạn khi diễn giải tương quan.
-- Rà soát các nhận xét in ra từ ô code để tránh kết luận nhân quả khi dữ liệu chỉ cho thấy mối liên hệ; sửa lỗi trình bày khi hai câu nhận xét bị dính vào nhau.
-- Kiểm tra cấu trúc JSON của notebook và cú pháp các ô code sau khi chỉnh sửa.
+- Hỗ trợ thiết kế quy tắc lọc theo `vote_count`, báo cáo cỡ mẫu và phân tích sự thay đổi thành phần mẫu khi thay đổi ngưỡng số phiếu.
+- Hướng dẫn sử dụng Kruskal–Wallis, epsilon-squared và bootstrap confidence interval để mô tả khác biệt điểm giữa các nhóm ngôn ngữ.
+- Hỗ trợ bổ sung so sánh với English trong cùng thập niên, rà soát vấn đề multiple comparisons và điều chỉnh cách diễn giải để không suy luận quan hệ nhân quả.
+- Rà soát chất lượng nhãn `Chinese` và `cn`; giữ hai nhãn riêng khi dữ liệu chưa đủ bằng chứng để chuẩn hóa hoặc gộp.
 
-Các số liệu và kết luận EDA cần được đối chiếu với output từ dữ liệu của nhóm. LLM chỉ hỗ trợ biên tập và kiểm tra, không thay thế việc chạy notebook và xác minh kết quả.
+## 3. Notebook 02 — Q6: Genre Count & Popularity
 
----
+- Hỗ trợ giải mã danh sách thể loại, tạo `genre_count` và xây dựng các nhóm số lượng thể loại.
+- Hướng dẫn triển khai Spearman correlation, Kruskal–Wallis, bootstrap confidence interval và phân tích theo thập niên.
+- Hỗ trợ kiểm tra độ vững bằng cách thay đổi cách nhóm, winsorize tại P99 và loại 1% phim có `popularity` cao nhất.
+- Rà soát kết luận theo độ lớn hiệu ứng, làm rõ mối liên hệ rất yếu, không tăng đều và giới hạn do cách gắn nhãn metadata.
 
-## 2. Phân tích Chuyên sâu Câu hỏi 3 và Câu hỏi 1 (Q3 & Q1)
+## 4. Documentation & Code Review
 
-* **Thời điểm:** 05/11/2026 – 09/11/2026
-* **Nhánh thực hiện:** `feat/q3-q1-finances`
-* **Công cụ sử dụng:** Antigravity AI Coding Assistant (Gemini 3.8 Flash High)
-* **Người thực hiện:** Bùi Đặng Khả Tuân (phụ trách cả Q1 và Q3 theo phân công tại Issue #14)
+- Hỗ trợ soạn và cập nhật `docs/Q5_Q6_PROPOSAL.md` theo phương pháp và kết quả thực tế đã triển khai.
+- Hỗ trợ rà soát code review trên GitHub, kiểm tra cấu trúc JSON của notebook, phát hiện lỗi cú pháp và đối chiếu số liệu trong Markdown với output.
+- Hỗ trợ viết các kiểm tra hồi quy cục bộ nhằm xác nhận những phần phân tích được yêu cầu trong review vẫn còn trong notebook.
 
-### Mục đích & Yêu cầu đưa ra (Prompt / Query):
-1. Phân tích chi tiết yêu cầu của nhiệm vụ nghiên cứu Q3 (Financial Missingness & Sample Selection Bias) và Q1 (Budget & Revenue Relationships, Multi-label Genres, Approximate ROI).
-2. Hướng dẫn thiết kế cấu trúc luồng phân tích chuẩn khoa học dữ liệu để trả lời hai câu hỏi trên tệp `data/processed/movies.csv`.
-3. Giải thích công thức tính khoảng tin cậy tỷ lệ Wilson Score cho tỷ lệ bao phủ dữ liệu tài chính (Q3) và thuật toán Bootstrap Confidence Interval cho trung vị Approximate ROI theo từng thể loại (Q1).
-4. Phân biệt rõ sự khác nhau giữa **Approximate ROI** và **Lợi nhuận ròng (Net Profit)** trong kinh tế điện ảnh (tỷ lệ ăn chia rạp chiếu, chi phí P&A, quy tắc hòa vốn tham khảo 2.0x–2.5x của Hollywood).
-5. Hỗ trợ cú pháp Matplotlib/Seaborn để xây dựng biểu đồ ma trận nhiệt (Heatmap), biểu đồ chuyển dịch cơ cấu mẫu (Diverging bar chart), biểu đồ tương quan log-scale và biểu đồ thanh sai số Forest Plot.
-6. **Hoàn thiện theo phản hồi review PR:**
-   - Đồng bộ thống nhất toàn bộ số liệu giữa output code và văn bản markdown (Median popularity 19,10 vs 16,39; số cặp phim – thể loại là 10.870 cặp sau khi làm sạch).
-   - Diễn đạt lại cẩn trọng về cơ chế dữ liệu thiếu: Bác bỏ giả thuyết MCAR, chỉ ra mối liên hệ với các biến quan sát được, khẳng định rõ không thể xác định MAR hay MNAR chỉ từ dữ liệu quan sát được, và cảnh báo nguy cơ Selection Bias khi phân tích complete-case.
-   - Bổ sung chỉ số độ lớn hiệu ứng (Rank-biserial correlation r) cho kiểm định Mann-Whitney U nhằm tránh dựa dẫm đơn thuần vào p-value siêu nhỏ do cỡ mẫu lớn.
-   - Bổ sung phân tích phân tầng theo [Thể loại x Thời kỳ phát hành (genre × era)] bên cạnh phân tầng ngân sách, hoàn thiện việc kiểm soát biến gây nhiễu thời gian (D4).
-   - Tách biệt rành mạch giữa kết quả quan sát trong dữ liệu với các giả thuyết bối cảnh bên ngoài (COVID-19, streaming, Hollywood, thiên lệch sống sót).
-   - Ghi chú rõ ràng về bản chất của thể loại đa nhãn sau khi explode (các nhóm không độc lập thống kê, CI chỉ phản ánh độ biến thiên nội bộ thể loại).
-   - Làm dịu và diễn giải thận trọng về quy tắc hòa vốn 2.0x–2.5x (rule of thumb tham khảo, không bảo đảm hòa vốn kế toán) và lưu ý USD danh nghĩa chưa điều chỉnh lạm phát.
+## 5. Verification & Responsibility
 
-### Cách thức tiếp thu, kiểm chứng và tùy biến (How it was evaluated and used):
-* **Kiểm tra tính đúng đắn toán học & thống kê:**
-  - Tự kiểm tra lại công thức Wilson Score Interval và thuật toán Bootstrap 1.000 mẫu lặp ngẫu nhiên thông qua hàm thư viện `scipy.stats` và `numpy.random.default_rng(42)`, đảm bảo không bị rò rỉ hay bias.
-  - Tự kiểm chứng tính toàn vẹn của dữ liệu: $9.961$ phim ban đầu $\rightarrow$ $4.487$ phim có đủ `budget` và `revenue` hợp lệ.
-* **Xử lý thể loại đa nhãn (Multi-label genres):**
-  - Tự kiểm tra cơ chế giải mã chuỗi JSON và áp dụng `explode()` trong pandas, xác nhận tổng số cặp (phim - thể loại) sau khi loại bỏ chuỗi rỗng là **$12.361$ dòng** và ghi chú rõ ràng cảnh báo không cộng gộp số lượng giữa các thể loại.
-* **Kiểm soát biến gây nhiễu (Confounders):**
-  - Tự thiết kế phân tầng ngân sách 3 mức ($< \$15\text{M}$, $\$15\text{M} - \$50\text{M}$, $> \$50\text{M}$) và mô hình OLS để làm rõ bức tranh thực tế về tỷ suất sinh lời của từng thể loại.
-* **Đảm bảo tính độc lập và liêm chính:**
-  - Toàn bộ kết luận phân tích, nhận định kinh tế và giải thích nguyên nhân dữ liệu khuyết thiếu đều được phân tích dựa trên kết quả số liệu thực tế được tính toán.
-  - Tất cả mã nguồn đều chạy cục bộ, có thể tái lập 100% trong môi trường Conda `movie_ds-env` của đồ án.
+LLM được sử dụng như công cụ hỗ trợ, không thay thế quá trình phân tích và đánh giá của nhóm.
+
+Notebook Q5–Q6 đã được chạy lại toàn bộ bằng môi trường `movie_ds-env` trên `data/processed/movies.csv`. Nhóm chịu trách nhiệm kiểm tra code, đọc biểu đồ, xác minh kết quả và giải thích các quyết định kỹ thuật. Những nội dung do LLM đề xuất chỉ được sử dụng sau khi được nhóm xem xét và điều chỉnh phù hợp.
+
+Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả thực nghiệm, không dựa vào nhận định chưa được kiểm chứng của LLM. Mỗi thành viên phải có khả năng giải thích phần code và phân tích mình phụ trách.
+
+## 6. Notebook 02 — Q4: Runtime & Ratings (PR #18)
+
+- LLM hỗ trợ rà soát Pearson/Spearman, Bootstrap CI, biểu đồ và hồi quy mô tả điều chỉnh đồng thời `genre`, `decade`, `log1p(vote_count)`; GitHub Copilot hỗ trợ kiểm tra cục bộ trước merge.
+- Notebook được chạy lại từ kernel sạch bằng `movie_ds-env`: 21/21 cell chạy thành công, không có traceback; output đã lưu trong notebook. Kết quả gồm Pearson r = 0,2622, Spearman ρ = 0,3007, hồi quy tuyến tính R² trong mẫu = 0,3734 và bậc hai R² trong mẫu = 0,3757.
+- Diễn giải nêu rõ chênh lệch R² nhỏ, không đo năng lực dự đoán ngoài mẫu; nhóm genre chồng lấn, nhiều so sánh subgroup chưa hiệu chỉnh, `vote_count` làm thay đổi liên hệ có điều kiện và không suy luận nhân quả.
+
+## 7. Notebook 02 — Q2: ML Research Design (PR #18)
+
+- ChatGPT hỗ trợ xác định bài toán phân loại hồi cứu trong TMDB snapshot, không trình bày như dự báo trước phát hành.
+- Hỗ trợ thiết kế nhãn P75 cố định trên development, temporal folds, phát hiện data leakage, lựa chọn baseline và hai mô hình ở Notebook 03.
+- Kiểm toán missingness của `genres` và `production_companies` giải mã JSON, loại `Unspecified` và các nhãn giữ chỗ; assertions bao phủ giá trị null/blank, danh sách rỗng, placeholder-only, nhãn hợp lệ và danh sách hỗn hợp.
+- Trên CSV đã tạo bằng pipeline chính thức, development/holdout lần lượt có 6.543/3.418 phim; cutoff P75 = 24,036 chỉ tính từ development. Missing `genres`: 32/30; `production_companies`: 195/363. Ba cửa sổ temporal CV đề xuất đều có cả hai lớp.
+- Q2 vẫn là research design: chưa train hay đánh giá mô hình. Snapshot date của TMDB không rõ và ngưỡng được định nghĩa trên toàn development trước CV, nên đánh giá dự kiến không mô phỏng forecast thuần thời gian thực.
+
+## 8. Notebook 02 — Q3: Financial Missingness & Sample Selection (PR #16)
+
+- LLM support was used to review missingness coverage, complete-case sample shifts, the Mann–Whitney comparison, and appropriate effect-size and uncertainty reporting.
+- The review led to cautious language: observed associations argue against a simple MCAR interpretation but do not distinguish MAR from MNAR; complete-case filtering may introduce selection bias. Contextual explanations such as COVID-19, streaming, and survivorship are treated as hypotheses, not findings identified by this dataset.
+
+## 9. Notebook 02 — Q1: Budget, Revenue & Approximate ROI (PR #16)
+
+- LLM support was used to review log-scale correlations, genre/era and budget stratification, descriptive regression, bootstrap intervals, and sensitivity analysis.
+- `revenue / budget` is labeled a revenue-to-budget ratio; `approx_roi = (revenue - budget) / budget` is labeled approximate ROI. Neither is net accounting profit. The 2.0x–2.5x comparison is presented only as an illustrative scenario, not a universal break-even rule.
+- Genre/era comparisons are descriptive and overlap because genres are multi-label. Financial amounts are nominal USD; findings do not establish causal genre effects or generalize beyond the selected sample.
+
+Notebook outputs and conclusions are checked against the project data by the team. LLM assistance does not replace execution, verification, or the team's responsibility for the submitted analysis.
