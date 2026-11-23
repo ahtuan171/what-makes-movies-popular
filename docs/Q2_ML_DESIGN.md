@@ -2,7 +2,7 @@
 
 **Issue:** [#13](https://github.com/ahtuan171/what-makes-movies-popular/issues/13)  
 **Nguồn:** `data/processed/movies.csv` (9.961 phim; mỗi `id` một dòng)  
-**Trạng thái:** tài liệu thiết kế từ PR #18. Kết quả huấn luyện và đánh giá trên bảng 9.961 phim nằm trong [Notebook 03](../notebooks/03_ml_question.ipynb).
+**Trạng thái:** thiết kế để nhóm review; **chưa train, chưa đánh giá model**. Chỉ xem Q2 hoàn thành sau Notebook 03.
 
 ## 1. Câu hỏi, người dùng và thời điểm thông tin
 
@@ -50,22 +50,21 @@ Bảng định hướng (số missing thực tế theo development/holdout in tr
 
 Không xóa toàn bộ phim thiếu budget; tránh coi missingness là bằng chứng nhân quả. Để đánh giá shortcut, so sánh feature set có và không có `budget`, chỉ có `release_year`, và bộ metadata tối giản.
 
-## 5. Giao thức đề xuất cho Notebook 03
+## 5. Kế hoạch Notebook 03 — chưa triển khai trong PR này
 
 1. **Baseline:** `DummyClassifier(strategy="prior")` cùng folds; thêm baseline `release_year`-only.
 2. **Hai model chính:** `LogisticRegression` và `RandomForestClassifier` (hoặc model khác có lý do rõ). Mọi preprocessing nằm trong `ColumnTransformer`/`Pipeline`; `handle_unknown="ignore"` / nhóm rare category fit train.
 3. Chọn model/hyperparameter bằng temporal CV **chỉ development**; cùng nhãn và folds. Không chọn theo final holdout.
-4. **Metrics:** Average Precision (AP), ROC-AUC, F1, confusion matrix, positive prevalence và n mỗi lớp. AP của baseline prior bằng tỷ lệ nhãn dương. Probability threshold để dự đoán nhãn cứng được chọn trên các dự đoán validation.
+4. **Metrics:** Average Precision (AP, thường gọi PR-AUC trong báo cáo), ROC-AUC, F1, confusion matrix, positive prevalence và n mỗi lớp. Baseline prior có AP gắn với prevalence; không chỉ dựa vào accuracy. Probability threshold để dự đoán nhãn cứng được chọn từ out-of-fold/validation, không từ test.
 5. Nếu xác suất được sử dụng ra quyết định, thêm Brier score/calibration. Sau khi chốt cấu hình, refit trên development và **đánh giá holdout đúng một lần**.
 6. **Error analysis:** theo năm/thập niên phát hành, ngôn ngữ, nhóm thể loại, và tình trạng thiếu budget. Feature/permutation importance chỉ để mô tả tín hiệu dự đoán, không suy luận nhân quả.
 7. **Robustness:** ablation budget/production companies/release year; P70/P80 là bài toán nhãn thay thế, báo riêng và không chọn theo holdout.
 
 ## 6. Tiêu chí kiểm tra bàn giao
 
-- [x] Notebook 02 Q2/Q4 chạy 21 cell từ kernel sạch trên `movies.csv` sinh bằng `python src/cleaning.py`. Kiểm tra lại P75, cỡ mẫu, tỷ lệ lớp, missingness và ba fold.
+- [ ] Notebook 02 chạy Restart & Run All trên `movies.csv` sinh bằng `python src/cleaning.py`; đối chiếu số mẫu, nhãn, bảng năm và missingness.
 - [x] Q2 xác định rõ *retrospective classification*, cutoff development cố định, protocol temporal CV, tránh target/data leakage và kế hoạch evaluation.
 - [ ] Nhóm phê duyệt thiết kế Q2.
-- [x] Notebook 03 chạy baseline và hai họ mô hình qua ba fold, đánh giá holdout và lưu các bảng, biểu đồ chẩn đoán.
-- [ ] Nhóm kiểm tra kết quả và viết phần diễn giải cuối ở Notebook 03.
+- [ ] Notebook 03 triển khai, chạy model và đánh giá đầy đủ; không suy diễn từ Notebook 02 rằng Q2 đã hoàn thành.
 
 **Quan trọng:** chênh lệch prevalence giữa development (25,00%) và holdout (39,53%) phản ánh thay đổi phân bố trong snapshot; nguồn gốc có thể là tuổi phim, lựa chọn mẫu hoặc cập nhật metadata, hiện chưa phân biệt được nguyên nhân.
