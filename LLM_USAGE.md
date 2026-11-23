@@ -64,3 +64,10 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 - The final run verified log-budget/log-revenue Pearson `r = 0.641`, Spearman `rho = 0.675`, and the 4,487-film sample. Removing seven budgets below USD 10,000 left the full-sample median approximate ROI and all 17 eligible genre median-rank positions unchanged; the multivariable model was also refit on the trimmed sample and its changed in-sample R2 is reported with that sample-size caveat.
 
 Notebook outputs and conclusions are checked against the project data by the team. LLM assistance does not replace execution, verification, or the team's responsibility for the submitted analysis.
+
+## 10. Notebook 03 — triển khai Q2
+
+- Yêu cầu ChatGPT lập kế hoạch rồi triển khai Notebook 03 từ giao thức đã ghi trong `docs/Q2_ML_DESIGN.md`. ChatGPT tạo mã cho pipeline tiền xử lý, cross-validation theo năm phát hành, chọn ngưỡng trên validation, chấm tập kiểm tra và sinh bảng, biểu đồ chẩn đoán.
+- ChatGPT đối chiếu hai bản ZIP cục bộ, khôi phục CSV gốc và chạy `src/cleaning.py` để tái tạo bảng 9.961 phim. Dữ liệu gốc và dữ liệu xử lý nằm trong các thư mục được Git bỏ qua.
+- Notebook 03 tái lập cùng kết quả khi chạy từ thư mục repo và thư mục `notebooks/` bằng kernel sạch trong `movie_ds-env`. Notebook 02 Q2/Q4 cũng chạy lại đủ 21 cell để đối chiếu ngưỡng, cỡ mẫu và các fold.
+- Mục kết luận trong Notebook 03 ghi các điểm nhóm cần tự diễn giải dựa trên bảng và biểu đồ đã chạy. Nhóm cần đọc và kiểm tra mã, số liệu, phương pháp và phần diễn giải trước khi sử dụng trong bài nộp.
