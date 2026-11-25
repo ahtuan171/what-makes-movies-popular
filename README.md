@@ -20,7 +20,7 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 
 | # | Câu hỏi | Người phụ trách | Loại |
 |---|---|---|---|
-| 1 | Thiếu dữ liệu tài chính và thiên lệch khi chọn mẫu complete-case | Bùi Đặng Khả Tuân | Phân tích, non-ML (trước đây là Q3) |
+| 1 | Việc thiếu dữ liệu ngân sách và doanh thu có liên quan đến đặc điểm của phim hay không, và lọc complete-case làm thay đổi cơ cấu mẫu như thế nào? | Bùi Đặng Khả Tuân | Phân tích, non-ML |
 | 2 | Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? | Nguyễn Thế Anh | Phân tích, non-ML (trước đây là Q6) |
 | 3 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích, non-ML (trước đây là Q5) |
 | 4 | Mối liên hệ giữa thời lượng và điểm đánh giá, có xét thể loại, thời kỳ và lượt bình chọn | Phạm Anh Tuấn | Phân tích, non-ML (giữ nguyên Q4) |
@@ -85,7 +85,7 @@ Bản đầy đủ nằm ở mục 0 của [notebooks/01_collection_exploration.
 
 Thứ tự câu hỏi nghiên cứu được chuẩn hóa theo độ phức tạp phân tích tăng dần (từ kiểm toán mẫu, phân tích phân nhóm đến mô hình hóa và học máy):
 
-- **Q1 (trước đây là Q3):** Việc thiếu dữ liệu ngân sách và doanh thu làm thay đổi cơ cấu mẫu phân tích như thế nào? (Bùi Đặng Khả Tuân)
+- **Q1:** Việc thiếu dữ liệu ngân sách và doanh thu có liên quan đến đặc điểm của phim hay không, và việc chỉ sử dụng các phim có đầy đủ dữ liệu tài chính làm thay đổi cơ cấu mẫu phân tích như thế nào? (Bùi Đặng Khả Tuân)
 - **Q2 (trước đây là Q6):** Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? (Nguyễn Thế Anh)
 - **Q3 (trước đây là Q5):** Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành không? (Nguyễn Thế Anh)
 - **Q4 (giữ nguyên Q4):** Thời lượng phim có liên hệ với điểm đánh giá như thế nào khi xét thể loại, giai đoạn phát hành và số lượt bình chọn? (Phạm Anh Tuấn)
@@ -96,11 +96,11 @@ Thứ tự câu hỏi nghiên cứu được chuẩn hóa theo độ phức tạ
 
 Trình bày theo thứ tự nghiên cứu chuẩn hóa Q1 – Q6:
 
-- **Q1 — Thiếu dữ liệu tài chính & thiên lệch chọn mẫu (trước đây là Q3):** Complete-case filtering chỉ giữ lại 4.487/9.961 phim (~45%), làm tỷ trọng phim tiếng Anh tăng vọt từ 72,29% lên 90,97% và làm thay đổi mạnh cơ cấu thời kỳ phát hành. Dữ liệu tài chính không thiếu ngẫu nhiên (MCAR); việc lọc complete-case dẫn đến rủi ro selection bias.
+- **Q1 — Thiếu dữ liệu tài chính & nguy cơ thiên lệch chọn mẫu:** Complete-case filtering chỉ giữ 4.487/9.961 phim (45,05%) và loại 54,95%. Tỷ trọng phim tiếng Anh tăng từ 72,29% lên 90,97% (+18,68 điểm phần trăm), còn giai đoạn 2020–2023 giảm từ 24,93% xuống 7,04%. Financial completeness liên hệ với nhóm ngôn ngữ (Chi-square = 1.452,30; Cramér's V = 0,382), giai đoạn phát hành rộng (Chi-square = 1.666,66; Cramér's V = 0,409) và phân phối popularity (rank-biserial = 0,182). Các pattern quan sát được chống lại một giả định MCAR đơn giản nhưng không phân biệt MAR với MNAR, cũng không xác định hướng hay độ lớn bias trong các ước lượng Q5.
 - **Q2 — Số thể loại và popularity (trước đây là Q6):** Trong 9.899 phim có thể loại hợp lệ, số nhãn thể loại và `popularity` có liên hệ dương rất yếu (Spearman rho = 0,0974; epsilon² = 0,0110). Trung vị popularity của nhóm 1 và 2 thể loại gần như bằng nhau; nhóm 3 thể loại nhỉnh hơn nhưng nhóm từ 4 thể loại lại giảm nhẹ, không cho thấy quy luật tăng tuyến tính.
 - **Q3 — Ngôn ngữ và điểm đánh giá (trước đây là Q5):** Trong mẫu chính gồm 8.615 phim có ít nhất 20 lượt bình chọn, khác biệt phân phối điểm giữa 10 nhóm ngôn ngữ có ý nghĩa thống kê nhưng độ lớn hiệu ứng tổng thể khiêm tốn (Kruskal–Wallis epsilon² = 0,0476). Kết quả nhạy với ngưỡng số phiếu (Korean đổi từ −0,10 điểm ở `vote_count > 0` thành +0,70 điểm ở `vote_count >= 20`), phản ánh sự thay đổi thành phần mẫu hơn là ảnh hưởng của bản thân ngôn ngữ.
 - **Q4 — Thời lượng và điểm đánh giá (giữ nguyên Q4):** Trên 9.665 phim trong mẫu Q4; Pearson r = 0,2622 và Spearman ρ = 0,3007. Hồi quy điều chỉnh có hệ số runtime 0,0678 điểm/10 phút (Bootstrap 95% CI [0,0593; 0,0775]). Mô hình bậc hai tăng R² trong mẫu từ 0,3734 lên 0,3757 (Δ = 0,0023); không suy luận nhân quả việc kéo dài phim sẽ làm tăng điểm.
-- **Q5 — Ngân sách, Doanh thu và Approximate ROI (trước đây là Q1):** Khảo sát trên 4.487 phim complete cases kế thừa từ Q1; Pearson r theo log-scale đạt 0,6407 và Spearman ρ đạt 0,6748. Median approximate ROI đạt đỉnh giai đoạn 1980–1999 và giảm dần ở các thập niên gần đây. Approximate ROI không phải là lợi nhuận ròng.
+- **Q5 — Ngân sách, Doanh thu và Approximate ROI (trước đây là Q1):** Khảo sát trên đúng 4.487 phim complete cases kế thừa mặt nạ từ Q1; Pearson r theo log-scale đạt 0,6407 và Spearman ρ đạt 0,6748. Median approximate ROI đạt đỉnh giai đoạn 1980–1999 và giảm dần ở các thập niên gần đây. Approximate ROI không phải là lợi nhuận ròng; kết luận chủ yếu áp dụng cho tập phim có dữ liệu tài chính quan sát được.
 - **Q6 — Nghiên cứu ML Phân loại hồi cứu popularity (trước đây là Q2):** Đã chốt thiết kế phân loại hồi cứu popularity trong snapshot TMDB và giao thức kiểm chứng tại `notebooks/03_ml_question.ipynb`; việc huấn luyện và so sánh mô hình được tổ chức trong PR #20.
 
 ## Cấu trúc kho mã nguồn

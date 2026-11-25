@@ -84,3 +84,10 @@ Notebook outputs and conclusions are checked against the project data by the tea
 - Hỗ trợ tổng hợp `notebooks/02_analysis.ipynb` từ các notebook chuyên biệt của từng thành viên (`02_analysis_q3_q1.ipynb`, `02_analysis_Q5_Q6.ipynb`, `02_analysis_Q2_Q4.ipynb`), bảo toàn 100% nguyên văn 49 code cells (kèm toàn bộ output và biểu đồ đã lưu) và kiểm định không xung đột biến dùng chung giữa Q1 và Q5.
 - Hỗ trợ di chuyển thiết kế nghiên cứu học máy sang `notebooks/03_ml_question.ipynb` và cập nhật tài liệu `docs/QUESTION_REORDERING.md`.
 - Toàn bộ quá trình kiểm định mã hóa hash sha256 cho từng code cell và kiểm tra cấu trúc JSON của notebook đều được thực thi và xác nhận bằng script độc lập trước khi tạo PR.
+
+## 12. Hoàn thiện Q1 — Financial Missingness & Selection-Bias Risk
+
+- Codex hỗ trợ trực tiếp tái cấu trúc Markdown và code của Q1 trong `notebooks/02_analysis.ipynb`: kiểm toán bốn trạng thái tài chính, Wilson 95% CI, heatmap có cỡ mẫu, composition shift, Chi-square diagnostics, Cramér's V, Mann–Whitney effect size và ba nhóm sensitivity analysis. Đây là hỗ trợ tạo/chỉnh code và nội dung phân tích, không chỉ tư vấn khái niệm.
+- Codex hỗ trợ chuẩn hóa hệ thống biểu đồ, viết `docs/Q1_FINAL_QA.md`, cập nhật README và kiểm tra tính thận trọng của diễn giải MCAR/MAR/MNAR. Nhóm phải độc lập review, chạy lại và có khả năng giải thích toàn bộ nội dung trước khi sử dụng.
+- Q1 được chạy từ kernel sạch bằng `movie_ds-env` trên Cleaning V2 và tái lập 9.961 phim, 4.487 complete cases, bốn trạng thái tài chính, Mann–Whitney U = 14.521.697 và rank-biserial = 0,182. Full Notebook 02 cũng được chạy thành công 98/98 cells trên bản sao tạm.
+- Kiểm định hồi quy xác nhận exact complete-case ID set không đổi và source của 79/79 cells Q2–Q5 giữ nguyên. Hai import còn thiếu và interface `movies = df_movies.copy()` ở cuối Q1 được bổ sung tối thiểu để notebook tích hợp chạy tuần tự; không thay đổi phương pháp phân tích downstream.
