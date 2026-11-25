@@ -1,5 +1,7 @@
 # Q2 Machine Learning Implementation Plan
 
+> Tài liệu lịch sử của PR #28, khi câu hỏi ML còn mang tên Q2. Giao thức hiện hành ở PR #29 dùng `src/q6_ml.py`, chọn cấu hình và ngưỡng trên Development, chấm ablation trên temporal CV. Xem [QA Q6](../../Q6_FINAL_QA.md) để chạy và kiểm chứng phiên bản tích hợp.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Triển khai hoàn chỉnh bài toán Machine Learning Q2 (phân loại hồi cứu phim có độ phổ biến cao trong TMDB) vào tệp `notebooks/03_ml_question.ipynb` theo đúng thiết kế khoa học trong `docs/Q2_ML_DESIGN.md`.

@@ -2,7 +2,7 @@
 
 **Issue:** [#13](https://github.com/ahtuan171/what-makes-movies-popular/issues/13)  
 **Nguồn:** `data/processed/movies.csv` (9.961 phim; mỗi `id` một dòng)  
-**Trạng thái:** thiết kế gốc của câu hỏi Q6 (trước đây là Q2). Notebook 03 trên PR #28 triển khai giao thức tích hợp. Hai PR tiền nhiệm đã xem kết quả Holdout 2018–2023, vì vậy kết quả tích hợp trên cohort này cần được đọc cùng lịch sử đó.
+**Trạng thái:** thiết kế gốc của câu hỏi Q6 (trước đây là Q2). PR #29 triển khai giao thức tích hợp trong Notebook 03 và `src/q6_ml.py`. PR #20 và #28 đã xem kết quả Holdout 2018–2023, vì vậy kết quả tích hợp trên cohort này cần được đọc cùng lịch sử đó.
 
 ## 1. Câu hỏi, người dùng và thời điểm thông tin
 
