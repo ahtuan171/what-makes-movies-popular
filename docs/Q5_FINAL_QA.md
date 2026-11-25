@@ -2,6 +2,8 @@
 
 **Trạng thái: ĐẠT — đã chạy và đối chiếu trên Cleaning V2 ngày 25/11/2026 bằng `movie_ds-env`.** PR chỉ được chuyển khỏi draft sau khi toàn bộ kiểm tra dưới đây đạt; chưa merge.
 
+**Kiểm chứng sau commit `da1b2d9`: ĐẠT.** Commit loại dependency ẩn của cell tương quan pooled bằng cách gọi trực tiếp `stats.spearmanr` với cùng guard kiểm tra biến thiên; không đổi mẫu, phép đo hay phương pháp thống kê.
+
 ## Thay đổi
 
 - Dùng `df_movies` và `is_complete_case` từ Q1; kiểm tra ID duy nhất, số phim, ngân sách/doanh thu hữu hạn và dương.
@@ -36,6 +38,7 @@ Kết quả nổi bật: Music và Romance có median ROI cao nhất trong 17 th
 2. Q5 gốc trên `main` và Q5 mới chạy từ kernel sạch trên cùng CSV trong `movie_ds-env`; các đối chiếu liệt kê phía trên đều đạt.
 3. Cả bảy figure render đủ. Đã kiểm tra title, legend, axis, annotation, nhãn cỡ mẫu, heatmap che ô n < 20 và bố cục ở ảnh PNG thực; sau sửa annotation, không còn chồng nhãn đáng kể.
 4. Toàn bộ Notebook 02 chạy thành công trên bản sao tạm. Notebook chính chỉ nhận output mới của Q5; 87 cell Q1–Q4, gồm source, metadata, execution count và output, khớp nguyên trạng với head PR trước QA.
+5. Sau commit `da1b2d9`, chạy lại toàn bộ notebook từ kernel sạch: 48/48 code cell thành công, không traceback và đủ 7/7 hình Q5. Sáu cell output thống kê Q5 khớp nguyên văn với commit trước sửa dependency, gồm Pearson 0,6407, Spearman 0,6748, các bảng/CI, hệ số và sensitivity. So sánh Git xác nhận 87/87 cell Q1–Q4 không đổi giữa parent và commit này; lần render lại chỉ sinh ID HTML và địa chỉ object tạm khác nhau trong `pandas.Styler`, không thay đổi số liệu.
 
 ## Giới hạn
 

@@ -110,5 +110,7 @@ Notebook outputs and conclusions are checked against the project data by the tea
 
 ## 16. Rà soát Q5 — Budget, Revenue & Approximate ROI
 
-- ChatGPT trực tiếp hỗ trợ chỉnh code và Markdown Q5 trên nhánh riêng: dùng mặt nạ Q1, parser Q2, thêm kiểm tra dữ liệu và biểu đồ, sửa tổng kết sai hoặc lỗi thời, giữ đặc tả thống kê gốc.
-- Chỉ kiểm tra cấu trúc và phạm vi thay đổi qua GitHub; chưa chạy notebook trên CSV Cleaning V2. Đầu ra Q5 được xóa để tránh dùng số liệu cũ; các cell trước Q5 được giữ nguyên. Người phụ trách cần tự kiểm chứng, hiểu và hoàn thiện nội dung học thuật phù hợp quy định môn học về AI trước khi nộp.
+- Codex trực tiếp hỗ trợ chỉnh code, Markdown và biểu đồ Q5 trên nhánh riêng: dùng mặt nạ Q1, parser Q2, thêm assertions dữ liệu/alignment, sửa tổng kết sai hoặc lỗi thời và cải thiện khả năng đọc của annotation. Đặc tả thống kê gốc, bootstrap seed, ngưỡng mẫu, phân tầng, hồi quy và sensitivity được giữ nguyên.
+- Codex phát hiện và sửa dependency ẩn khi cell tương quan pooled gọi helper Spearman ở cell trước. Commit `da1b2d9` gọi trực tiếp `stats.spearmanr` với cùng guard, nên cell không còn phụ thuộc helper; phương pháp và kết quả không đổi.
+- Q5 gốc trên `main`, Q5 mới và toàn bộ Notebook 02 đã được chạy từ kernel sạch bằng `movie_ds-env` trên cùng CSV Cleaning V2. Lần kiểm chứng cuối sau `da1b2d9` chạy thành công 48/48 code cell, không traceback, đủ 7 hình; Pearson 0,6407, Spearman 0,6748, bảng genre/era, bootstrap CI, phân tầng, hệ số hồi quy và sensitivity khớp kết quả trước sửa dependency. So sánh Git xác nhận 87/87 cell Q1–Q4 không bị thay đổi.
+- Nhóm chịu trách nhiệm đọc lại code và hình, hiểu các giới hạn complete-case/nominal USD/genre chồng lấn, và chỉ sử dụng nội dung sau khi tự xác nhận phù hợp quy định môn học về AI.
