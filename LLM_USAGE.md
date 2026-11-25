@@ -48,6 +48,16 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 - Hỗ trợ thiết kế nhãn P75 cố định trên development, temporal folds, phát hiện data leakage, lựa chọn baseline và hai mô hình ở Notebook 03.
 - Kiểm toán missingness của `genres` và `production_companies` giải mã JSON, loại `Unspecified` và các nhãn giữ chỗ; assertions bao phủ giá trị null/blank, danh sách rỗng, placeholder-only, nhãn hợp lệ và danh sách hỗn hợp.
 - Trên CSV đã tạo bằng pipeline chính thức, development/holdout lần lượt có 6.543/3.418 phim; cutoff P75 = 24,036 chỉ tính từ development. Missing `genres`: 32/30; `production_companies`: 195/363. Ba cửa sổ temporal CV đề xuất đều có cả hai lớp.
+
+## 8. Notebook 03 — Q2: Machine Learning Implementation
+
+- Hỗ trợ thiết kế và xây dựng module tái sử dụng `src/q2_ml.py` đóng gói toàn bộ quy trình tiền xử lý, ColumnTransformer, expanding-window temporal CV và hàm đánh giá holdout.
+- Hỗ trợ rà soát tránh rò rỉ dữ liệu (loại bỏ `revenue`, `vote_average`, `vote_count`, `id`, `popularity`), mã hóa đa nhãn Multi-hot cho `genres` với từ điển học từ train, One-Hot cho `original_language`, imputation kèm missing indicator cho `budget` và `runtime`.
+- Hướng dẫn triển khai mô hình học máy: so sánh `DummyClassifier(strategy="prior")`, `Year-Only Logistic`, `LogisticRegression` và `RandomForestClassifier`.
+- Tối ưu hóa ngưỡng xác suất (probability threshold) trên dự đoán Out-Of-Fold của tập Development để tối đa hóa F1-score thay vì dùng ngưỡng mặc định 0.5.
+- Đánh giá trên tập Holdout (2018–2023) với PR-AUC (Average Precision), ROC-AUC, F1, Accuracy, Brier score, Confusion Matrix và Permutation Importance.
+- Hỗ trợ thiết kế thử nghiệm bóc tách (Ablation Study) phát hiện tác động của việc thiếu hụt ngân sách (75% missing ở holdout) và phân tích sai số theo năm phát hành.
+- Notebook 03 đã được chạy thành công 23/23 cells trên kernel `movie_ds-env` với đầy đủ đồ thị trực quan hóa và báo cáo số liệu.
 - Q2 vẫn là research design: chưa train hay đánh giá mô hình. Snapshot date của TMDB không rõ và ngưỡng được định nghĩa trên toàn development trước CV, nên đánh giá dự kiến không mô phỏng forecast thuần thời gian thực.
 
 ## 8. Notebook 02 — Q3: Financial Missingness & Sample Selection (PR #16)

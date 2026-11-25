@@ -21,7 +21,7 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 | # | Câu hỏi | Người phụ trách | Loại |
 |---|---|---|---|
 | 1 | Mối liên hệ giữa ngân sách và doanh thu theo thể loại và thời kỳ phát hành | Bùi Đặng Khả Tuân | Phân tích, non-ML · PR #16 |
-| 2 | Phân loại hồi cứu phim có popularity cao trong snapshot TMDB | Phạm Anh Tuấn | ML · mới thiết kế, PR #18; triển khai ở Notebook 03 |
+| 2 | Phân loại hồi cứu phim có popularity cao trong snapshot TMDB | Phạm Anh Tuấn | ML · Hoàn thành tại Notebook 03 |
 | 3 | Thiếu dữ liệu tài chính và thiên lệch khi chọn mẫu complete-case | Bùi Đặng Khả Tuân | Phân tích, non-ML · PR #16 |
 | 4 | Mối liên hệ giữa thời lượng và điểm đánh giá, có xét thể loại, thời kỳ và lượt bình chọn | Phạm Anh Tuấn | Phân tích, non-ML · PR #18 |
 | 5 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích, non-ML |
