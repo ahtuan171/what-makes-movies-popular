@@ -102,3 +102,8 @@ Notebook outputs and conclusions are checked against the project data by the tea
 - Codex chỉnh trực tiếp code dùng chung dữ liệu, kiểm toán lọc mẫu, bố cục và biểu đồ, đồng thời cập nhật tài liệu QA. Các phép kiểm định, công thức hiệu ứng, seed bootstrap và diễn giải chính hiện có của nhóm được giữ.
 - Codex chạy notebook từ kernel sạch và đối chiếu mẫu, chỉ số tham chiếu cùng kết quả downstream. Đề bài giới hạn LLM ở vai trò gia sư. Người phụ trách cần tự kiểm chứng, hiểu và viết phần diễn giải học thuật sử dụng trong bài nộp.
 - Trong follow-up PR #25, Codex chỉnh cách trình bày các kết quả hiện có, viết lại ngắn gọn các đoạn diễn giải, thêm bảng phát hiện sinh từ kết quả đã tính và chạy lại Q3 để đối chiếu mẫu cùng chỉ số thống kê.
+
+## 15. Rà soát Q4 — Runtime & Audience Rating
+
+- Codex trực tiếp chỉnh code dùng chung dữ liệu và bộ phân tích nhãn thể loại, sắp xếp lại notebook, cập nhật sáu biểu đồ và rút gọn phần diễn giải. Các ngưỡng, seed, số lần bootstrap và mô hình mô tả được giữ.
+- Codex chạy Q4 gốc, Q4 mới và toàn bộ Notebook 02, đối chiếu mẫu cùng kết quả và kiểm tra riêng ảnh hưởng của nhãn thể loại V1. Người phụ trách cần tự kiểm chứng, giải thích mọi bước và tuân thủ quy định về AI của môn học khi chuẩn bị bài nộp.
