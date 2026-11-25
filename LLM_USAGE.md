@@ -101,3 +101,4 @@ Notebook outputs and conclusions are checked against the project data by the tea
 
 - Codex chỉnh trực tiếp code dùng chung dữ liệu, kiểm toán lọc mẫu, bố cục và biểu đồ, đồng thời cập nhật tài liệu QA. Các phép kiểm định, công thức hiệu ứng, seed bootstrap và diễn giải chính hiện có của nhóm được giữ.
 - Codex chạy notebook từ kernel sạch và đối chiếu mẫu, chỉ số tham chiếu cùng kết quả downstream. Đề bài giới hạn LLM ở vai trò gia sư. Người phụ trách cần tự kiểm chứng, hiểu và viết phần diễn giải học thuật sử dụng trong bài nộp.
+- Trong follow-up PR #25, Codex chỉnh cách trình bày các kết quả hiện có, viết lại ngắn gọn các đoạn diễn giải, thêm bảng phát hiện sinh từ kết quả đã tính và chạy lại Q3 để đối chiếu mẫu cùng chỉ số thống kê.

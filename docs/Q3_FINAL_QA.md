@@ -21,3 +21,5 @@ Các kết quả khớp tham chiếu ở độ chính xác yêu cầu. Korean tr
 Q3 đã chạy từ kernel sạch trong `movie_ds-env` và lưu sáu hình. Toàn bộ 47 ô code của Notebook 02 chạy thành công trên bản sao tạm. So với lần chạy `main`, 80 ô ngoài Q3 khớp về nội dung và kết quả dạng văn bản. Tái lập bằng **Restart Kernel and Run All** với CSV do `python src/cleaning.py` sinh ra.
 
 Khi tự rà soát phần diễn giải, người phụ trách cần giải thích mẫu còn lại thay đổi ra sao theo ngưỡng phiếu, liên hệ với cơ cấu mẫu ở Q1, và nêu giới hạn do nhóm người bình chọn, các yếu tố ngoài thập niên và thời điểm snapshot.
+
+Follow-up PR #25 hiển thị lại bảng tổng hợp hướng chênh lệch theo thời kỳ, bổ sung trung vị phiếu và điểm cho `Chinese` và `cn`, và đánh dấu cỡ mẫu nhỏ ở ngưỡng 100 phiếu. Lần chạy đối chiếu với commit trước xác nhận đúng cùng 8.615 ID theo cùng thứ tự và các bảng kết quả thống kê khớp. Sáu hình được lưu lại, và 80 ô ngoài Q3 khớp với `main` cả nội dung lẫn đầu ra đã lưu.
