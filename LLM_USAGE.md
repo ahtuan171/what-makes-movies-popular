@@ -63,4 +63,11 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 - Genre/era comparisons are descriptive and overlap because genres are multi-label. Financial amounts are nominal USD; findings do not establish causal genre effects or generalize beyond the selected sample.
 - The final run verified log-budget/log-revenue Pearson `r = 0.641`, Spearman `rho = 0.675`, and the 4,487-film sample. Removing seven budgets below USD 10,000 left the full-sample median approximate ROI and all 17 eligible genre median-rank positions unchanged; the multivariable model was also refit on the trimmed sample and its changed in-sample R2 is reported with that sample-size caveat.
 
+## 10. Pipeline làm sạch dữ liệu & Kiểm định hồi quy (Branch: fix/cleaning-consistency)
+
+- Hỗ trợ rà soát các bất cập giữa quyết định tiền xử lý ở Notebook 01 và pipeline chính thức `src/cleaning.py`: chuẩn hóa `vote_average` khi `vote_count == 0` thành `NaN`, bảo toàn điểm 0 ở 2 phim có bình chọn dương, loại bỏ nhãn placeholder `'Unspecified'` khỏi danh sách thể loại và hãng sản xuất, chuẩn hóa khoảng trắng/dòng mới trước khi đối soát placeholder văn bản `overview` và `tagline`.
+- Hỗ trợ xây dựng bộ 13 unit tests trong `tests/test_cleaning.py` trên dữ liệu tổng hợp (synthetic DataFrames) và hàm xác thực `validate_cleaning`.
+- Hỗ trợ thiết kế quy trình kiểm định hồi quy so sánh toàn diện V1 và V2 theo từng ID phim, xác nhận tính bất biến của các thuộc tính không thay đổi và kiểm tra thực nghiệm tính tương thích của dữ liệu sau chuẩn hóa với các kết quả tham chiếu của Q1–Q6.
+- Toàn bộ code, unit tests và kiểm định hồi quy trên tập dữ liệu chính thức đều được thực thi và xác nhận bằng script độc lập trước khi cập nhật dữ liệu và báo cáo chất lượng `docs/CLEANING_V2_QA.md`.
+
 Notebook outputs and conclusions are checked against the project data by the team. LLM assistance does not replace execution, verification, or the team's responsibility for the submitted analysis.
