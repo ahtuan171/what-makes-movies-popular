@@ -1,6 +1,6 @@
 # Q5 QA — Ngân sách, doanh thu và approximate ROI
 
-**Trạng thái: STATIC REVIEW ONLY — CHƯA CHẠY CLEANING V2.** Không dùng báo cáo này như chứng nhận kết quả đã chạy. PR là draft để kiểm tra kỹ thuật; không merge trước khi kiểm chứng.
+**Trạng thái: ĐẠT — đã chạy và đối chiếu trên Cleaning V2 ngày 25/11/2026 bằng `movie_ds-env`.** PR chỉ được chuyển khỏi draft sau khi toàn bộ kiểm tra dưới đây đạt; chưa merge.
 
 ## Thay đổi
 
@@ -11,27 +11,31 @@
 - Giữ bảng thống kê tài chính, top ROI, CI, cỡ mẫu, bảng phân tầng, hệ số hồi quy và bảng độ nhạy thứ hạng/hồi quy. Thêm kiểm tra thẳng hàng, hữu hạn, hạng ma trận. Thiếu hạng hoặc target không biến thiên phải báo lỗi.
 - Thêm hình mean/median, tương quan theo genre, heatmap (che ô n < 20), hệ số trước/sau lọc; tách scatter và forest plot thành hình riêng; dùng ba panel riêng cho số tiền, multiplier và coverage thay cho trục đôi. Annotation phim lấy tọa độ từ dữ liệu. Thêm bảng phát hiện động.
 - Sửa số mục 5.x, tham chiếu Q1 thay Q3, bỏ số cặp genre ghi cứng; sửa tổng kết Q5 cuối notebook và README vì không khớp kết quả lịch sử (era trước 1980 cao nhất trong bảng gốc, không phải 1980–1999; Animation/Mystery không phải hai genre dẫn đầu).
-- Giữ nguyên 87 cell trước Q5 (nội dung, metadata, execution count, output); chỉ chỉnh đoạn Q5 của cell tổng kết chung. Các output Q5 cũ được xóa có chủ đích; chưa sinh output mới. Không xóa notebook tham chiếu, không sửa cleaning.py hay dataset.
+- Giữ nguyên 87 cell trước Q5 (nội dung, metadata, execution count, output); chỉ chỉnh đoạn Q5 của cell tổng kết chung. Đã lưu output Q5 mới từ lần chạy sạch; không xóa notebook tham chiếu, không sửa `cleaning.py` hay dataset.
+- Sau kiểm tra trực quan, tách vị trí ba annotation trên scatter để nhãn không chồng nhau; đây là sửa lỗi đọc hình duy nhất, không thay đổi số liệu hay phương pháp.
 
-## Đối chiếu cần thực hiện
+## Đối chiếu thực tế
 
-| Chỉ số | Tham chiếu lịch sử (không phải kết quả PR) | Q5 gốc trên V2 / Q5 mới trên V2 |
-|---|---:|---|
-| Cỡ mẫu | 4.487 | Chưa chạy |
-| Coverage | 45,05% | Chưa chạy |
-| Pearson log10 / Spearman | 0,6407 / 0,6748 | Chưa chạy |
-| Median ROI / multiplier | 1,54 / 2,54x | Chưa chạy |
-| Mean ROI trước/sau | 8,69 / 4,98 | Chưa chạy |
-| Số phim bỏ thử / mẫu còn lại | 7 / 4.480 | Chưa chạy |
-| Hệ số log-budget trước/sau | 0,8756 / 0,8848 | Chưa chạy |
-| R² trước/sau | 0,4459 / 0,4217 | Chưa chạy |
+| Chỉ số | Q5 gốc trên V2 | Q5 mới trên V2 |
+|---|---:|---:|
+| Cỡ mẫu / coverage | 4.487 / 45,05% | 4.487 / 45,05% |
+| Pearson log10 / Spearman | 0,6407 / 0,6748 | 0,6407 / 0,6748 |
+| Median ROI / multiplier | 1,5374 / 2,5374x | 1,5374 / 2,5374x |
+| Mean ROI trước/sau lọc | 8,6885 / 4,9840 | 8,6885 / 4,9840 |
+| Số phim bỏ thử / mẫu còn lại | 7 / 4.480 | 7 / 4.480 |
+| Hệ số log-budget trước/sau | 0,8756 / 0,8848 | 0,8756 / 0,8848 |
+| R² trước/sau | 0,4459 / 0,4217 | 0,4459 / 0,4217 |
 
-## Nghiệm thu
+Tập 4.487 ID và thứ tự ID khớp tuyệt đối. Cùng khớp 12.361 cặp ID–genre, 19 thể loại, toàn bộ bảng genre/era, bootstrap percentile CI 95% (1.000 lần, seed 42), các ô phân tầng và cỡ mẫu, 15 hệ số hồi quy, thứ hạng 17/17 thể loại và mọi kết quả sensitivity. Không có chênh lệch số học giữa Q5 gốc và Q5 mới.
 
-1. Dùng môi trường movie_ds-env và CSV Cleaning V2 đúng phiên bản; không commit raw/processed data.
-2. Chạy notebook main trước thay đổi và notebook nhánh này trên cùng CSV, từ kernel sạch, lưu bản tạm để đối chiếu. So sánh ID và thứ tự, bảng genre/era, CI, cặp ID–genre, ô phân tầng, rank và hệ số OLS, R², thứ hạng và độ nhạy. Giải thích chênh lệch do chuẩn hóa nhãn nếu có; không ép kết quả bằng số lịch sử.
-3. Kiểm tra bố cục bảy figure, nhãn, annotation, các ô nhỏ và khả năng đọc. Chỉ lưu lại output mới của Q5; giữ các cell và output khác.
-4. Chạy toàn bộ Notebook 02 trên bản sao; kiểm tra kết quả downstream, cập nhật QA, README và phát hiện thực tế. Người phụ trách tự kiểm chứng và hoàn thiện diễn giải học thuật theo quy định môn học.
+Kết quả nổi bật: Music và Romance có median ROI cao nhất trong 17 thể loại đủ mẫu (1,9455 và 1,9075). Pre-1980 có median multiplier 6,00x với coverage 48,13%; coverage 2020–2023 là 12,73%. Science Fiction có Spearman genre cao nhất (0,781). Mean ROI giảm mạnh khi bỏ 7 ngân sách cực nhỏ, trong khi median đổi từ 1,5374 xuống 1,5370 và toàn bộ thứ hạng genre giữ nguyên.
+
+## Nghiệm thu đã thực hiện
+
+1. CSV chính thức có SHA-256 `8cae1a889381a30b3218d753318b8e63c24a611ac666b3f18a2008b989e44d18`, khớp từng byte với bản tái tạo từ `src/cleaning.py`: 9.961 ID duy nhất, 4.487 complete cases.
+2. Q5 gốc trên `main` và Q5 mới chạy từ kernel sạch trên cùng CSV trong `movie_ds-env`; các đối chiếu liệt kê phía trên đều đạt.
+3. Cả bảy figure render đủ. Đã kiểm tra title, legend, axis, annotation, nhãn cỡ mẫu, heatmap che ô n < 20 và bố cục ở ảnh PNG thực; sau sửa annotation, không còn chồng nhãn đáng kể.
+4. Toàn bộ Notebook 02 chạy thành công trên bản sao tạm. Notebook chính chỉ nhận output mới của Q5; 87 cell Q1–Q4, gồm source, metadata, execution count và output, khớp nguyên trạng với head PR trước QA.
 
 ## Giới hạn
 
