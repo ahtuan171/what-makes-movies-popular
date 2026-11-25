@@ -107,3 +107,8 @@ Notebook outputs and conclusions are checked against the project data by the tea
 
 - Codex trực tiếp chỉnh code dùng chung dữ liệu và bộ phân tích nhãn thể loại, sắp xếp lại notebook, cập nhật sáu biểu đồ và rút gọn phần diễn giải. Các ngưỡng, seed, số lần bootstrap và mô hình mô tả được giữ.
 - Codex chạy Q4 gốc, Q4 mới và toàn bộ Notebook 02, đối chiếu mẫu cùng kết quả và kiểm tra riêng ảnh hưởng của nhãn thể loại V1. Người phụ trách cần tự kiểm chứng, giải thích mọi bước và tuân thủ quy định về AI của môn học khi chuẩn bị bài nộp.
+
+## 16. Rà soát Q5 — Budget, Revenue & Approximate ROI
+
+- ChatGPT trực tiếp hỗ trợ chỉnh code và Markdown Q5 trên nhánh riêng: dùng mặt nạ Q1, parser Q2, thêm kiểm tra dữ liệu và biểu đồ, sửa tổng kết sai hoặc lỗi thời, giữ đặc tả thống kê gốc.
+- Chỉ kiểm tra cấu trúc và phạm vi thay đổi qua GitHub; chưa chạy notebook trên CSV Cleaning V2. Đầu ra Q5 được xóa để tránh dùng số liệu cũ; các cell trước Q5 được giữ nguyên. Người phụ trách cần tự kiểm chứng, hiểu và hoàn thiện nội dung học thuật phù hợp quy định môn học về AI trước khi nộp.
