@@ -96,3 +96,8 @@ Notebook outputs and conclusions are checked against the project data by the tea
 
 - Yêu cầu Codex rà soát và chỉnh Q2 trên Cleaning V2. Codex trực tiếp sửa code, Markdown, biểu đồ và tài liệu QA, đồng thời thêm bootstrap theo cặp cho Spearman theo thập niên. Các phép kiểm định và quy tắc chọn mẫu gốc được giữ.
 - Codex chạy kiểm tra từ kernel sạch, đối chiếu kết quả với tham chiếu và ghi lại các thay đổi trong `docs/Q2_FINAL_QA.md`. Đề bài giới hạn LLM ở vai trò gia sư. Nhóm cần đối chiếu quy định môn học và tự thực hiện, giải thích phần phân tích dùng để nộp.
+
+## 14. Rà soát kỹ thuật Q3 — Original Language & Rating
+
+- Codex chỉnh trực tiếp code dùng chung dữ liệu, kiểm toán lọc mẫu, bố cục và biểu đồ, đồng thời cập nhật tài liệu QA. Các phép kiểm định, công thức hiệu ứng, seed bootstrap và diễn giải chính hiện có của nhóm được giữ.
+- Codex chạy notebook từ kernel sạch và đối chiếu mẫu, chỉ số tham chiếu cùng kết quả downstream. Đề bài giới hạn LLM ở vai trò gia sư. Người phụ trách cần tự kiểm chứng, hiểu và viết phần diễn giải học thuật sử dụng trong bài nộp.
