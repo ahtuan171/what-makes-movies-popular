@@ -73,4 +73,54 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 - Genre/era comparisons are descriptive and overlap because genres are multi-label. Financial amounts are nominal USD; findings do not establish causal genre effects or generalize beyond the selected sample.
 - The final run verified log-budget/log-revenue Pearson `r = 0.641`, Spearman `rho = 0.675`, and the 4,487-film sample. Removing seven budgets below USD 10,000 left the full-sample median approximate ROI and all 17 eligible genre median-rank positions unchanged; the multivariable model was also refit on the trimmed sample and its changed in-sample R2 is reported with that sample-size caveat.
 
+## 10. Pipeline làm sạch dữ liệu & Kiểm định hồi quy (Branch: fix/cleaning-consistency)
+
+- Hỗ trợ rà soát các bất cập giữa quyết định tiền xử lý ở Notebook 01 và pipeline chính thức `src/cleaning.py`: chuẩn hóa `vote_average` khi `vote_count == 0` thành `NaN`, bảo toàn điểm 0 ở 2 phim có bình chọn dương, loại bỏ nhãn placeholder `'Unspecified'` khỏi danh sách thể loại và hãng sản xuất, chuẩn hóa khoảng trắng/dòng mới trước khi đối soát placeholder văn bản `overview` và `tagline`.
+- Hỗ trợ xây dựng bộ 13 unit tests trong `tests/test_cleaning.py` trên dữ liệu tổng hợp (synthetic DataFrames) và hàm xác thực `validate_cleaning`.
+- Hỗ trợ thiết kế quy trình kiểm định hồi quy so sánh toàn diện V1 và V2 theo từng ID phim, xác nhận tính bất biến của các thuộc tính không thay đổi và kiểm tra thực nghiệm tính tương thích của dữ liệu sau chuẩn hóa với các kết quả tham chiếu của Q1–Q6.
+- Toàn bộ code, unit tests và kiểm định hồi quy trên tập dữ liệu chính thức đều được thực thi và xác nhận bằng script độc lập trước khi cập nhật dữ liệu và báo cáo chất lượng `docs/CLEANING_V2_QA.md`.
+
 Notebook outputs and conclusions are checked against the project data by the team. LLM assistance does not replace execution, verification, or the team's responsibility for the submitted analysis.
+
+## 11. Tái cấu trúc và Chuẩn hóa Thứ tự Câu hỏi Nghiên cứu (Branch: refactor/research-question-order)
+
+- Hỗ trợ xây dựng chiến lược ánh xạ an toàn (collision-safe mapping) để chuyển đổi thứ tự 6 câu hỏi nghiên cứu theo độ phức tạp phân tích tăng dần:
+  * Q1 mới (Q3 cũ): Thiếu dữ liệu tài chính & thiên lệch chọn mẫu (Bùi Đặng Khả Tuân).
+  * Q2 mới (Q6 cũ): Số lượng thể loại & Độ phổ biến (Nguyễn Thế Anh).
+  * Q3 mới (Q5 cũ): Ngôn ngữ gốc & Điểm đánh giá (Nguyễn Thế Anh).
+  * Q4 mới (Q4 cũ): Thời lượng & Điểm đánh giá (Phạm Anh Tuấn).
+  * Q5 mới (Q1 cũ): Ngân sách, Doanh thu & Tỷ suất ROI xấp xỉ (Bùi Đặng Khả Tuân).
+  * Q6 mới (Q2 cũ): Học máy – Phân loại hồi cứu độ phổ biến (Phạm Anh Tuấn).
+- Hỗ trợ tổng hợp `notebooks/02_analysis.ipynb` từ các notebook chuyên biệt của từng thành viên (`02_analysis_q3_q1.ipynb`, `02_analysis_Q5_Q6.ipynb`, `02_analysis_Q2_Q4.ipynb`), bảo toàn 100% nguyên văn 49 code cells (kèm toàn bộ output và biểu đồ đã lưu) và kiểm định không xung đột biến dùng chung giữa Q1 và Q5.
+- Hỗ trợ di chuyển thiết kế nghiên cứu học máy sang `notebooks/03_ml_question.ipynb` và cập nhật tài liệu `docs/QUESTION_REORDERING.md`.
+- Toàn bộ quá trình kiểm định mã hóa hash sha256 cho từng code cell và kiểm tra cấu trúc JSON của notebook đều được thực thi và xác nhận bằng script độc lập trước khi tạo PR.
+
+## 12. Hoàn thiện Q1 — Financial Missingness & Selection-Bias Risk
+
+- Codex hỗ trợ trực tiếp tái cấu trúc Markdown và code của Q1 trong `notebooks/02_analysis.ipynb`: kiểm toán bốn trạng thái tài chính, Wilson 95% CI, heatmap có cỡ mẫu, composition shift, Chi-square diagnostics, Cramér's V, Mann–Whitney effect size và ba nhóm sensitivity analysis. Đây là hỗ trợ tạo/chỉnh code và nội dung phân tích, không chỉ tư vấn khái niệm.
+- Codex hỗ trợ chuẩn hóa hệ thống biểu đồ, viết `docs/Q1_FINAL_QA.md`, cập nhật README và kiểm tra tính thận trọng của diễn giải MCAR/MAR/MNAR. Nhóm phải độc lập review, chạy lại và có khả năng giải thích toàn bộ nội dung trước khi sử dụng.
+- Q1 được chạy từ kernel sạch bằng `movie_ds-env` trên Cleaning V2 và tái lập 9.961 phim, 4.487 complete cases, bốn trạng thái tài chính, Mann–Whitney U = 14.521.697 và rank-biserial = 0,182. Full Notebook 02 cũng được chạy thành công 98/98 cells trên bản sao tạm.
+- Kiểm định hồi quy xác nhận exact complete-case ID set không đổi và source của 79/79 cells Q2–Q5 giữ nguyên. Hai import còn thiếu và interface `movies = df_movies.copy()` ở cuối Q1 được bổ sung tối thiểu để notebook tích hợp chạy tuần tự; không thay đổi phương pháp phân tích downstream.
+
+## 13. Rà soát Q2 — Genre Count & Popularity
+
+- Yêu cầu Codex rà soát và chỉnh Q2 trên Cleaning V2. Codex trực tiếp sửa code, Markdown, biểu đồ và tài liệu QA, đồng thời thêm bootstrap theo cặp cho Spearman theo thập niên. Các phép kiểm định và quy tắc chọn mẫu gốc được giữ.
+- Codex chạy kiểm tra từ kernel sạch, đối chiếu kết quả với tham chiếu và ghi lại các thay đổi trong `docs/Q2_FINAL_QA.md`. Đề bài giới hạn LLM ở vai trò gia sư. Nhóm cần đối chiếu quy định môn học và tự thực hiện, giải thích phần phân tích dùng để nộp.
+
+## 14. Rà soát kỹ thuật Q3 — Original Language & Rating
+
+- Codex chỉnh trực tiếp code dùng chung dữ liệu, kiểm toán lọc mẫu, bố cục và biểu đồ, đồng thời cập nhật tài liệu QA. Các phép kiểm định, công thức hiệu ứng, seed bootstrap và diễn giải chính hiện có của nhóm được giữ.
+- Codex chạy notebook từ kernel sạch và đối chiếu mẫu, chỉ số tham chiếu cùng kết quả downstream. Đề bài giới hạn LLM ở vai trò gia sư. Người phụ trách cần tự kiểm chứng, hiểu và viết phần diễn giải học thuật sử dụng trong bài nộp.
+- Trong follow-up PR #25, Codex chỉnh cách trình bày các kết quả hiện có, viết lại ngắn gọn các đoạn diễn giải, thêm bảng phát hiện sinh từ kết quả đã tính và chạy lại Q3 để đối chiếu mẫu cùng chỉ số thống kê.
+
+## 15. Rà soát Q4 — Runtime & Audience Rating
+
+- Codex trực tiếp chỉnh code dùng chung dữ liệu và bộ phân tích nhãn thể loại, sắp xếp lại notebook, cập nhật sáu biểu đồ và rút gọn phần diễn giải. Các ngưỡng, seed, số lần bootstrap và mô hình mô tả được giữ.
+- Codex chạy Q4 gốc, Q4 mới và toàn bộ Notebook 02, đối chiếu mẫu cùng kết quả và kiểm tra riêng ảnh hưởng của nhãn thể loại V1. Người phụ trách cần tự kiểm chứng, giải thích mọi bước và tuân thủ quy định về AI của môn học khi chuẩn bị bài nộp.
+
+## 16. Rà soát Q5 — Budget, Revenue & Approximate ROI
+
+- Codex trực tiếp hỗ trợ chỉnh code, Markdown và biểu đồ Q5 trên nhánh riêng: dùng mặt nạ Q1, parser Q2, thêm assertions dữ liệu/alignment, sửa tổng kết sai hoặc lỗi thời và cải thiện khả năng đọc của annotation. Đặc tả thống kê gốc, bootstrap seed, ngưỡng mẫu, phân tầng, hồi quy và sensitivity được giữ nguyên.
+- Codex phát hiện và sửa dependency ẩn khi cell tương quan pooled gọi helper Spearman ở cell trước. Commit `da1b2d9` gọi trực tiếp `stats.spearmanr` với cùng guard, nên cell không còn phụ thuộc helper; phương pháp và kết quả không đổi.
+- Q5 gốc trên `main`, Q5 mới và toàn bộ Notebook 02 đã được chạy từ kernel sạch bằng `movie_ds-env` trên cùng CSV Cleaning V2. Lần kiểm chứng cuối sau `da1b2d9` chạy thành công 48/48 code cell, không traceback, đủ 7 hình; Pearson 0,6407, Spearman 0,6748, bảng genre/era, bootstrap CI, phân tầng, hệ số hồi quy và sensitivity khớp kết quả trước sửa dependency. So sánh Git xác nhận 87/87 cell Q1–Q4 không bị thay đổi.
+- Nhóm chịu trách nhiệm đọc lại code và hình, hiểu các giới hạn complete-case/nominal USD/genre chồng lấn, và chỉ sử dụng nội dung sau khi tự xác nhận phù hợp quy định môn học về AI.
