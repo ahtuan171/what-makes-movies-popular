@@ -91,3 +91,8 @@ Notebook outputs and conclusions are checked against the project data by the tea
 - Codex hỗ trợ chuẩn hóa hệ thống biểu đồ, viết `docs/Q1_FINAL_QA.md`, cập nhật README và kiểm tra tính thận trọng của diễn giải MCAR/MAR/MNAR. Nhóm phải độc lập review, chạy lại và có khả năng giải thích toàn bộ nội dung trước khi sử dụng.
 - Q1 được chạy từ kernel sạch bằng `movie_ds-env` trên Cleaning V2 và tái lập 9.961 phim, 4.487 complete cases, bốn trạng thái tài chính, Mann–Whitney U = 14.521.697 và rank-biserial = 0,182. Full Notebook 02 cũng được chạy thành công 98/98 cells trên bản sao tạm.
 - Kiểm định hồi quy xác nhận exact complete-case ID set không đổi và source của 79/79 cells Q2–Q5 giữ nguyên. Hai import còn thiếu và interface `movies = df_movies.copy()` ở cuối Q1 được bổ sung tối thiểu để notebook tích hợp chạy tuần tự; không thay đổi phương pháp phân tích downstream.
+
+## 13. Rà soát Q2 — Genre Count & Popularity
+
+- Yêu cầu Codex rà soát và chỉnh Q2 trên Cleaning V2. Codex trực tiếp sửa code, Markdown, biểu đồ và tài liệu QA, đồng thời thêm bootstrap theo cặp cho Spearman theo thập niên. Các phép kiểm định và quy tắc chọn mẫu gốc được giữ.
+- Codex chạy kiểm tra từ kernel sạch, đối chiếu kết quả với tham chiếu và ghi lại các thay đổi trong `docs/Q2_FINAL_QA.md`. Đề bài giới hạn LLM ở vai trò gia sư. Nhóm cần đối chiếu quy định môn học và tự thực hiện, giải thích phần phân tích dùng để nộp.
