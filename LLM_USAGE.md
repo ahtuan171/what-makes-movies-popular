@@ -8,14 +8,14 @@ Dự án sử dụng ChatGPT để hỗ trợ học tập, giải thích phươn
 - Giải thích các vấn đề về missing values, duplicate records, correlation và giới hạn của dữ liệu.
 - Gợi ý cải thiện Markdown, cấu trúc notebook và kiểm tra cú pháp code.
 
-## 2. Notebook 02 — Q5: Original Language & Ratings
+## 2. Notebook 02 — Q3: Original Language & Ratings (Q5 cũ)
 
 - Hỗ trợ thiết kế quy tắc lọc theo `vote_count`, báo cáo cỡ mẫu và phân tích sự thay đổi thành phần mẫu khi thay đổi ngưỡng số phiếu.
 - Hướng dẫn sử dụng Kruskal–Wallis, epsilon-squared và bootstrap confidence interval để mô tả khác biệt điểm giữa các nhóm ngôn ngữ.
 - Hỗ trợ bổ sung so sánh với English trong cùng thập niên, rà soát vấn đề multiple comparisons và điều chỉnh cách diễn giải để không suy luận quan hệ nhân quả.
 - Rà soát chất lượng nhãn `Chinese` và `cn`; giữ hai nhãn riêng khi dữ liệu chưa đủ bằng chứng để chuẩn hóa hoặc gộp.
 
-## 3. Notebook 02 — Q6: Genre Count & Popularity
+## 3. Notebook 02 — Q2: Genre Count & Popularity (Q6 cũ)
 
 - Hỗ trợ giải mã danh sách thể loại, tạo `genre_count` và xây dựng các nhóm số lượng thể loại.
 - Hướng dẫn triển khai Spearman correlation, Kruskal–Wallis, bootstrap confidence interval và phân tích theo thập niên.
@@ -42,21 +42,31 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 - Notebook được chạy lại từ kernel sạch bằng `movie_ds-env`: 21/21 cell chạy thành công, không có traceback; output đã lưu trong notebook. Kết quả gồm Pearson r = 0,2622, Spearman ρ = 0,3007, hồi quy tuyến tính R² trong mẫu = 0,3734 và bậc hai R² trong mẫu = 0,3757.
 - Diễn giải nêu rõ chênh lệch R² nhỏ, không đo năng lực dự đoán ngoài mẫu; nhóm genre chồng lấn, nhiều so sánh subgroup chưa hiệu chỉnh, `vote_count` làm thay đổi liên hệ có điều kiện và không suy luận nhân quả.
 
-## 7. Notebook 02 — Q2: ML Research Design (PR #18)
+## 7. Notebook 02 — Thiết kế ML cho Q6 (Q2 cũ, PR #18)
 
 - ChatGPT hỗ trợ xác định bài toán phân loại hồi cứu trong TMDB snapshot, không trình bày như dự báo trước phát hành.
 - Hỗ trợ thiết kế nhãn P75 cố định trên development, temporal folds, phát hiện data leakage, lựa chọn baseline và hai mô hình ở Notebook 03.
 - Kiểm toán missingness của `genres` và `production_companies` giải mã JSON, loại `Unspecified` và các nhãn giữ chỗ; assertions bao phủ giá trị null/blank, danh sách rỗng, placeholder-only, nhãn hợp lệ và danh sách hỗn hợp.
 - Trên CSV đã tạo bằng pipeline chính thức, development/holdout lần lượt có 6.543/3.418 phim; cutoff P75 = 24,036 chỉ tính từ development. Missing `genres`: 32/30; `production_companies`: 195/363. Ba cửa sổ temporal CV đề xuất đều có cả hai lớp.
-- Q2 vẫn là research design: chưa train hay đánh giá mô hình. Snapshot date của TMDB không rõ và ngưỡng được định nghĩa trên toàn development trước CV, nên đánh giá dự kiến không mô phỏng forecast thuần thời gian thực.
 
-## 8. Notebook 02 — Q3: Financial Missingness & Sample Selection (PR #16)
+### Triển khai ML tiền nhiệm trong PR #28 (Q2 cũ, nay là Q6)
+
+- Hỗ trợ thiết kế và xây dựng module tái sử dụng `src/q2_ml.py` đóng gói toàn bộ quy trình tiền xử lý, ColumnTransformer, expanding-window temporal CV và hàm đánh giá holdout.
+- Hỗ trợ rà soát các cột bị loại khỏi đầu vào và xử lý metadata thiếu. PR #28 học từ điển genre trên toàn Development. Bản tích hợp chuyển bước này vào pipeline để học lại theo train của từng fold.
+- Hướng dẫn triển khai mô hình học máy: so sánh `DummyClassifier(strategy="prior")`, `Year-Only Logistic`, `LogisticRegression` và `RandomForestClassifier`.
+- Tối ưu hóa ngưỡng xác suất (probability threshold) trên dự đoán Out-Of-Fold của tập Development để tối đa hóa F1-score thay vì dùng ngưỡng mặc định 0.5.
+- Đánh giá trên tập Holdout (2018–2023) với PR-AUC (Average Precision), ROC-AUC, F1, Accuracy, Brier score, Confusion Matrix và Permutation Importance.
+- Hỗ trợ triển khai ablation và phân tích sai số theo năm. PR #28 dùng Holdout cho ablation. Bản tích hợp dùng temporal CV trên Development.
+- Notebook 03 đã được chạy thành công 23/23 cells trên kernel `movie_ds-env` với đầy đủ đồ thị trực quan hóa và báo cáo số liệu.
+- Thời điểm snapshot TMDB chưa rõ. P75 khóa trên toàn Development trước CV, nên kết quả có phạm vi phân loại hồi cứu.
+
+## 8. Notebook 02 — Q1: Financial Missingness & Sample Selection (Q3 cũ, PR #16)
 
 - GitHub Copilot supported review of missingness coverage, complete-case sample shifts, the Mann–Whitney comparison, and appropriate effect-size and uncertainty reporting.
 - The review led to cautious language: observed associations argue against a simple MCAR interpretation but do not distinguish MAR from MNAR; complete-case filtering may introduce selection bias. Contextual explanations such as COVID-19, streaming, and survivorship are treated as hypotheses, not findings identified by this dataset.
 - The final notebook run used `movie_ds-env` and the official processed CSV: 13/13 code cells passed. It reproduced 9,961 total movies, 4,487 complete cases, English share 72.29% to 90.97%, and Mann–Whitney rank-biserial `r = 0.182` (n = 4,487 and 5,474; medians 19.10 and 16.39).
 
-## 9. Notebook 02 — Q1: Budget, Revenue & Approximate ROI (PR #16)
+## 9. Notebook 02 — Q5: Budget, Revenue & Approximate ROI (Q1 cũ, PR #16)
 
 - GitHub Copilot supported review of log-scale correlations, genre/era and budget stratification, descriptive regression, bootstrap intervals, and sensitivity analysis.
 - `revenue / budget` is labeled a revenue-to-budget ratio; `approx_roi = (revenue - budget) / budget` is labeled approximate ROI. Neither is net accounting profit. The 2.0x–2.5x comparison is presented only as an illustrative scenario, not a universal break-even rule.
@@ -114,3 +124,9 @@ Notebook outputs and conclusions are checked against the project data by the tea
 - Codex phát hiện và sửa dependency ẩn khi cell tương quan pooled gọi helper Spearman ở cell trước. Commit `da1b2d9` gọi trực tiếp `stats.spearmanr` với cùng guard, nên cell không còn phụ thuộc helper; phương pháp và kết quả không đổi.
 - Q5 gốc trên `main`, Q5 mới và toàn bộ Notebook 02 đã được chạy từ kernel sạch bằng `movie_ds-env` trên cùng CSV Cleaning V2. Lần kiểm chứng cuối sau `da1b2d9` chạy thành công 48/48 code cell, không traceback, đủ 7 hình; Pearson 0,6407, Spearman 0,6748, bảng genre/era, bootstrap CI, phân tầng, hệ số hồi quy và sensitivity khớp kết quả trước sửa dependency. So sánh Git xác nhận 87/87 cell Q1–Q4 không bị thay đổi.
 - Nhóm chịu trách nhiệm đọc lại code và hình, hiểu các giới hạn complete-case/nominal USD/genre chồng lấn, và chỉ sử dụng nội dung sau khi tự xác nhận phù hợp quy định môn học về AI.
+
+## 17. Tích hợp Q6 — Phân loại hồi cứu popularity (PR #29)
+
+- Codex đối chiếu hai PR, đề xuất giao thức thống nhất và trực tiếp chuyển preprocessing theo fold, model selection, OOF threshold, chẩn đoán và bảng kết quả từ hai triển khai cũ vào Notebook 03 và module Q6. Codex cũng chạy kiểm tra trên Cleaning V2 và ghi kết quả kỹ thuật trong `docs/Q6_FINAL_QA.md`.
+- Phần kết luận và reflection học thuật do nhóm tự viết sau khi kiểm chứng theo quy định môn học.
+- Trong lượt hoàn thiện PR #29, Codex rà soát logic, bổ sung biểu đồ và bảng bằng chứng từ kết quả sẵn có, viết ba test hồi quy Q6 và đối chiếu lần chạy kernel sạch trước/sau.
