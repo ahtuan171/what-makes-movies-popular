@@ -1,8 +1,8 @@
-# Thiết kế Q2 cho Notebook 03 — retrospective TMDB popularity classification
+# Thiết kế Q6 cho Notebook 03 — retrospective TMDB popularity classification
 
 **Issue:** [#13](https://github.com/ahtuan171/what-makes-movies-popular/issues/13)  
 **Nguồn:** `data/processed/movies.csv` (9.961 phim; mỗi `id` một dòng)  
-**Trạng thái:** thiết kế để nhóm review; **chưa train, chưa đánh giá model**. Chỉ xem Q2 hoàn thành sau Notebook 03.
+**Trạng thái:** thiết kế gốc của câu hỏi Q6 (trước đây là Q2). Notebook 03 trên PR #28 triển khai giao thức tích hợp. Hai PR tiền nhiệm đã xem kết quả Holdout 2018–2023, vì vậy kết quả tích hợp trên cohort này cần được đọc cùng lịch sử đó.
 
 ## 1. Câu hỏi, người dùng và thời điểm thông tin
 
@@ -50,7 +50,7 @@ Bảng định hướng (số missing thực tế theo development/holdout in tr
 
 Không xóa toàn bộ phim thiếu budget; tránh coi missingness là bằng chứng nhân quả. Để đánh giá shortcut, so sánh feature set có và không có `budget`, chỉ có `release_year`, và bộ metadata tối giản.
 
-## 5. Kế hoạch Notebook 03 — chưa triển khai trong PR này
+## 5. Giao thức Notebook 03
 
 1. **Baseline:** `DummyClassifier(strategy="prior")` cùng folds; thêm baseline `release_year`-only.
 2. **Hai model chính:** `LogisticRegression` và `RandomForestClassifier` (hoặc model khác có lý do rõ). Mọi preprocessing nằm trong `ColumnTransformer`/`Pipeline`; `handle_unknown="ignore"` / nhóm rare category fit train.

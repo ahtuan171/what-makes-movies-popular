@@ -124,3 +124,8 @@ Notebook outputs and conclusions are checked against the project data by the tea
 - Codex phát hiện và sửa dependency ẩn khi cell tương quan pooled gọi helper Spearman ở cell trước. Commit `da1b2d9` gọi trực tiếp `stats.spearmanr` với cùng guard, nên cell không còn phụ thuộc helper; phương pháp và kết quả không đổi.
 - Q5 gốc trên `main`, Q5 mới và toàn bộ Notebook 02 đã được chạy từ kernel sạch bằng `movie_ds-env` trên cùng CSV Cleaning V2. Lần kiểm chứng cuối sau `da1b2d9` chạy thành công 48/48 code cell, không traceback, đủ 7 hình; Pearson 0,6407, Spearman 0,6748, bảng genre/era, bootstrap CI, phân tầng, hệ số hồi quy và sensitivity khớp kết quả trước sửa dependency. So sánh Git xác nhận 87/87 cell Q1–Q4 không bị thay đổi.
 - Nhóm chịu trách nhiệm đọc lại code và hình, hiểu các giới hạn complete-case/nominal USD/genre chồng lấn, và chỉ sử dụng nội dung sau khi tự xác nhận phù hợp quy định môn học về AI.
+
+## 17. Tích hợp Q6 — Phân loại hồi cứu popularity (PR #28)
+
+- Codex đối chiếu hai PR, đề xuất giao thức thống nhất và trực tiếp chuyển preprocessing theo fold, model selection, OOF threshold, chẩn đoán và bảng kết quả từ hai triển khai cũ vào Notebook 03 và module Q6. Codex cũng chạy kiểm tra trên Cleaning V2 và ghi kết quả kỹ thuật trong `docs/Q6_FINAL_QA.md`.
+- Phần kết luận và reflection học thuật do nhóm tự viết sau khi kiểm chứng theo quy định môn học.
