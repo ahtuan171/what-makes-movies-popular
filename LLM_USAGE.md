@@ -71,3 +71,16 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 - Toàn bộ code, unit tests và kiểm định hồi quy trên tập dữ liệu chính thức đều được thực thi và xác nhận bằng script độc lập trước khi cập nhật dữ liệu và báo cáo chất lượng `docs/CLEANING_V2_QA.md`.
 
 Notebook outputs and conclusions are checked against the project data by the team. LLM assistance does not replace execution, verification, or the team's responsibility for the submitted analysis.
+
+## 11. Tái cấu trúc và Chuẩn hóa Thứ tự Câu hỏi Nghiên cứu (Branch: refactor/research-question-order)
+
+- Hỗ trợ xây dựng chiến lược ánh xạ an toàn (collision-safe mapping) để chuyển đổi thứ tự 6 câu hỏi nghiên cứu theo độ phức tạp phân tích tăng dần:
+  * Q1 mới (Q3 cũ): Thiếu dữ liệu tài chính & thiên lệch chọn mẫu (Bùi Đặng Khả Tuân).
+  * Q2 mới (Q6 cũ): Số lượng thể loại & Độ phổ biến (Nguyễn Thế Anh).
+  * Q3 mới (Q5 cũ): Ngôn ngữ gốc & Điểm đánh giá (Nguyễn Thế Anh).
+  * Q4 mới (Q4 cũ): Thời lượng & Điểm đánh giá (Phạm Anh Tuấn).
+  * Q5 mới (Q1 cũ): Ngân sách, Doanh thu & Tỷ suất ROI xấp xỉ (Bùi Đặng Khả Tuân).
+  * Q6 mới (Q2 cũ): Học máy – Phân loại hồi cứu độ phổ biến (Phạm Anh Tuấn).
+- Hỗ trợ tổng hợp `notebooks/02_analysis.ipynb` từ các notebook chuyên biệt của từng thành viên (`02_analysis_q3_q1.ipynb`, `02_analysis_Q5_Q6.ipynb`, `02_analysis_Q2_Q4.ipynb`), bảo toàn 100% nguyên văn 49 code cells (kèm toàn bộ output và biểu đồ đã lưu) và kiểm định không xung đột biến dùng chung giữa Q1 và Q5.
+- Hỗ trợ di chuyển thiết kế nghiên cứu học máy sang `notebooks/03_ml_question.ipynb` và cập nhật tài liệu `docs/QUESTION_REORDERING.md`.
+- Toàn bộ quá trình kiểm định mã hóa hash sha256 cho từng code cell và kiểm tra cấu trúc JSON của notebook đều được thực thi và xác nhận bằng script độc lập trước khi tạo PR.
