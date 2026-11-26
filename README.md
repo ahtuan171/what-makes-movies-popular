@@ -113,9 +113,44 @@ what-makes-movies-popular/
 7. **Chạy theo thứ tự 01 → 02 → 03** để theo dõi luồng phân tích. Chọn kernel `movie_ds-env` và dùng **Restart Kernel and Run All Cells** cho từng notebook. Notebook 01 đọc CSV gốc và báo cáo Cleaning V2. Notebook 02 và 03 chạy độc lập từ `movies.csv`.
 8. **Chạy kiểm thử** từ thư mục gốc bằng `python -m unittest discover -s tests -q`.
 
-## Giới hạn
+## 3.5. Tổng kết và Đánh giá cá nhân (Summary and Reflection)
 
-Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. Điểm popularity phản ánh thời điểm ghi nhận. Điều kiện lọc ảnh hưởng thành phần mẫu đánh giá và tài chính. Số tiền tính bằng USD danh nghĩa. Q6 đo phân loại hồi cứu, với cohort 2018–2023 từng được quan sát trong quá trình phát triển.
+### 3.5.1. Các phát hiện chính (Key Findings)
+1. **Thiên lệch chọn mẫu từ dữ liệu tài chính (Q1):** Việc chỉ lọc các phim có đầy đủ số liệu ngân sách và doanh thu (`complete-case`) loại bỏ tới **54,95%** số phim trong mẫu. Tỷ trọng phim tiếng Anh tăng vọt từ 72,29% lên 90,97%, đồng thời tỷ trọng các phim giai đoạn 2020–2023 giảm từ 24,93% xuống chỉ còn 7,04%. Mọi phân tích tài chính đều phải đặt trong bối cảnh mẫu bị lệch mạnh về phía Hollywood và các thập niên trước.
+2. **Kinh phí lớn đi cùng doanh thu cao, nhưng không đảm bảo ROI và điểm đánh giá (Q4, Q5):** Ngân sách tương quan tuyến tính rất mạnh với doanh thu ($r = 0,712$), nhưng gần như độc lập với điểm đánh giá của khán giả ($r = -0,003$). Phim bom tấn kinh phí lớn có doanh thu danh nghĩa khổng lồ nhưng trung vị tỷ suất sinh lời ($ROI$) cao nhất lại thuộc về các thể loại kinh phí vừa và nhỏ như *Music* (194,55%) và *Romance* (190,75%).
+3. **Hiện tượng đảo chiều điểm đánh giá do ngưỡng tham gia (Q3):** Điểm đánh giá thô của phim tiếng Hàn cao hơn tiếng Anh, nhưng khi áp ngưỡng tối thiểu $\ge 20$ lượt bình chọn thì mức chênh lệch trung vị đảo chiều (từ $-0,10$ thành $+0,70$ điểm), chứng minh vai trò then chốt của việc kiểm soát quy mô bình chọn để tránh thiên lệch từ nhóm khán giả ngách.
+4. **Phát hiện bất ngờ nhất (Most Surprising Finding - Q2 & Q6):**
+   - Số lượng nhãn thể loại gắn cho một bộ phim hầu như không có liên hệ với độ phổ biến ($
+ho($\rho = 0,0974$)).
+   - Trong mô hình học máy phân loại độ phổ biến (Q6), **thử nghiệm bóc tách (Ablation Study) cho thấy việc loại bỏ đặc trưng ngân sách (`budget`) lại giúp hiệu năng trên tập kiểm thử 2018–2023 tăng lên** (PR-AUC tăng từ 0,5556 lên 0,5676). Lý do: các phim gần đây thiếu ngân sách tới gần 75%, biến này trở thành nguồn nhiễu khi ngoại suy theo thời gian.
+
+### 3.5.2. Các giới hạn (Limitations)
+- **Về dữ liệu:** Snapshot tĩnh TMDB chỉ thu thập các phim có `popularity \ge 7,4`, không phải mẫu ngẫu nhiên toàn bộ phim. Thời điểm ghi nhận popularity không được công bố, khiến bài toán ML mang tính phân loại hồi cứu hơn là dự báo tương lai thực thụ trước công chiếu.
+- **Về phương pháp:** Các phân tích phần lớn phản ánh tương quan quan sát, không khẳng định quan hệ nhân quả. Giá trị tiền tệ tính bằng USD danh nghĩa chưa điều chỉnh lạm phát. Thể loại phim mang tính đa nhãn chồng lấn.
+- **Về phạm vi:** Chưa thu thập được chi phí marketing/phát hành (P&A), thông tin dàn diễn viên/đạo diễn danh tiếng, và điểm đánh giá của giới phê bình chuyên môn (Rotten Tomatoes, Metacritic).
+
+### 3.5.3. Hướng phát triển tương lai (Future Work)
+- **Thu thập chuỗi thời gian thực (Time-series data):** Thu thập các snapshot biến thiên trước và sau ngày công chiếu để xây dựng bài toán dự báo phòng vé và độ phổ biến theo thời gian thực.
+- **Khai thác văn bản bằng NLP/LLM:** Ứng dụng kỹ thuật Sentence-Transformers hoặc TF-IDF để trích xuất đặc trưng ngữ nghĩa từ tóm tắt nội dung (`overview`) và khẩu hiệu (`tagline`).
+- **Bổ sung dữ liệu nhân sự & mạng lưới:** Đưa vào các chỉ số danh tiếng của đạo diễn, diễn viên chính và phân tích mạng lưới hợp tác giữa các hãng sản xuất.
+
+### 3.5.4. Đánh giá và phản tư cá nhân (Individual Reflection)
+
+- **Phạm Anh Tuấn (24120238 - Nhóm trưởng, phụ trách Q4, Q6, điều phối & pipeline):**
+  - *Khó khăn & cách vượt qua:* Thách thức lớn nhất là tránh rò rỉ dữ liệu (data leakage) và hiện tượng concept drift giữa dữ liệu quá khứ và giai đoạn 2018–2023 trong bài toán ML; việc đồng bộ pipeline hồi quy Q4 và phân loại Q6 đòi hỏi kiểm soát chặt chẽ cross-validation. Em đã giải quyết bằng cách áp dụng TimeSeriesSplit, đóng gói toàn bộ tiền xử lý vào `sklearn.pipeline.Pipeline` và viết unit test xác thực.
+  - *Bài học rút ra:* Hiểu sâu sắc rằng chia tập ngẫu nhiên (random K-Fold) rất nguy hiểm khi dữ liệu có yếu tố thời gian; nắm vững cách diễn giải sai số thực tế và tầm quan trọng của tính tái lập (reproducibility) trong làm việc nhóm qua Git.
+  - *Sử dụng công cụ LLM:* Sử dụng LLM như gia sư để rà soát kiến trúc Pipeline, kiểm tra các giả định hồi quy OLS (heteroskedasticity, VIF) và gợi ý các kỹ thuật chẩn đoán mô hình ML (Permutation Importance, Precision-Recall Curve). Mọi code và số liệu thực nghiệm đều được em tự chạy và đối chiếu trực tiếp trên kernel `movie_ds-env`.
+
+- **Bùi Đặng Khả Tuân (24120236 - Thành viên, phụ trách Q1, Q5, tiền xử lý & làm sạch dữ liệu):**
+  - *Khó khăn & cách vượt qua:* Đối mặt với dữ liệu tài chính bị thiếu nặng nề (gần 55%) và bị che giấu dưới dạng số 0; phân phối ngân sách và doanh thu bị lệch phải cực đoan với các bom tấn doanh thu hàng tỷ USD. Em đã vượt qua bằng cách xây dựng quy trình kiểm toán missingness chặt chẽ (Q1), tính toán Approximate ROI và sử dụng Bootstrap 95% CI cho trung vị thay vì trung bình cộng số học.
+  - *Bài học rút ra:* Nhận thức rõ ràng về nguy cơ thiên lệch chọn mẫu (selection bias) khi phân tích complete-case; học được cách sử dụng kiểm định phi tham số và kỹ thuật bootstrap để đo lường độ bất định khi dữ liệu vi phạm giả định phân phối chuẩn.
+  - *Sử dụng công cụ LLM:* Sử dụng LLM để giải thích các thuật toán kiểm định tính độc lập (Chi-square test, Cramér's V) và hỗ trợ debug hàm làm sạch dữ liệu đa nhãn trong `src/cleaning.py`. Em tự kiểm tra logic và đối chiếu từng bảng số dòng đầu vào/đầu ra.
+
+- **Nguyễn Thế Anh (24120164 - Thành viên, phụ trách Q2, Q3, kiểm định giả thuyết thống kê):**
+  - *Khó khăn & cách vượt qua:* Xử lý đa nhãn thể loại phức tạp khi mỗi phim có thể mang từ 1 đến 6 thể loại (Q2) và hiện tượng nghịch lý/đảo dấu tương quan khi so sánh điểm đánh giá giữa các ngôn ngữ có quy mô số lượt bình chọn chênh lệch quá lớn (Q3). Em đã vượt qua bằng cách phân tầng theo thập niên, thực hiện kiểm định Kruskal–Wallis kèm kiểm định hậu nghiệm Dunn-Bonferroni và tiến hành phân tích độ nhạy (sensitivity analysis) trên nhiều ngưỡng vote khác nhau.
+  - *Bài học rút ra:* Hiểu được bản chất của việc kiểm soát biến gây nhiễu (confounding variables) và các bẫy thống kê khi so sánh hai nhóm có cỡ mẫu hoặc mức độ quan tâm quá chênh lệch (Simpson's paradox / participation bias).
+  - *Sử dụng công cụ LLM:* Sử dụng LLM để tra cứu cú pháp và cách diễn giải các chỉ số kích thước hiệu ứng (epsilon-squared $\epsilon^2$, rank-biserial), cũng như tinh chỉnh cách trình bày biểu đồ violin và boxplot trên Seaborn. Mọi kết quả kiểm định đều được em tự chạy kiểm chứng trực tiếp bằng thư viện SciPy.
+
 
 ## Liêm chính học thuật và việc sử dụng LLM
 
