@@ -165,3 +165,10 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 
 - Theo yêu cầu của nhóm, Codex rà soát dấu hiệu trình bày máy móc dựa trên ví dụ từ một cuộc trao đổi Gemini về tài liệu khác. Codex trực tiếp rút bớt nhãn in đậm lặp lại, sửa các câu động cơ nghiên cứu theo cùng khuôn và làm rõ một số câu diễn giải hồi quy Q5. Các đề xuất về đối tượng sử dụng trong mục Đặt vấn đề vẫn cần người phụ trách xác nhận.
 - Chỉ Markdown của Notebook 02 được sửa. Mã phân tích, output, số liệu, biểu đồ và quy tắc chọn mẫu được giữ nguyên.
+
+## 24. Rà soát và hoàn thiện PR #36
+
+- **Công cụ:** Codex được sử dụng để đọc hai báo cáo code review, đối chiếu các phát hiện với source/output notebook và đề cương, đề xuất rồi áp dụng các sửa đổi được nhóm yêu cầu.
+- **Phạm vi hỗ trợ:** Sửa nhãn phương pháp Q2–Q3; hiệu chỉnh diễn giải về phạm vi Q6, tương quan Pearson, zero-to-missing và missingness; lọc placeholder khỏi thống kê hãng; phân biệt thống kê CSV thô, thống kê hợp lệ riêng theo biến và mẫu complete-case; sửa ký tự điều khiển trong công thức; cập nhật README và tài liệu truy vết/kiểm chứng.
+- **Kiểm chứng kỹ thuật:** Codex chạy `src/cleaning.py`, 16 unit tests, smoke notebook và lần lượt Notebook 01–03 trong `movie_ds-env` trên CSV local. Nhóm cần đọc output và tự xác nhận các kết luận học thuật trước khi nộp.
+- **Nội dung còn cần xác nhận:** Individual Reflection vẫn là bản nháp tổng hợp. Mỗi thành viên phải tự chỉnh và xác nhận phần mang tên mình; Codex không thay mặt thành viên xác nhận trải nghiệm cá nhân.

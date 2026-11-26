@@ -28,4 +28,13 @@ Ngày kiểm tra: 26/11/2026. Nhánh: `feat/spec-compliance-restoration`.
 ## Việc còn lại trước khi đóng review
 
 1. Ba thành viên xác nhận reflection của chính mình và đối chiếu `LLM_USAGE.md`.
-2. Sau khi commit/push, cập nhật mô tả PR để nói rõ tổng kết chi tiết nằm ở Notebook 03 và đính kèm kết quả xác minh mới.
+
+## Kiểm chứng sau code review vòng 2
+
+- R2-01 đến R2-05 đã được xác nhận và sửa trong Notebook 01: thống kê CSV thô, diễn giải Pearson, zero-to-missing/MAR–MNAR, phạm vi mẫu và ký tự BEL trong LaTeX.
+- `LLM_USAGE.md` đã bổ sung mục 24 phản ánh đúng đợt hỗ trợ PR #36.
+- Cleaning và unit test chạy lại: **16/16 PASS**.
+- Smoke notebook: **9 PASS, 0 error**.
+- Notebook 01/02/03 chạy lại lần lượt **22/22**, **41/41**, **16/16** code cells, không có error output.
+- Quét toàn bộ source notebook không còn ký tự điều khiển ngoài newline, carriage return và tab.
+- R2-06 vẫn **PENDING** vì cần từng thành viên tự xác nhận reflection.
