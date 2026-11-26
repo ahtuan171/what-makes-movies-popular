@@ -139,3 +139,9 @@ Notebook outputs and conclusions are checked against the project data by the tea
 ## 19. Dọn kho mã nguồn
 
 Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo cáo QA đã được thay thế, cập nhật đường dẫn và chạy kiểm thử. Các tên tệp cũ trong nhật ký ghi lại công việc tại thời điểm thực hiện. Bản gốc còn trong lịch sử Git. [Tài liệu phát triển](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs) · [Notebook tham chiếu](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/notebooks)
+
+## 20. Refactor và rà soát bản Q1–Q3 trong PR #34
+
+- Nhóm yêu cầu Codex biên tập riêng Q1, Q2 và Q3 từ phân tích gốc, theo cách trình bày của Q4–Q5 trong PR #33. Codex trực tiếp chỉnh Markdown, mã chọn mẫu và mã hiển thị bảng, biểu đồ trong notebook submission. Các nhận xét định lượng được đối chiếu với kết quả chạy lại.
+- Khi rà soát lần cuối, Codex thống nhất nhãn câu hỏi và tiêu đề hình, bỏ biến màu dư, đổi tên ba biến Q2 trùng với Q4–Q5 và làm mới output. Codex chạy lại notebook gốc để đối chiếu ID, ngưỡng lọc, kiểm định, CI và kết quả theo từng kịch bản trên Cleaning V2.
+- Codex chạy bản submission từ kernel sạch rồi chạy tiếp nguyên các ô Q4–Q5 ở commit `6ec452135a1a856829e2fde979148117ff499a34` trong bộ nhớ. Q4 dùng 9.665 phim. Q5 nhận đúng 4.487 ID qua `is_complete_case`. Đây là kết quả kiểm tra kỹ thuật của Codex. Việc tự thẩm định nội dung và quyết định phần dùng để nộp thuộc về từng thành viên theo quy định môn học.
