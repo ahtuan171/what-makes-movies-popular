@@ -77,7 +77,7 @@ docs/_build/
 target/
 
 # Jupyter Notebook
-.ipynb_checkpoints
+.ipynb_checkpoints/
 
 # IPython
 profile_default/
@@ -227,9 +227,10 @@ data/processed/*
 !data/processed/.gitkeep
 /9616 UNIQUE IMDB.csv
 
-# Jupyter
-.ipynb_checkpoints/
-*/.ipynb_checkpoints/*
+# Temporary files
+*.tmp
+*.swp
+*~
 
 # Editors, OS and tooling
 .vscode/
