@@ -2,7 +2,7 @@
 
 Đồ án cuối kỳ môn **CSC17104 – Lập trình cho Khoa học Dữ liệu**, Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (fit@hcmus).
 
-Đồ án dùng một bộ dữ liệu phim công khai để thực hành quy trình khoa học dữ liệu có thể tái lập: ghi nguồn, khám phá và làm sạch dữ liệu, đặt câu hỏi, phân tích, trực quan hoá và xây dựng mô hình học máy. Nhóm tập trung vào mối liên hệ giữa độ nổi tiếng, điểm đánh giá, doanh thu với thể loại, ngân sách, ngôn ngữ, thời lượng, giai đoạn phát hành và hãng sản xuất.
+Đồ án dùng một bộ dữ liệu phim công khai để thực hành quy trình khoa học dữ liệu có thể tái lập: ghi nguồn, khám phá và làm sạch dữ liệu, đặt câu hỏi, phân tích, trực quan hoá và xây dựng mô hình học máy. Nhóm tập trung vào mối liên hệ giữa độ phổ biến, điểm đánh giá, doanh thu với thể loại, ngân sách, ngôn ngữ, thời lượng, giai đoạn phát hành và hãng sản xuất.
 
 Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn, JupyterLab, Conda, Git & GitHub.
 
@@ -45,8 +45,8 @@ CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đ�
 | Notebook | Vai trò |
 |---|---|
 | [01 · Nguồn và chất lượng dữ liệu](notebooks/01_collection_exploration.ipynb) | Kiểm tra CSV gốc và giải thích các bước tiền xử lý |
-| [02 · Phân tích Q1–Q5](notebooks/02_analysis.ipynb) | Phân tích độ bao phủ, popularity, điểm đánh giá và tài chính |
-| [03 · Học máy Q6](notebooks/03_ml_question.ipynb) | Phân loại hồi cứu bằng các đặc trưng mô tả và đánh giá trên nhóm phim phát hành muộn hơn |
+| [02 · Phân tích Q1–Q5](notebooks/02_analysis.ipynb) | Phân tích độ bao phủ, độ phổ biến, điểm đánh giá và tài chính |
+| [03 · Học máy Q6 và tổng kết đồ án](notebooks/03_ml_question.ipynb) | Phân loại hồi cứu, tổng kết Q1–Q6 và phản tư cá nhân |
 
 ## Kết quả chính
 
@@ -117,7 +117,7 @@ Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. 
 
 ## Kết luận và hướng phát triển
 
-Phần tổng kết chi tiết gồm các phát hiện chính, giới hạn, hướng phát triển và phản tư của từng thành viên nằm tại [mục 13 của Notebook 03](notebooks/03_ml_question.ipynb). Các hướng phát triển ưu tiên là thu thập nhiều snapshot có mốc thời gian rõ ràng, đánh giá trên một cohort chưa từng được dùng trong quá trình phát triển và bổ sung metadata có thời điểm khả dụng được xác minh.
+Phần tổng kết chi tiết gồm các phát hiện chính, giới hạn, hướng phát triển và phản tư của từng thành viên nằm tại [phần tổng kết của Notebook 03](notebooks/03_ml_question.ipynb). Các hướng phát triển ưu tiên là thu thập nhiều snapshot có mốc thời gian rõ ràng, đánh giá trên một cohort chưa từng được dùng trong quá trình phát triển và bổ sung metadata có thời điểm khả dụng được xác minh.
 
 ## Liêm chính học thuật và việc sử dụng LLM
 
