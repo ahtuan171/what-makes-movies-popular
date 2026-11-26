@@ -139,3 +139,29 @@ Notebook outputs and conclusions are checked against the project data by the tea
 ## 19. Dọn kho mã nguồn
 
 Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo cáo QA đã được thay thế, cập nhật đường dẫn và chạy kiểm thử. Các tên tệp cũ trong nhật ký ghi lại công việc tại thời điểm thực hiện. Bản gốc còn trong lịch sử Git. [Tài liệu phát triển](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs) · [Notebook tham chiếu](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/notebooks)
+
+## 20. Refactor và rà soát bản Q1–Q3 trong PR #34
+
+- Nhóm yêu cầu Codex biên tập riêng Q1, Q2 và Q3 từ phân tích gốc, theo cách trình bày của Q4–Q5 trong PR #33. Codex trực tiếp chỉnh Markdown, mã chọn mẫu và mã hiển thị bảng, biểu đồ trong notebook submission. Các nhận xét định lượng được đối chiếu với kết quả chạy lại.
+- Khi rà soát lần cuối, Codex thống nhất nhãn câu hỏi và tiêu đề hình, bỏ biến màu dư, đổi tên ba biến Q2 trùng với Q4–Q5 và làm mới output. Codex chạy lại notebook gốc để đối chiếu ID, ngưỡng lọc, kiểm định, CI và kết quả theo từng kịch bản trên Cleaning V2.
+- Codex chạy bản submission từ kernel sạch rồi chạy tiếp nguyên các ô Q4–Q5 ở commit `6ec452135a1a856829e2fde979148117ff499a34` trong bộ nhớ. Q4 dùng 9.665 phim. Q5 nhận đúng 4.487 ID qua `is_complete_case`. Đây là kết quả kiểm tra kỹ thuật của Codex. Việc tự thẩm định nội dung và quyết định phần dùng để nộp thuộc về từng thành viên theo quy định môn học.
+
+- Ở lượt tích hợp cuối, nhóm yêu cầu Codex chuẩn hóa trình bày, gộp các ô liên quan và chuyển Q1–Q3 vào Notebook 02 trên nền `main`. Codex giữ các kết luận của sinh viên, bỏ lặp khoảng cách độ bao phủ Anh so với các ngôn ngữ còn lại trong bảng kiểm tra độ vững, và giữ phép so sánh Cramér’s V giữa các cách gộp.
+- Codex chạy toàn bộ notebook tích hợp từ kernel sạch, kiểm tra ID mẫu Q5, đối chiếu bảng kết quả và xem các hình đã lưu. Nhóm cần tự xác nhận đối tượng sử dụng và quyết định mà mỗi câu hỏi hỗ trợ, nhất là Q2 và Q3.
+
+- Theo yêu cầu của nhóm, Codex rút gọn Q1 thành sáu mục, bỏ phân tích Mann–Whitney U và các bảng kiểm tra độ vững lặp lại, giữ kiểm tra cỡ ô và ba hình chính. Codex cập nhật các tham chiếu đến phạm vi Q1 trong tổng hợp và README, chạy lại Notebook 02 từ kernel sạch và đối chiếu output cùng ID mẫu. Chủ câu hỏi cần duyệt phần kết luận sau khi bỏ mệnh đề về popularity.
+
+## 21. Biên tập cuối Notebook 02 trên PR #34
+
+- Theo yêu cầu của nhóm, Codex chỉnh trực tiếp Markdown Q1–Q5: thêm mục Đặt vấn đề có đánh số, chuẩn hóa tiêu đề, sửa phần giới thiệu, thuật ngữ nội bộ và một số câu văn. README được đồng bộ thuật ngữ. Các đoạn động cơ và kết luận do sinh viên viết được giữ về nội dung; Codex không thêm kết luận phân tích mới.
+- Codex đối chiếu source mã phân tích và output số với bản trước biên tập, chạy notebook từ kernel sạch, kiểm tra số ID tài chính Q1–Q5 và ghi kết quả trong PR #34. Các phần còn thiếu về đối tượng sử dụng và quyết định được hỗ trợ cần người phụ trách bổ sung trước khi nộp, theo quy định sử dụng LLM của môn học.
+
+## 22. Biên tập cuối phần động cơ nghiên cứu và thuật ngữ Notebook 02
+
+- Theo yêu cầu của nhóm, Codex đề xuất và chỉnh trực tiếp các mục Đặt vấn đề Q1–Q5, rà soát văn phong tiếng Việt, thuật ngữ và dấu câu trong Markdown Notebook 02, đồng thời đồng bộ một số tên gọi trong README. Các mô tả về đối tượng sử dụng và giá trị thực tiễn là **đề xuất biên tập của LLM**, cần từng người phụ trách xác nhận; chúng không được xem là nội dung do sinh viên tự viết hoặc động cơ đã được sinh viên xác nhận.
+- Codex không thay đổi phép phân tích, mã nguồn, quy tắc lọc mẫu, số liệu hoặc kết luận học thuật của nhóm. Nhóm cần tự đọc lại, chỉnh sửa và xác nhận nội dung trước khi nộp theo quy định sử dụng LLM của môn học.
+
+## 23. Rà soát văn phong AI trong Notebook 02
+
+- Theo yêu cầu của nhóm, Codex rà soát dấu hiệu trình bày máy móc dựa trên ví dụ từ một cuộc trao đổi Gemini về tài liệu khác. Codex trực tiếp rút bớt nhãn in đậm lặp lại, sửa các câu động cơ nghiên cứu theo cùng khuôn và làm rõ một số câu diễn giải hồi quy Q5. Các đề xuất về đối tượng sử dụng trong mục Đặt vấn đề vẫn cần người phụ trách xác nhận.
+- Chỉ Markdown của Notebook 02 được sửa. Mã phân tích, output, số liệu, biểu đồ và quy tắc chọn mẫu được giữ nguyên.
