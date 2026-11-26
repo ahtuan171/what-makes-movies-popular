@@ -113,9 +113,9 @@ what-makes-movies-popular/
 7. **Chạy theo thứ tự 01 → 02 → 03** để theo dõi luồng phân tích. Chọn kernel `movie_ds-env` và dùng **Restart Kernel and Run All Cells** cho từng notebook. Notebook 01 đọc CSV gốc và báo cáo Cleaning V2. Notebook 02 và 03 chạy độc lập từ `movies.csv`.
 8. **Chạy kiểm thử** từ thư mục gốc bằng `python -m unittest discover -s tests -q`.
 
-## 3.5. Tổng kết và Đánh giá cá nhân (Summary and Reflection)
+## Tổng kết và Đánh giá cá nhân (Summary and Reflection)
 
-### 3.5.1. Các phát hiện chính (Key Findings)
+### 1. Các phát hiện chính (Key Findings)
 1. **Thiên lệch chọn mẫu từ dữ liệu tài chính (Q1):** Việc chỉ lọc các phim có đầy đủ số liệu ngân sách và doanh thu (`complete-case`) loại bỏ tới **54,95%** số phim trong mẫu. Tỷ trọng phim tiếng Anh tăng vọt từ 72,29% lên 90,97%, đồng thời tỷ trọng các phim giai đoạn 2020–2023 giảm từ 24,93% xuống chỉ còn 7,04%. Mọi phân tích tài chính đều phải đặt trong bối cảnh mẫu bị lệch mạnh về phía Hollywood và các thập niên trước.
 2. **Kinh phí lớn đi cùng doanh thu cao, nhưng không đảm bảo ROI và điểm đánh giá (Q4, Q5):** Ngân sách tương quan tuyến tính rất mạnh với doanh thu ($r = 0,712$), nhưng gần như độc lập với điểm đánh giá của khán giả ($r = -0,003$). Phim bom tấn kinh phí lớn có doanh thu danh nghĩa khổng lồ nhưng trung vị tỷ suất sinh lời ($ROI$) cao nhất lại thuộc về các thể loại kinh phí vừa và nhỏ như *Music* (194,55%) và *Romance* (190,75%).
 3. **Hiện tượng đảo chiều điểm đánh giá do ngưỡng tham gia (Q3):** Điểm đánh giá thô của phim tiếng Hàn cao hơn tiếng Anh, nhưng khi áp ngưỡng tối thiểu $\ge 20$ lượt bình chọn thì mức chênh lệch trung vị đảo chiều (từ $-0,10$ thành $+0,70$ điểm), chứng minh vai trò then chốt của việc kiểm soát quy mô bình chọn để tránh thiên lệch từ nhóm khán giả ngách.
@@ -124,17 +124,17 @@ what-makes-movies-popular/
 ho($\rho = 0,0974$)).
    - Trong mô hình học máy phân loại độ phổ biến (Q6), **thử nghiệm bóc tách (Ablation Study) cho thấy việc loại bỏ đặc trưng ngân sách (`budget`) lại giúp hiệu năng trên tập kiểm thử 2018–2023 tăng lên** (PR-AUC tăng từ 0,5556 lên 0,5676). Lý do: các phim gần đây thiếu ngân sách tới gần 75%, biến này trở thành nguồn nhiễu khi ngoại suy theo thời gian.
 
-### 3.5.2. Các giới hạn (Limitations)
+### 2. Các giới hạn (Limitations)
 - **Về dữ liệu:** Snapshot tĩnh TMDB chỉ thu thập các phim có `popularity \ge 7,4`, không phải mẫu ngẫu nhiên toàn bộ phim. Thời điểm ghi nhận popularity không được công bố, khiến bài toán ML mang tính phân loại hồi cứu hơn là dự báo tương lai thực thụ trước công chiếu.
 - **Về phương pháp:** Các phân tích phần lớn phản ánh tương quan quan sát, không khẳng định quan hệ nhân quả. Giá trị tiền tệ tính bằng USD danh nghĩa chưa điều chỉnh lạm phát. Thể loại phim mang tính đa nhãn chồng lấn.
 - **Về phạm vi:** Chưa thu thập được chi phí marketing/phát hành (P&A), thông tin dàn diễn viên/đạo diễn danh tiếng, và điểm đánh giá của giới phê bình chuyên môn (Rotten Tomatoes, Metacritic).
 
-### 3.5.3. Hướng phát triển tương lai (Future Work)
+### 3. Hướng phát triển tương lai (Future Work)
 - **Thu thập chuỗi thời gian thực (Time-series data):** Thu thập các snapshot biến thiên trước và sau ngày công chiếu để xây dựng bài toán dự báo phòng vé và độ phổ biến theo thời gian thực.
 - **Khai thác văn bản bằng NLP/LLM:** Ứng dụng kỹ thuật Sentence-Transformers hoặc TF-IDF để trích xuất đặc trưng ngữ nghĩa từ tóm tắt nội dung (`overview`) và khẩu hiệu (`tagline`).
 - **Bổ sung dữ liệu nhân sự & mạng lưới:** Đưa vào các chỉ số danh tiếng của đạo diễn, diễn viên chính và phân tích mạng lưới hợp tác giữa các hãng sản xuất.
 
-### 3.5.4. Đánh giá và phản tư cá nhân (Individual Reflection)
+### 4. Đánh giá và phản tư cá nhân (Individual Reflection)
 
 - **Phạm Anh Tuấn (24120238 - Nhóm trưởng, phụ trách Q4, Q6, điều phối & pipeline):**
   - *Khó khăn & cách vượt qua:* Thách thức lớn nhất là tránh rò rỉ dữ liệu (data leakage) và hiện tượng concept drift giữa dữ liệu quá khứ và giai đoạn 2018–2023 trong bài toán ML; việc đồng bộ pipeline hồi quy Q4 và phân loại Q6 đòi hỏi kiểm soát chặt chẽ cross-validation. Em đã giải quyết bằng cách áp dụng TimeSeriesSplit, đóng gói toàn bộ tiền xử lý vào `sklearn.pipeline.Pipeline` và viết unit test xác thực.
