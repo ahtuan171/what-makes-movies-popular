@@ -77,7 +77,7 @@ Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả
 
 - Hỗ trợ rà soát các bất cập giữa quyết định tiền xử lý ở Notebook 01 và pipeline chính thức `src/cleaning.py`: chuẩn hóa `vote_average` khi `vote_count == 0` thành `NaN`, bảo toàn điểm 0 ở 2 phim có bình chọn dương, loại bỏ nhãn placeholder `'Unspecified'` khỏi danh sách thể loại và hãng sản xuất, chuẩn hóa khoảng trắng/dòng mới trước khi đối soát placeholder văn bản `overview` và `tagline`.
 - Hỗ trợ xây dựng bộ 13 unit tests trong `tests/test_cleaning.py` trên dữ liệu tổng hợp (synthetic DataFrames) và hàm xác thực `validate_cleaning`.
-- Hỗ trợ thiết kế quy trình kiểm định hồi quy so sánh toàn diện V1 và V2 theo từng ID phim, xác nhận tính bất biến của các thuộc tính không thay đổi và kiểm tra thực nghiệm tính tương thích của dữ liệu sau chuẩn hóa với các kết quả tham chiếu của Q1–Q6.
+- Hỗ trợ thiết kế quy trình kiểm định hồi quy so sánh V1 và V2 theo từng ID phim, xác nhận tính bất biến của các thuộc tính không thay đổi và kiểm tra tính tương thích của dữ liệu sau chuẩn hóa với các kết quả tham chiếu của Q1–Q6.
 - Toàn bộ code, unit tests và kiểm định hồi quy trên tập dữ liệu chính thức đều được thực thi và xác nhận bằng script độc lập trước khi cập nhật dữ liệu và báo cáo chất lượng `docs/CLEANING_V2_QA.md`.
 
 Notebook outputs and conclusions are checked against the project data by the team. LLM assistance does not replace execution, verification, or the team's responsibility for the submitted analysis.
@@ -172,3 +172,8 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 - **Phạm vi hỗ trợ:** Sửa nhãn phương pháp Q2–Q3; hiệu chỉnh diễn giải về phạm vi Q6, tương quan Pearson, zero-to-missing và missingness; lọc placeholder khỏi thống kê hãng; phân biệt thống kê CSV thô, thống kê hợp lệ riêng theo biến và mẫu complete-case; sửa ký tự điều khiển trong công thức; cập nhật README và tài liệu truy vết/kiểm chứng.
 - **Kiểm chứng kỹ thuật:** Codex chạy `src/cleaning.py`, 16 unit tests, smoke notebook và lần lượt Notebook 01–03 trong `movie_ds-env` trên CSV local. Nhóm cần đọc output và tự xác nhận các kết luận học thuật trước khi nộp.
 - **Nội dung còn cần xác nhận:** Individual Reflection vẫn là bản nháp tổng hợp. Mỗi thành viên phải tự chỉnh và xác nhận phần mang tên mình; Codex không thay mặt thành viên xác nhận trải nghiệm cá nhân.
+
+## 25. Rà soát văn phong ngoài Notebook 02–03
+
+- Theo yêu cầu của nhóm, Codex dùng bộ quy tắc `no-ai-slop` để rà README, Notebook 01, tài liệu và comment/docstring trong mã nguồn. Codex rút gọn các câu quảng bá, bỏ từ nhấn mạnh không cần thiết và giữ nguyên số liệu, phương pháp cùng kết luận.
+- Notebook 02 và Notebook 03 nằm ngoài phạm vi chỉnh sửa của lượt này.

@@ -2,7 +2,7 @@
 
 Đồ án cuối kỳ môn **CSC17104 – Lập trình cho Khoa học Dữ liệu**, Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (fit@hcmus).
 
-Nhóm thực hiện một quy trình khoa học dữ liệu hoàn chỉnh, có thể tái lập trên một bộ dữ liệu phim công khai: thu thập và ghi chép nguồn dữ liệu, khám phá và làm sạch dữ liệu, đặt câu hỏi, rồi trả lời bằng phân tích, trực quan hoá và học máy. Chủ đề xuyên suốt là **những đặc điểm nào đi cùng độ nổi tiếng, điểm đánh giá của khán giả và doanh thu phòng vé của một bộ phim**: thể loại, ngân sách, ngôn ngữ, thời lượng, giai đoạn phát hành, hãng sản xuất và nhiều yếu tố khác.
+Đồ án dùng một bộ dữ liệu phim công khai để thực hành quy trình khoa học dữ liệu có thể tái lập: ghi nguồn, khám phá và làm sạch dữ liệu, đặt câu hỏi, phân tích, trực quan hoá và xây dựng mô hình học máy. Nhóm tập trung vào mối liên hệ giữa độ nổi tiếng, điểm đánh giá, doanh thu với thể loại, ngân sách, ngôn ngữ, thời lượng, giai đoạn phát hành và hãng sản xuất.
 
 Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn, JupyterLab, Conda, Git & GitHub.
 
@@ -115,7 +115,7 @@ what-makes-movies-popular/
 
 Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. Điểm popularity phản ánh thời điểm ghi nhận. Điều kiện lọc ảnh hưởng thành phần mẫu đánh giá và tài chính. Số tiền tính bằng USD danh nghĩa. Q6 đo phân loại hồi cứu, với cohort 2018–2023 từng được quan sát trong quá trình phát triển.
 
-## Tổng kết đồ án
+## Kết luận và hướng phát triển
 
 Phần tổng kết chi tiết gồm các phát hiện chính, giới hạn, hướng phát triển và phản tư của từng thành viên nằm tại [mục 13 của Notebook 03](notebooks/03_ml_question.ipynb). Các hướng phát triển ưu tiên là thu thập nhiều snapshot có mốc thời gian rõ ràng, đánh giá trên một cohort chưa từng được dùng trong quá trình phát triển và bổ sung metadata có thời điểm khả dụng được xác minh.
 
