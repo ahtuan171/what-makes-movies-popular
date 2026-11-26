@@ -112,7 +112,7 @@ def validate_cleaning(
     long: pd.DataFrame,
     expected_movies: int | None = EXPECTED_MOVIES,
 ) -> dict[str, bool]:
-    """Kiểm tra tính hợp lệ toàn diện của dữ liệu sau làm sạch."""
+    """Kiểm tra các ràng buộc của dữ liệu sau làm sạch."""
     results: dict[str, bool] = {}
 
     # 1. Cột bắt buộc
