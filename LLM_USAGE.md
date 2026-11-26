@@ -1,206 +1,106 @@
-# LLM Usage Documentation
+# Nhật ký sử dụng LLM
 
-Dự án sử dụng ChatGPT để hỗ trợ học tập, giải thích phương pháp và rà soát kết quả trong quá trình thực hiện đồ án CSC17104 – Lập trình cho Khoa học Dữ liệu.
+## 1. Mục đích và phạm vi
 
-## 1. Notebook 01 — Data Exploration
+Nhật ký ghi các lần dùng AI đáng kể trong đồ án **What Makes Movies Popular?** của môn CSC17104 – Programming for Data Science. Section 6 của đề bài cho phép dùng LLM như gia sư để giải thích khái niệm, lỗi và chức năng thư viện. Sinh viên phải tự viết phần phân tích, câu trả lời và phản tư, đồng thời ghi công cụ, yêu cầu đã gửi và cách dùng hoặc sửa câu trả lời. [Đề bài, trang 5](Project-Description.pdf#page=5)
 
-- Hỗ trợ rà soát cách diễn giải EDA, phân biệt dữ liệu thô và dữ liệu ở cấp phim.
-- Giải thích các vấn đề về missing values, duplicate records, correlation và giới hạn của dữ liệu.
-- Gợi ý cải thiện Markdown, cấu trúc notebook và kiểm tra cú pháp code.
+Nhật ký tóm tắt yêu cầu dựa trên các trao đổi và PR có thể đối chiếu. **Cần thành viên xác nhận** nghĩa là hồ sơ chưa ghi rõ sinh viên đã tự làm, sửa hoặc kiểm tra phần nào. Kết quả chạy do Codex thực hiện chỉ áp dụng cho phiên bản và dữ liệu đã dùng trong lần chạy đó.
 
-## 2. Notebook 02 — Q3: Original Language & Ratings (Q5 cũ)
+Các ghi nhận dưới đây tổng hợp nhật ký tại nhánh làm việc, các bổ sung trên `main` và trên PR #36. Tên Q1–Q6 theo thứ tự trong [README](README.md). Một số tên tệp cũ xuất hiện để truy vết.
 
-- Hỗ trợ thiết kế quy tắc lọc theo `vote_count`, báo cáo cỡ mẫu và phân tích sự thay đổi thành phần mẫu khi thay đổi ngưỡng số phiếu.
-- Hướng dẫn sử dụng Kruskal–Wallis, epsilon-squared và bootstrap confidence interval để mô tả khác biệt điểm giữa các nhóm ngôn ngữ.
-- Hỗ trợ bổ sung so sánh với English trong cùng thập niên, rà soát vấn đề multiple comparisons và điều chỉnh cách diễn giải để không suy luận quan hệ nhân quả.
-- Rà soát chất lượng nhãn `Chinese` và `cn`; giữ hai nhãn riêng khi dữ liệu chưa đủ bằng chứng để chuẩn hóa hoặc gộp.
+## 2. Công cụ AI đã dùng
 
-## 3. Notebook 02 — Q2: Genre Count & Popularity (Q6 cũ)
+| Công cụ | Phạm vi có ghi nhận |
+|---|---|
+| ChatGPT | Giải thích, gợi ý và rà soát EDA, phương pháp thống kê và thiết kế Q6. Một số lượt có áp dụng trực tiếp mã và văn bản lên nhánh PR. |
+| Codex | Rà soát, chỉnh trực tiếp mã, Markdown và biểu đồ, viết kiểm thử, chạy notebook và đối chiếu đầu ra. Các lượt dùng `no-ai-slop` được ghi là biên tập trực tiếp. |
+| GitHub Copilot | Rà soát Q1 và Q5 ở PR #16, kiểm tra cục bộ Q4 trước khi merge PR #18. |
+| LLM chưa rõ tên | Một số ghi nhận cũ chỉ ghi “LLM” hoặc “hỗ trợ”. Nhật ký chưa xác định được tên công cụ và phần việc của thành viên trong các lượt đó. |
 
-- Hỗ trợ giải mã danh sách thể loại, tạo `genre_count` và xây dựng các nhóm số lượng thể loại.
-- Hướng dẫn triển khai Spearman correlation, Kruskal–Wallis, bootstrap confidence interval và phân tích theo thập niên.
-- Hỗ trợ kiểm tra độ vững bằng cách thay đổi cách nhóm, winsorize tại P99 và loại 1% phim có `popularity` cao nhất.
-- Rà soát kết luận theo độ lớn hiệu ứng, làm rõ mối liên hệ rất yếu, không tăng đều và giới hạn do cách gắn nhãn metadata.
+Codex dùng một ví dụ từ cuộc trao đổi với Gemini về tài liệu khác để rà văn phong của đồ án.
 
-## 4. Documentation & Code Review
+## 3. Thu thập, khám phá và làm sạch dữ liệu
 
-- Hỗ trợ soạn và cập nhật `docs/Q5_Q6_PROPOSAL.md` theo phương pháp và kết quả thực tế đã triển khai.
-- Hỗ trợ rà soát code review trên GitHub, kiểm tra cấu trúc JSON của notebook, phát hiện lỗi cú pháp và đối chiếu số liệu trong Markdown với output.
-- Hỗ trợ viết các kiểm tra hồi quy cục bộ nhằm xác nhận những phần phân tích được yêu cầu trong review vẫn còn trong notebook.
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| ChatGPT theo nhật ký cũ | Rà cách đọc EDA, đơn vị dòng và phim, dữ liệu thiếu, dòng trùng, số 0 và tương quan. | Giải thích khái niệm, gợi ý bố cục và trực tiếp hỗ trợ sửa nhận xét in trong Notebook 01. | Điều chỉnh nhận xét để phân biệt dữ liệu thô với bảng cấp phim và giới hạn của tương quan. Ghi nhận cũ có kiểm tra JSON và cú pháp ô code. [EDA](notebooks/01_collection_exploration.ipynb) · [Commit ghi nhận](https://github.com/ahtuan171/what-makes-movies-popular/commit/027a67a) | **Cần thành viên xác nhận** lượt kiểm chứng của mình. |
+| LLM, tên chưa rõ trong mục Cleaning V2 cũ | Đối chiếu Notebook 01 với pipeline làm sạch và cách kiểm tra tính nhất quán theo ID. | Hỗ trợ triển khai làm sạch và viết kiểm thử cho quy tắc số 0, placeholder, chuỗi văn bản và danh sách đa nhãn. Hỗ trợ thiết kế so sánh V1–V2 theo ID. | Pipeline giữ điểm 0 có phiếu, chuyển điểm của phim chưa được chấm sang thiếu, chuẩn hóa `Unspecified`, `overview`, `tagline` và kiểm tra số ID. Nhật ký cũ ghi đã chạy script và kiểm thử, nhưng chưa nêu ai chạy từng bước. [Mã làm sạch](src/cleaning.py) · [Kiểm thử](tests/test_cleaning.py) · [Commit Cleaning V2](https://github.com/ahtuan171/what-makes-movies-popular/commit/6686a51) | **Cần thành viên xác nhận** công cụ cụ thể, đóng góp và lần tự chạy. |
+| Codex | Hoàn thiện trình bày EDA và áp dụng các sửa đổi sau review PR #36. | Trực tiếp thêm phần đọc `cleaning_report.json`, chỉnh cách phân biệt CSV thô, dữ liệu hợp lệ theo từng biến và mẫu đủ tài chính. Sửa diễn giải số 0, tương quan, thống kê hãng có placeholder và nhận xét mức tăng doanh thu theo thời kỳ. | Bản trên nhánh PR cập nhật EDA và tài liệu truy vết. Codex chạy pipeline và Notebook 01 theo báo cáo của PR. [PR #36](https://github.com/ahtuan171/what-makes-movies-popular/pull/36) · [Báo cáo kiểm chứng](https://github.com/ahtuan171/what-makes-movies-popular/blob/982512b/docs/PR36_FIX_VERIFICATION.md) | Có kiểm chứng kỹ thuật do Codex thực hiện. **Cần thành viên xác nhận** các nhận xét định lượng và nguồn dữ liệu dùng khi tự chạy. |
 
-## 5. Verification & Responsibility
+## 4. Các câu hỏi nghiên cứu
 
-LLM được sử dụng như công cụ hỗ trợ, không thay thế quá trình phân tích và đánh giá của nhóm.
+### 4.1. Q1. Thiếu dữ liệu tài chính và nguy cơ thiên lệch chọn mẫu
 
-Notebook Q5–Q6 đã được chạy lại toàn bộ bằng môi trường `movie_ds-env` trên `data/processed/movies.csv`. Nhóm chịu trách nhiệm kiểm tra code, đọc biểu đồ, xác minh kết quả và giải thích các quyết định kỹ thuật. Những nội dung do LLM đề xuất chỉ được sử dụng sau khi được nhóm xem xét và điều chỉnh phù hợp.
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| GitHub Copilot | Rà độ bao phủ, biến động cơ cấu khi lọc complete-case, Mann–Whitney và cách báo hiệu ứng trong PR #16. | Góp ý cách phân biệt chuyển dịch mẫu với thiên lệch ước lượng và cách đọc MCAR, MAR, MNAR. | Bản lịch sử trình bày liên hệ quan sát và giữ COVID-19, streaming và survivorship ở mức giả thuyết. Nhật ký lưu kết quả chạy phiên bản lúc đó. [PR #16](https://github.com/ahtuan171/what-makes-movies-popular/pull/16) | **Cần thành viên xác nhận** phần trực tiếp áp dụng góp ý và lần tự chạy. |
+| Codex | Hoàn thiện kiểm toán thiếu tài chính và refactor Q1 theo cấu trúc Q4–Q5. | Trực tiếp sửa mã, Markdown và hình về bốn trạng thái tài chính, Wilson CI, độ bao phủ, chuyển dịch cơ cấu, Chi-square, Cramér’s V, Mann–Whitney và độ vững. Đối chiếu ID và kết quả khi chạy lại. | Bản tích hợp PR #34 thu gọn bảng lặp, bỏ phân tích Mann–Whitney và nhận định về popularity, giữ kiểm tra ô ít phim, các so sánh Cramér’s V và mặt nạ `is_complete_case` cho Q5. [Notebook 02](notebooks/02_analysis.ipynb) · [PR #34](https://github.com/ahtuan171/what-makes-movies-popular/pull/34) | Codex đã đối chiếu tập ID và đầu ra. **Cần thành viên xác nhận** phép tính, biểu đồ, phân biệt các mẫu số và tự viết phần diễn giải để nộp. |
 
-Các kết luận trong báo cáo phải dựa trên dữ liệu và kết quả thực nghiệm, không dựa vào nhận định chưa được kiểm chứng của LLM. Mỗi thành viên phải có khả năng giải thích phần code và phân tích mình phụ trách.
+### 4.2. Q2. Số lượng thể loại và mức độ phổ biến
 
-## 6. Notebook 02 — Q4: Runtime & Ratings (PR #18)
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| ChatGPT theo nhật ký cũ | Giải mã thể loại, tạo `genre_count`, chọn nhóm và tìm hiểu Spearman, Kruskal–Wallis, bootstrap CI và phân tầng thời gian. | Giải thích và gợi ý phương pháp. Lịch sử ghi từng xem xét winsorize P99, bỏ đuôi trên và thay cách gộp. | Bản hiện tại giữ số nhãn thực tế cho Spearman, gộp nhóm khi mô tả, tách nhóm ≥3 và bỏ phim vượt P99 trong kiểm tra độ vững. [Notebook 02](notebooks/02_analysis.ipynb) | **Cần thành viên xác nhận** gợi ý nào mình đã chọn và điều chỉnh. |
+| Codex | Rà Q2 trên Cleaning V2 và refactor để trình bày được kết quả, độ bất định và độ vững. | Trực tiếp chỉnh mã, Markdown, biểu đồ, tài liệu QA và bổ sung bootstrap theo cặp cho Spearman theo thời kỳ ở lượt rà soát trước. Bản refactor kiểm toán JSON và ngưỡng lọc, trình bày ε², CI chênh lệch trung vị và thay đổi Spearman khi bỏ đuôi trên. | Bản tích hợp dùng bảng kiểm toán, boxplot và hình theo thời kỳ. Codex đối chiếu danh sách nhãn, ID và các thống kê với bản gốc. [Rà soát Q2](https://github.com/ahtuan171/what-makes-movies-popular/commit/5534073) · [PR #34](https://github.com/ahtuan171/what-makes-movies-popular/pull/34) | Có lần chạy và đối chiếu do Codex thực hiện. **Cần thành viên xác nhận** cách tự xử lý nhãn, tái lập CI và giải thích độ lớn hiệu ứng. |
 
-- LLM hỗ trợ rà soát Pearson/Spearman, Bootstrap CI, biểu đồ và hồi quy mô tả điều chỉnh đồng thời `genre`, `decade`, `log1p(vote_count)`; GitHub Copilot hỗ trợ kiểm tra cục bộ trước merge.
-- Notebook được chạy lại từ kernel sạch bằng `movie_ds-env`: 21/21 cell chạy thành công, không có traceback; output đã lưu trong notebook. Kết quả gồm Pearson r = 0,2622, Spearman ρ = 0,3007, hồi quy tuyến tính R² trong mẫu = 0,3734 và bậc hai R² trong mẫu = 0,3757.
-- Diễn giải nêu rõ chênh lệch R² nhỏ, không đo năng lực dự đoán ngoài mẫu; nhóm genre chồng lấn, nhiều so sánh subgroup chưa hiệu chỉnh, `vote_count` làm thay đổi liên hệ có điều kiện và không suy luận nhân quả.
+### 4.3. Q3. Ngôn ngữ gốc và điểm đánh giá
 
-## 7. Notebook 02 — Thiết kế ML cho Q6 (Q2 cũ, PR #18)
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| ChatGPT theo nhật ký cũ | Các ngưỡng số phiếu, so sánh nhóm ngôn ngữ, phân tầng thập niên và cách đọc nhiều CI. | Hỗ trợ thiết kế lọc mẫu và giải thích Kruskal–Wallis, ε², bootstrap CI và multiple comparisons. Rà nhãn `Chinese` và `cn`. | Mẫu chính giữ ngưỡng phiếu và cỡ nhóm. Hai nhãn ngôn ngữ được giữ riêng. Các CI so với English được trình bày như phân tích khám phá. [Notebook 02](notebooks/02_analysis.ipynb) | **Cần thành viên xác nhận** phần tự chọn ngưỡng và cách diễn giải khác biệt thống kê so với ý nghĩa thực tế. |
+| Codex | Rà soát và refactor Q3, giữ chọn mẫu, so sánh cùng kỳ và độ nhạy theo phiếu. | Trực tiếp chỉnh mã kiểm toán mẫu, Markdown, biểu đồ và bảng kết quả. Bổ sung bảng phát hiện ở lượt PR #25, sửa cách trình bày và đối chiếu ID, bootstrap CI, chênh lệch so với English và các ngưỡng phiếu ở PR #34. | Bản tích hợp so sánh các ngưỡng có phiếu, ≥20 và ≥100. PR #36 đồng bộ nhãn phương pháp và diễn giải sự đổi dấu theo cách chọn mẫu. [PR #25](https://github.com/ahtuan171/what-makes-movies-popular/pull/25) · [PR #34](https://github.com/ahtuan171/what-makes-movies-popular/pull/34) · [PR #36](https://github.com/ahtuan171/what-makes-movies-popular/pull/36) | Codex đã đối chiếu đầu ra. **Cần thành viên xác nhận** lần tự chạy và phần tự viết về kết quả, giới hạn. |
 
-- ChatGPT hỗ trợ xác định bài toán phân loại hồi cứu trong TMDB snapshot, không trình bày như dự báo trước phát hành.
-- Hỗ trợ thiết kế nhãn P75 cố định trên development, temporal folds, phát hiện data leakage, lựa chọn baseline và hai mô hình ở Notebook 03.
-- Kiểm toán missingness của `genres` và `production_companies` giải mã JSON, loại `Unspecified` và các nhãn giữ chỗ; assertions bao phủ giá trị null/blank, danh sách rỗng, placeholder-only, nhãn hợp lệ và danh sách hỗn hợp.
-- Trên CSV đã tạo bằng pipeline chính thức, development/holdout lần lượt có 6.543/3.418 phim; cutoff P75 = 24,036 chỉ tính từ development. Missing `genres`: 32/30; `production_companies`: 195/363. Ba cửa sổ temporal CV đề xuất đều có cả hai lớp.
+### 4.4. Q4. Thời lượng phim và điểm đánh giá
 
-### Triển khai ML tiền nhiệm trong PR #28 (Q2 cũ, nay là Q6)
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| ChatGPT, GitHub Copilot | Phản hồi review PR #18 về Pearson/Spearman, bootstrap, hồi quy tuyến tính và bậc hai, phần dư, `log1p(vote_count)` và subgroup. | ChatGPT đề xuất rồi triển khai trực tiếp mã và văn bản lên nhánh. Copilot hỗ trợ rà soát cục bộ. | Lượt đầu ghi các ô mới chưa chạy. Nhật ký sau đó ghi phiên bản Q4 tại PR #18 chạy từ kernel sạch, chưa nêu người chạy từng bước. R² được diễn giải là độ khớp trong mẫu. [Ghi nhận PR #18](https://github.com/ahtuan171/what-makes-movies-popular/commit/fc4df02) · [PR #18](https://github.com/ahtuan171/what-makes-movies-popular/pull/18) | **Cần thành viên xác nhận** phần tự chạy và tự viết. |
+| Codex | Rà kỹ thuật Q4, thống nhất dữ liệu thể loại và trình bày các phân tầng, kiểm tra độ vững. | Trực tiếp chỉnh mã, Markdown và biểu đồ, chạy bản cũ và bản chỉnh, so sánh ảnh hưởng nhãn thể loại V1. | Notebook hiện tại tập trung Spearman, bootstrap, nhóm thời lượng, thể loại, thời kỳ và độ vững sau PR #33. Hồi quy và R² ở dòng trên truy vết triển khai trước. [Rà soát Q4](https://github.com/ahtuan171/what-makes-movies-popular/commit/f9e6f43) · [PR #33](https://github.com/ahtuan171/what-makes-movies-popular/pull/33) | **Cần thành viên xác nhận** phạm vi Q4 hiện tại và tự giải thích giới hạn về yếu tố gây nhiễu. |
 
-- Hỗ trợ thiết kế và xây dựng module tái sử dụng `src/q2_ml.py` đóng gói toàn bộ quy trình tiền xử lý, ColumnTransformer, expanding-window temporal CV và hàm đánh giá holdout.
-- Hỗ trợ rà soát các cột bị loại khỏi đầu vào và xử lý metadata thiếu. PR #28 học từ điển genre trên toàn Development. Bản tích hợp chuyển bước này vào pipeline để học lại theo train của từng fold.
-- Hướng dẫn triển khai mô hình học máy: so sánh `DummyClassifier(strategy="prior")`, `Year-Only Logistic`, `LogisticRegression` và `RandomForestClassifier`.
-- Tối ưu hóa ngưỡng xác suất (probability threshold) trên dự đoán Out-Of-Fold của tập Development để tối đa hóa F1-score thay vì dùng ngưỡng mặc định 0.5.
-- Đánh giá trên tập Holdout (2018–2023) với PR-AUC (Average Precision), ROC-AUC, F1, Accuracy, Brier score, Confusion Matrix và Permutation Importance.
-- Hỗ trợ triển khai ablation và phân tích sai số theo năm. PR #28 dùng Holdout cho ablation. Bản tích hợp dùng temporal CV trên Development.
-- Notebook 03 đã được chạy thành công 23/23 cells trên kernel `movie_ds-env` với đầy đủ đồ thị trực quan hóa và báo cáo số liệu.
-- Thời điểm snapshot TMDB chưa rõ. P75 khóa trên toàn Development trước CV, nên kết quả có phạm vi phân loại hồi cứu.
+### 4.5. Q5. Ngân sách, doanh thu và tỷ suất sinh lời gần đúng
 
-## 8. Notebook 02 — Q1: Financial Missingness & Sample Selection (Q3 cũ, PR #16)
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| GitHub Copilot | Rà tương quan trên thang log, phân tầng thể loại, thời kỳ, phân khúc ngân sách, bootstrap và kịch bản kinh phí rất nhỏ trong PR #16. | Góp ý cách gọi revenue-to-budget ratio, approximate ROI, mốc minh họa hòa vốn và cách diễn giải USD danh nghĩa, thể loại đa nhãn và giới hạn mẫu. | Bản lịch sử ghi kết quả độ nhạy khi loại ngân sách dưới 10.000 USD và hồi quy lại. Mốc 2–2,5 lần chỉ xuất hiện như minh họa ở bản đó. [PR #16](https://github.com/ahtuan171/what-makes-movies-popular/pull/16) | Có ghi nhận lần chạy lịch sử. **Cần thành viên xác nhận** phần tự áp dụng và kiểm chứng. |
+| ChatGPT, Codex | Chỉnh Q5 để tái sử dụng mặt nạ Q1 và parser Q2, rà bootstrap, hồi quy và các diễn giải. | Trực tiếp sửa mã, Markdown, hình và assertions. Sửa phụ thuộc ẩn của ô Spearman. Lượt đầu chỉ kiểm tra cấu trúc và gỡ output cũ, các lượt sau chạy lại với Cleaning V2. | Bản hiện tại giữ mẫu đủ dữ liệu tài chính, báo log10, các bảng genre và thời kỳ, bootstrap trung vị ROI, so sánh OLS cùng mẫu và độ nhạy khi bỏ ngân sách nhỏ. [Khai báo hỗ trợ](https://github.com/ahtuan171/what-makes-movies-popular/commit/7f3946f) · [Sửa phụ thuộc](https://github.com/ahtuan171/what-makes-movies-popular/commit/da1b2d9) · [PR #33](https://github.com/ahtuan171/what-makes-movies-popular/pull/33) | Có lượt chạy sau sửa. **Cần thành viên xác nhận** phần tự tái lập và tự diễn giải ROI, hệ số, R² trong mẫu và USD danh nghĩa. |
 
-- GitHub Copilot supported review of missingness coverage, complete-case sample shifts, the Mann–Whitney comparison, and appropriate effect-size and uncertainty reporting.
-- The review led to cautious language: observed associations argue against a simple MCAR interpretation but do not distinguish MAR from MNAR; complete-case filtering may introduce selection bias. Contextual explanations such as COVID-19, streaming, and survivorship are treated as hypotheses, not findings identified by this dataset.
-- The final notebook run used `movie_ds-env` and the official processed CSV: 13/13 code cells passed. It reproduced 9,961 total movies, 4,487 complete cases, English share 72.29% to 90.97%, and Mann–Whitney rank-biserial `r = 0.182` (n = 4,487 and 5,474; medians 19.10 and 16.39).
+### 4.6. Q6. Phân loại hồi cứu phim có độ phổ biến cao
 
-## 9. Notebook 02 — Q5: Budget, Revenue & Approximate ROI (Q1 cũ, PR #16)
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| ChatGPT | Thiết kế phân loại hồi cứu, mốc P75, cửa sổ CV theo năm, chống leakage, chọn baseline và kiểm toán metadata. | Giải thích thiết kế, gợi ý temporal split và trực tiếp cập nhật mã, văn bản trên nhánh PR #18. | Bản thiết kế đưa vào Notebook 03 dùng P75 của Development và kiểm tra hai lớp trong từng cửa sổ. Nhật ký lưu audit genres và hãng sản xuất ở giai đoạn thiết kế. [PR #18](https://github.com/ahtuan171/what-makes-movies-popular/pull/18) · [Thiết kế lịch sử](https://github.com/ahtuan171/what-makes-movies-popular/blob/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs/Q2_ML_DESIGN.md) | Có phân tích kỹ thuật được lưu. **Cần thành viên xác nhận** lựa chọn thiết kế của mình. |
+| LLM, tên chưa rõ trong mục PR #28 cũ | Xây pipeline và module ML, so sánh mô hình, chọn ngưỡng theo F1 và phân tích lỗi. | Hỗ trợ xây mã trực tiếp cho module tiền nhiệm `src/q2_ml.py`, ColumnTransformer, CV cửa sổ mở rộng, ngưỡng OOF, ablation, sai số theo năm và đánh giá holdout. | Bản tiền nhiệm báo AP, ROC-AUC, F1, Accuracy, Brier, confusion matrix và permutation importance. PR #28 học từ điển genre trên toàn Development và từng dùng cohort 2018–2023 cho ablation. [PR #28](https://github.com/ahtuan171/what-makes-movies-popular/pull/28) | Nhật ký ghi notebook tiền nhiệm đã chạy. **Cần thành viên xác nhận** tên công cụ và ai đã chạy. |
+| Codex | Tích hợp các triển khai Q6 từ PR #20 và #28, đồng bộ giao thức và kiểm tra tái lập. | Trực tiếp chuyển preprocessing vào từng fold, triển khai chọn mô hình và ngưỡng OOF, sửa bảng và hình chẩn đoán, viết ba test hồi quy và chạy lại Notebook 03. | Bản tích hợp dùng Pipeline và ColumnTransformer, DummyClassifier, Logistic chỉ dùng năm, Logistic metadata và Random Forest. So sánh ablation trên Development. AP là chỉ số chính cho xếp hạng lớp dương, còn F1 OOF chọn ngưỡng quyết định. ROC-AUC, lỗi theo nhóm và permutation importance bổ sung góc nhìn. Holdout 2018–2023 đã được quan sát ở triển khai trước. [PR #29](https://github.com/ahtuan171/what-makes-movies-popular/pull/29) · [Module hiện tại](src/q6_ml.py) · [Kiểm chứng lịch sử](https://github.com/ahtuan171/what-makes-movies-popular/blob/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs/Q6_FINAL_QA.md) | Có kiểm chứng do Codex thực hiện. **Cần thành viên xác nhận** phần tự tái lập và cách diễn giải giới hạn của holdout, P75 và metadata. |
+| Codex | Biên tập lời mở đầu, mục Đặt vấn đề, các đề mục và thuật ngữ trong Notebook 03. | Trực tiếp sửa Markdown và đồng bộ README. Đề xuất tình huống ưu tiên hồ sơ cần đối soát khi thiếu điểm popularity. Lượt sau dùng `no-ai-slop` rút gọn văn bản. | `main` có các thay đổi biên tập. Tình huống ứng dụng là đề xuất của Codex. [PR #35](https://github.com/ahtuan171/what-makes-movies-popular/pull/35) · [PR #37](https://github.com/ahtuan171/what-makes-movies-popular/pull/37) | **Cần thành viên xác nhận** đối tượng sử dụng, giá trị thực tiễn và phạm vi diễn giải sẽ nộp. |
 
-- GitHub Copilot supported review of log-scale correlations, genre/era and budget stratification, descriptive regression, bootstrap intervals, and sensitivity analysis.
-- `revenue / budget` is labeled a revenue-to-budget ratio; `approx_roi = (revenue - budget) / budget` is labeled approximate ROI. Neither is net accounting profit. The 2.0x–2.5x comparison is presented only as an illustrative scenario, not a universal break-even rule.
-- Genre/era comparisons are descriptive and overlap because genres are multi-label. Financial amounts are nominal USD; findings do not establish causal genre effects or generalize beyond the selected sample.
-- The final run verified log-budget/log-revenue Pearson `r = 0.641`, Spearman `rho = 0.675`, and the 4,487-film sample. Removing seven budgets below USD 10,000 left the full-sample median approximate ROI and all 17 eligible genre median-rank positions unchanged; the multivariable model was also refit on the trimmed sample and its changed in-sample R2 is reported with that sample-size caveat.
+## 5. Sửa lỗi, kiểm thử và khả năng tái lập
 
-## 10. Pipeline làm sạch dữ liệu & Kiểm định hồi quy (Branch: fix/cleaning-consistency)
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| ChatGPT theo nhật ký cũ | Cập nhật đề xuất nghiên cứu, review GitHub và kiểm tra JSON notebook, cú pháp Python và số trong Markdown. | Hỗ trợ viết lại tài liệu đề xuất lịch sử `docs/Q5_Q6_PROPOSAL.md`, rà code và viết kiểm tra hồi quy cục bộ. | Nhật ký giữ đường dẫn cũ để truy vết công việc. Các bảng được đối chiếu với output của phiên bản tương ứng. [Tài liệu lịch sử](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs) | **Cần thành viên xác nhận** phần tự rà soát và chạy kiểm tra. |
+| LLM chưa rõ tên trong ghi nhận đổi thứ tự | Đổi số câu hỏi, gom Notebook 02 và chuyển thiết kế ML sang Notebook 03. | Hỗ trợ ánh xạ tên cũ sang thứ tự mới, ghép ô code và output, kiểm tra hash từng ô, cấu trúc JSON và biến dùng chung Q1–Q5. | Git lưu thay đổi thứ tự và cách chuyển nội dung vào các notebook chính. [Commit đổi thứ tự](https://github.com/ahtuan171/what-makes-movies-popular/commit/cacd15f) | **Cần thành viên xác nhận** tên công cụ và phần tự kiểm tra. |
+| Codex | Rà sự phụ thuộc giữa Q1–Q3 và Q4–Q5, chạy Restart Kernel & Run All và dọn kho mã. | Trực tiếp chỉnh phụ thuộc, bỏ tệp phát triển đã thay thế, cập nhật đường dẫn, chạy notebook độc lập và kiểm thử. Với PR #34, chạy Q1–Q3 rồi ghép nguyên ô Q4–Q5 ở commit `6ec4521` trong bộ nhớ để đối chiếu ID, CI và output. | Bản Q1–Q3 tích hợp vào Notebook 02 qua PR #34. Các báo cáo và notebook phát triển còn truy vết qua Git. [PR #31](https://github.com/ahtuan171/what-makes-movies-popular/pull/31) · [PR #34](https://github.com/ahtuan171/what-makes-movies-popular/pull/34) | Các lần chạy này do Codex thực hiện. **Cần thành viên xác nhận** lần chạy cá nhân. |
+| Codex | Review lại PR #36 và áp dụng các chỉnh sửa nhóm yêu cầu sau các vòng review. | So sánh diff, output và đề bài, chạy kiểm thử và notebook. Nhật ký nhánh PR ghi Codex đã chạy `src/cleaning.py`, smoke notebook và Notebook 01–03 trên CSV local. Sửa mô tả phương pháp, ký tự hỏng, tài liệu và tên cách chia CV trong phản tư khi xử lý review vòng 4. | Nhánh PR cập nhật báo cáo kỹ thuật và hợp nhất thay đổi từ `main`. Các lượt kiểm tra có dữ liệu đầu vào khác nhau, nên cần ghi đúng lần chạy khi dẫn kết quả. [PR #36](https://github.com/ahtuan171/what-makes-movies-popular/pull/36) · [Báo cáo nhánh PR](https://github.com/ahtuan171/what-makes-movies-popular/blob/982512b/docs/PR36_FIX_VERIFICATION.md) | Báo cáo PR ghi Codex đã chạy. **Cần thành viên xác nhận** phần đầu ra mình đã tự đối chiếu. |
 
-- Hỗ trợ rà soát các bất cập giữa quyết định tiền xử lý ở Notebook 01 và pipeline chính thức `src/cleaning.py`: chuẩn hóa `vote_average` khi `vote_count == 0` thành `NaN`, bảo toàn điểm 0 ở 2 phim có bình chọn dương, loại bỏ nhãn placeholder `'Unspecified'` khỏi danh sách thể loại và hãng sản xuất, chuẩn hóa khoảng trắng/dòng mới trước khi đối soát placeholder văn bản `overview` và `tagline`.
-- Hỗ trợ xây dựng bộ 13 unit tests trong `tests/test_cleaning.py` trên dữ liệu tổng hợp (synthetic DataFrames) và hàm xác thực `validate_cleaning`.
-- Hỗ trợ thiết kế quy trình kiểm định hồi quy so sánh V1 và V2 theo từng ID phim, xác nhận tính bất biến của các thuộc tính không thay đổi và kiểm tra tính tương thích của dữ liệu sau chuẩn hóa với các kết quả tham chiếu của Q1–Q6.
-- Toàn bộ code, unit tests và kiểm định hồi quy trên tập dữ liệu chính thức đều được thực thi và xác nhận bằng script độc lập trước khi cập nhật dữ liệu và báo cáo chất lượng `docs/CLEANING_V2_QA.md`.
+| Codex | Đối chiếu các nhận xét từ vòng 5 và 6 của PR #36. | Kiểm tra nhận xét theo mã và kết quả. Codex hợp nhất bản biên tập Notebook 03 từ main, giữ phần tổng kết và phản tư đã được nhóm xác nhận. Codex làm rõ giới hạn của snapshot và thời điểm ghi nhận từng trường dữ liệu Q6. | Nhánh PR đồng bộ nhãn tiêu chí Q1–Q5, tham chiếu lịch sử và bảng truy vết theo mục 6.1–6.9. README giữ kết quả tăng AP CV khi thêm ngân sách, kèm lưu ý chưa tách được ảnh hưởng của giá trị ngân sách khỏi tình trạng thiếu dữ liệu. Mã, phương pháp và đầu ra phân tích giữ nguyên trong các lượt này. [Nhật ký PR #36 trước khi tích hợp](https://github.com/ahtuan171/what-makes-movies-popular/blob/945452e/LLM_USAGE.md#L196) | Có ghi nhận trên PR. **Cần thành viên xác nhận** phần mình đã tự kiểm tra. |
 
-Notebook outputs and conclusions are checked against the project data by the team. LLM assistance does not replace execution, verification, or the team's responsibility for the submitted analysis.
+## 6. Phần AI hỗ trợ trực tiếp và việc sinh viên cần rà soát
 
-## 11. Tái cấu trúc và Chuẩn hóa Thứ tự Câu hỏi Nghiên cứu (Branch: refactor/research-question-order)
+Với phần phân tích, câu trả lời hoặc phản tư do AI trực tiếp tạo hay chỉnh, sinh viên phụ trách cần tự thực hiện và tự viết bản dùng để nộp. Nếu còn chưa rõ mức hỗ trợ nào được phép, hỏi giảng viên trước khi dùng.
 
-- Hỗ trợ xây dựng chiến lược ánh xạ an toàn (collision-safe mapping) để chuyển đổi thứ tự 6 câu hỏi nghiên cứu theo độ phức tạp phân tích tăng dần:
-  * Q1 mới (Q3 cũ): Thiếu dữ liệu tài chính & thiên lệch chọn mẫu (Bùi Đặng Khả Tuân).
-  * Q2 mới (Q6 cũ): Số lượng thể loại & Độ phổ biến (Nguyễn Thế Anh).
-  * Q3 mới (Q5 cũ): Ngôn ngữ gốc & Điểm đánh giá (Nguyễn Thế Anh).
-  * Q4 mới (Q4 cũ): Thời lượng & Điểm đánh giá (Phạm Anh Tuấn).
-  * Q5 mới (Q1 cũ): Ngân sách, Doanh thu & Tỷ suất ROI xấp xỉ (Bùi Đặng Khả Tuân).
-  * Q6 mới (Q2 cũ): Học máy – Phân loại hồi cứu độ phổ biến (Phạm Anh Tuấn).
-- Hỗ trợ tổng hợp `notebooks/02_analysis.ipynb` từ các notebook chuyên biệt của từng thành viên (`02_analysis_q3_q1.ipynb`, `02_analysis_Q5_Q6.ipynb`, `02_analysis_Q2_Q4.ipynb`), bảo toàn 100% nguyên văn 49 code cells (kèm toàn bộ output và biểu đồ đã lưu) và kiểm định không xung đột biến dùng chung giữa Q1 và Q5.
-- Hỗ trợ di chuyển thiết kế nghiên cứu học máy sang `notebooks/03_ml_question.ipynb` và cập nhật tài liệu `docs/QUESTION_REORDERING.md`.
-- Toàn bộ quá trình kiểm định mã hóa hash sha256 cho từng code cell và kiểm tra cấu trúc JSON của notebook đều được thực thi và xác nhận bằng script độc lập trước khi tạo PR.
+| Công cụ | Nội dung đã hỏi hoặc yêu cầu | Hỗ trợ thực tế từ AI | Cách nhóm sử dụng hoặc điều chỉnh | Trạng thái xác minh |
+|---|---|---|---|---|
+| Codex | Biên tập cuối Notebook 02 và rà văn phong theo ví dụ được cung cấp. | Trực tiếp chỉnh Đặt vấn đề, thuật ngữ, một số diễn giải, câu chuyển ý, đề mục và README của Q1–Q5. Các lượt riêng dùng `no-ai-slop` sửa Markdown Q2–Q3 và rà README, Notebook 01, tài liệu, comment/docstring. | Codex đề xuất đối tượng sử dụng và giá trị thực tiễn trong phần Đặt vấn đề. Kết quả đối chiếu cho thấy các lượt sửa văn phong giữ phép phân tích và kết quả. [PR #34](https://github.com/ahtuan171/what-makes-movies-popular/pull/34) · [PR #38](https://github.com/ahtuan171/what-makes-movies-popular/pull/38) · [Commit rà văn phong](https://github.com/ahtuan171/what-makes-movies-popular/commit/530855b) | **Cần thành viên xác nhận** động cơ, đối tượng sử dụng, các đoạn sẽ dùng và phần tự viết lại. |
+| Codex | Rà PR #36 và đối chiếu phần phản tư liên quan Q1–Q2. | Kiểm tra phương pháp, kết quả, vai trò AI và trạng thái xác nhận trên PR. Góp ý phạm vi Q1/Q5, cách đếm nhãn và bootstrap ở Q2, cùng cách khai báo phần Codex trực tiếp chỉnh. | Codex gửi nhận xét trong cuộc trao đổi. Người đứng tên phản tư cần nêu phần mình đã tự thực hiện. [PR #36](https://github.com/ahtuan171/what-makes-movies-popular/pull/36) | Báo cáo nhánh PR ghi ba thành viên đã đọc, chỉnh và xác nhận phản tư ngày **26/11/2026**. **Cần thành viên xác nhận** các tuyên bố cụ thể về phần tự chạy hoặc phần sửa thêm sau mốc đó. |
+| Codex | Rà Section 6 và chuẩn hóa `LLM_USAGE.md` theo lịch sử sử dụng AI. | Trực tiếp tái cấu trúc nhật ký, đối chiếu bản hiện tại, `main`, nhánh PR #36 và mã liên quan. Đánh dấu thông tin chưa xác minh. Sau đó dùng `no-ai-slop` để rút câu lặp, làm rõ ai thực hiện và đổi tiêu đề sang tiếng Việt. | Nhật ký xếp các ghi nhận theo Q1–Q6 và dẫn nguồn đối chiếu. | Đã kiểm tra cấu trúc và phạm vi tệp. **Cần thành viên xác nhận** các ghi nhận thuộc phần việc của mình. |
 
-## 12. Hoàn thiện Q1 — Financial Missingness & Selection-Bias Risk
+## 7. Kiểm chứng của thành viên và trách nhiệm học thuật
 
-- Codex hỗ trợ trực tiếp tái cấu trúc Markdown và code của Q1 trong `notebooks/02_analysis.ipynb`: kiểm toán bốn trạng thái tài chính, Wilson 95% CI, heatmap có cỡ mẫu, composition shift, Chi-square diagnostics, Cramér's V, Mann–Whitney effect size và ba nhóm sensitivity analysis. Đây là hỗ trợ tạo/chỉnh code và nội dung phân tích, không chỉ tư vấn khái niệm.
-- Codex hỗ trợ chuẩn hóa hệ thống biểu đồ, viết `docs/Q1_FINAL_QA.md`, cập nhật README và kiểm tra tính thận trọng của diễn giải MCAR/MAR/MNAR. Nhóm phải độc lập review, chạy lại và có khả năng giải thích toàn bộ nội dung trước khi sử dụng.
-- Q1 được chạy từ kernel sạch bằng `movie_ds-env` trên Cleaning V2 và tái lập 9.961 phim, 4.487 complete cases, bốn trạng thái tài chính, Mann–Whitney U = 14.521.697 và rank-biserial = 0,182. Full Notebook 02 cũng được chạy thành công 98/98 cells trên bản sao tạm.
-- Kiểm định hồi quy xác nhận exact complete-case ID set không đổi và source của 79/79 cells Q2–Q5 giữ nguyên. Hai import còn thiếu và interface `movies = df_movies.copy()` ở cuối Q1 được bổ sung tối thiểu để notebook tích hợp chạy tuần tự; không thay đổi phương pháp phân tích downstream.
-
-## 13. Rà soát Q2 — Genre Count & Popularity
-
-- Yêu cầu Codex rà soát và chỉnh Q2 trên Cleaning V2. Codex trực tiếp sửa code, Markdown, biểu đồ và tài liệu QA, đồng thời thêm bootstrap theo cặp cho Spearman theo thập niên. Các phép kiểm định và quy tắc chọn mẫu gốc được giữ.
-- Codex chạy kiểm tra từ kernel sạch, đối chiếu kết quả với tham chiếu và ghi lại các thay đổi trong `docs/Q2_FINAL_QA.md`. Đề bài giới hạn LLM ở vai trò gia sư. Nhóm cần đối chiếu quy định môn học và tự thực hiện, giải thích phần phân tích dùng để nộp.
-
-## 14. Rà soát kỹ thuật Q3 — Original Language & Rating
-
-- Codex chỉnh trực tiếp code dùng chung dữ liệu, kiểm toán lọc mẫu, bố cục và biểu đồ, đồng thời cập nhật tài liệu QA. Các phép kiểm định, công thức hiệu ứng, seed bootstrap và diễn giải chính hiện có của nhóm được giữ.
-- Codex chạy notebook từ kernel sạch và đối chiếu mẫu, chỉ số tham chiếu cùng kết quả downstream. Đề bài giới hạn LLM ở vai trò gia sư. Người phụ trách cần tự kiểm chứng, hiểu và viết phần diễn giải học thuật sử dụng trong bài nộp.
-- Trong follow-up PR #25, Codex chỉnh cách trình bày các kết quả hiện có, viết lại ngắn gọn các đoạn diễn giải, thêm bảng phát hiện sinh từ kết quả đã tính và chạy lại Q3 để đối chiếu mẫu cùng chỉ số thống kê.
-
-## 15. Rà soát Q4 — Runtime & Audience Rating
-
-- Codex trực tiếp chỉnh code dùng chung dữ liệu và bộ phân tích nhãn thể loại, sắp xếp lại notebook, cập nhật sáu biểu đồ và rút gọn phần diễn giải. Các ngưỡng, seed, số lần bootstrap và mô hình mô tả được giữ.
-- Codex chạy Q4 gốc, Q4 mới và toàn bộ Notebook 02, đối chiếu mẫu cùng kết quả và kiểm tra riêng ảnh hưởng của nhãn thể loại V1. Người phụ trách cần tự kiểm chứng, giải thích mọi bước và tuân thủ quy định về AI của môn học khi chuẩn bị bài nộp.
-
-## 16. Rà soát Q5 — Budget, Revenue & Approximate ROI
-
-- Codex trực tiếp hỗ trợ chỉnh code, Markdown và biểu đồ Q5 trên nhánh riêng: dùng mặt nạ Q1, parser Q2, thêm assertions dữ liệu/alignment, sửa tổng kết sai hoặc lỗi thời và cải thiện khả năng đọc của annotation. Đặc tả thống kê gốc, bootstrap seed, ngưỡng mẫu, phân tầng, hồi quy và sensitivity được giữ nguyên.
-- Codex phát hiện và sửa dependency ẩn khi cell tương quan pooled gọi helper Spearman ở cell trước. Commit `da1b2d9` gọi trực tiếp `stats.spearmanr` với cùng guard, nên cell không còn phụ thuộc helper; phương pháp và kết quả không đổi.
-- Q5 gốc trên `main`, Q5 mới và toàn bộ Notebook 02 đã được chạy từ kernel sạch bằng `movie_ds-env` trên cùng CSV Cleaning V2. Lần kiểm chứng cuối sau `da1b2d9` chạy thành công 48/48 code cell, không traceback, đủ 7 hình; Pearson 0,6407, Spearman 0,6748, bảng genre/era, bootstrap CI, phân tầng, hệ số hồi quy và sensitivity khớp kết quả trước sửa dependency. So sánh Git xác nhận 87/87 cell Q1–Q4 không bị thay đổi.
-- Nhóm chịu trách nhiệm đọc lại code và hình, hiểu các giới hạn complete-case/nominal USD/genre chồng lấn, và chỉ sử dụng nội dung sau khi tự xác nhận phù hợp quy định môn học về AI.
-
-## 17. Tích hợp Q6 — Phân loại hồi cứu popularity (PR #29)
-
-- Codex đối chiếu hai PR, đề xuất giao thức thống nhất và trực tiếp chuyển preprocessing theo fold, model selection, OOF threshold, chẩn đoán và bảng kết quả từ hai triển khai cũ vào Notebook 03 và module Q6. Codex cũng chạy kiểm tra trên Cleaning V2 và ghi kết quả kỹ thuật trong `docs/Q6_FINAL_QA.md`.
-- Phần kết luận và reflection học thuật do nhóm tự viết sau khi kiểm chứng theo quy định môn học.
-- Trong lượt hoàn thiện PR #29, Codex rà soát logic, bổ sung biểu đồ và bảng bằng chứng từ kết quả sẵn có, viết ba test hồi quy Q6 và đối chiếu lần chạy kernel sạch trước/sau.
-
-## 18. Hoàn thiện trình bày và tái lập
-
-- Codex hỗ trợ trực tiếp chỉnh cấu trúc, mạch kể, diễn giải dựa trên kết quả hiện có, nhãn biểu đồ và README. Codex thêm phần đọc báo cáo Cleaning V2 ở Notebook 01, tách các ô dài ở Q5 và giải thích thêm chỉ số Q6.
-- Codex hỗ trợ tái tạo dữ liệu, chạy notebook độc lập, đối chiếu đầu ra và rà soát tệp. Nhóm cần tự kiểm chứng và chuẩn bị nội dung học thuật dùng trong bài nộp theo quy định môn học.
-
-## 19. Dọn kho mã nguồn
-
-Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo cáo QA đã được thay thế, cập nhật đường dẫn và chạy kiểm thử. Các tên tệp cũ trong nhật ký ghi lại công việc tại thời điểm thực hiện. Bản gốc còn trong lịch sử Git. [Tài liệu phát triển](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs) · [Notebook tham chiếu](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/notebooks)
-
-## 20. Refactor và rà soát bản Q1–Q3 trong PR #34
-
-- Nhóm yêu cầu Codex biên tập riêng Q1, Q2 và Q3 từ phân tích gốc, theo cách trình bày của Q4–Q5 trong PR #33. Codex trực tiếp chỉnh Markdown, mã chọn mẫu và mã hiển thị bảng, biểu đồ trong notebook submission. Các nhận xét định lượng được đối chiếu với kết quả chạy lại.
-- Khi rà soát lần cuối, Codex thống nhất nhãn câu hỏi và tiêu đề hình, bỏ biến màu dư, đổi tên ba biến Q2 trùng với Q4–Q5 và làm mới output. Codex chạy lại notebook gốc để đối chiếu ID, ngưỡng lọc, kiểm định, CI và kết quả theo từng kịch bản trên Cleaning V2.
-- Codex chạy bản submission từ kernel sạch rồi chạy tiếp nguyên các ô Q4–Q5 ở commit `6ec452135a1a856829e2fde979148117ff499a34` trong bộ nhớ. Q4 dùng 9.665 phim. Q5 nhận đúng 4.487 ID qua `is_complete_case`. Đây là kết quả kiểm tra kỹ thuật của Codex. Việc tự thẩm định nội dung và quyết định phần dùng để nộp thuộc về từng thành viên theo quy định môn học.
-
-- Ở lượt tích hợp cuối, nhóm yêu cầu Codex chuẩn hóa trình bày, gộp các ô liên quan và chuyển Q1–Q3 vào Notebook 02 trên nền `main`. Codex giữ các kết luận của sinh viên, bỏ lặp khoảng cách độ bao phủ Anh so với các ngôn ngữ còn lại trong bảng kiểm tra độ vững, và giữ phép so sánh Cramér’s V giữa các cách gộp.
-- Codex chạy toàn bộ notebook tích hợp từ kernel sạch, kiểm tra ID mẫu Q5, đối chiếu bảng kết quả và xem các hình đã lưu. Nhóm cần tự xác nhận đối tượng sử dụng và quyết định mà mỗi câu hỏi hỗ trợ, nhất là Q2 và Q3.
-
-- Theo yêu cầu của nhóm, Codex rút gọn Q1 thành sáu mục, bỏ phân tích Mann–Whitney U và các bảng kiểm tra độ vững lặp lại, giữ kiểm tra cỡ ô và ba hình chính. Codex cập nhật các tham chiếu đến phạm vi Q1 trong tổng hợp và README, chạy lại Notebook 02 từ kernel sạch và đối chiếu output cùng ID mẫu. Chủ câu hỏi cần duyệt phần kết luận sau khi bỏ mệnh đề về popularity.
-
-## 21. Biên tập cuối Notebook 02 trên PR #34
-
-- Theo yêu cầu của nhóm, Codex chỉnh trực tiếp Markdown Q1–Q5: thêm mục Đặt vấn đề có đánh số, chuẩn hóa tiêu đề, sửa phần giới thiệu, thuật ngữ nội bộ và một số câu văn. README được đồng bộ thuật ngữ. Các đoạn động cơ và kết luận do sinh viên viết được giữ về nội dung; Codex không thêm kết luận phân tích mới.
-- Codex đối chiếu source mã phân tích và output số với bản trước biên tập, chạy notebook từ kernel sạch, kiểm tra số ID tài chính Q1–Q5 và ghi kết quả trong PR #34. Các phần còn thiếu về đối tượng sử dụng và quyết định được hỗ trợ cần người phụ trách bổ sung trước khi nộp, theo quy định sử dụng LLM của môn học.
-
-## 22. Biên tập cuối phần động cơ nghiên cứu và thuật ngữ Notebook 02
-
-- Theo yêu cầu của nhóm, Codex đề xuất và chỉnh trực tiếp các mục Đặt vấn đề Q1–Q5, rà soát văn phong tiếng Việt, thuật ngữ và dấu câu trong Markdown Notebook 02, đồng thời đồng bộ một số tên gọi trong README. Các mô tả về đối tượng sử dụng và giá trị thực tiễn là **đề xuất biên tập của LLM**, cần từng người phụ trách xác nhận; chúng không được xem là nội dung do sinh viên tự viết hoặc động cơ đã được sinh viên xác nhận.
-- Codex không thay đổi phép phân tích, mã nguồn, quy tắc lọc mẫu, số liệu hoặc kết luận học thuật của nhóm. Nhóm cần tự đọc lại, chỉnh sửa và xác nhận nội dung trước khi nộp theo quy định sử dụng LLM của môn học.
-
-## 23. Rà soát văn phong AI trong Notebook 02
-
-- Theo yêu cầu của nhóm, Codex rà soát dấu hiệu trình bày máy móc dựa trên ví dụ từ một cuộc trao đổi Gemini về tài liệu khác. Codex trực tiếp rút bớt nhãn in đậm lặp lại, sửa các câu động cơ nghiên cứu theo cùng khuôn và làm rõ một số câu diễn giải hồi quy Q5. Các đề xuất về đối tượng sử dụng trong mục Đặt vấn đề vẫn cần người phụ trách xác nhận.
-- Chỉ Markdown của Notebook 02 được sửa. Mã phân tích, output, số liệu, biểu đồ và quy tắc chọn mẫu được giữ nguyên.
-
-## 24. Chỉnh văn phong Notebook 02 bằng no-ai-slop
-
-- Theo yêu cầu của nhóm, Codex dùng skill `no-ai-slop` để phát hiện nhãn mở đầu lặp lại, chữ đậm không cần thiết và câu chuyển ý máy móc trong Markdown của Notebook 02. Codex sửa các đoạn đã nêu và một số lỗi viết hoa, câu chữ tại kết luận Q2–Q3; mã phân tích, số liệu và output được giữ nguyên.
-- Các thành viên phụ trách cần tự đọc lại diễn giải và chịu trách nhiệm về nội dung dùng để nộp theo quy định môn học.
-
-## 25. Biên tập cuối Notebook 03 (Q6)
-
-- Codex hỗ trợ biên tập lời mở đầu, mục Đặt vấn đề, hệ thống đề mục 6.1–6.9 và thuật ngữ tiếng Việt; giữ nguyên thứ tự và nội dung mã phân tích Q6. README được đồng bộ với câu hỏi nghiên cứu và phạm vi phân loại hồi cứu.
-- Động cơ thực tiễn về việc ưu tiên hồ sơ thiếu điểm phổ biến là tình huống giả định do LLM đề xuất. Phạm Anh Tuấn cần tự xác nhận nhu cầu, đối tượng sử dụng và nội dung học thuật này trước khi nộp; không trình bày đề xuất chưa được xác nhận như phần tự viết của sinh viên.
-- Mọi diễn giải và kết luận cuối cùng vẫn do người phụ trách câu hỏi tự kiểm chứng, điều chỉnh và chịu trách nhiệm theo quy định môn học.
-- Theo yêu cầu tiếp theo của nhóm, Codex dùng skill `no-ai-slop` để rà soát và rút gọn các đoạn lặp ý, lời nhắc người đọc chung chung và câu chuyển bước theo khuôn trong Markdown Notebook 03. Codex không thay đổi mã phân tích hoặc kết quả.
-
-## 26. Rà soát và hoàn thiện PR #36
-
-- **Công cụ:** Codex được sử dụng để đọc hai báo cáo code review, đối chiếu các phát hiện với source/output notebook và đề cương, đề xuất rồi áp dụng các sửa đổi được nhóm yêu cầu.
-- **Phạm vi hỗ trợ:** Sửa nhãn phương pháp Q2–Q3; hiệu chỉnh diễn giải về phạm vi Q6, tương quan Pearson, zero-to-missing và missingness; lọc placeholder khỏi thống kê hãng; phân biệt thống kê CSV thô, thống kê hợp lệ riêng theo biến và mẫu complete-case; sửa ký tự điều khiển trong công thức; cập nhật README và tài liệu truy vết/kiểm chứng.
-- **Kiểm chứng kỹ thuật:** Codex chạy `src/cleaning.py`, 16 unit tests, smoke notebook và lần lượt Notebook 01–03 trong `movie_ds-env` trên CSV local. Nhóm cần đọc output và tự xác nhận các kết luận học thuật trước khi nộp.
-- **Xác nhận nội dung:** Ba thành viên đã xác nhận phần Individual Reflection mang tên mình ngày 26/11/2026. Codex không viết thay hoặc xác nhận trải nghiệm cá nhân của thành viên.
-
-## 27. Rà soát văn phong ngoài Notebook 02–03
-
-- Theo yêu cầu của nhóm, Codex dùng bộ quy tắc `no-ai-slop` để rà README, Notebook 01, tài liệu và comment/docstring trong mã nguồn. Codex rút gọn các câu quảng bá, bỏ từ nhấn mạnh không cần thiết và giữ nguyên số liệu, phương pháp cùng kết luận.
-- Notebook 02 và Notebook 03 nằm ngoài phạm vi chỉnh sửa của lượt này.
-
-## 28. Review vòng 4 của PR #36
-
-- Codex đối chiếu các nhận xét trong `PR36_CODE_REVIEW_ROUND_4.md` với source, output và trạng thái Git. Câu so sánh doanh thu theo thập niên được làm rõ là mức tăng tuyệt đối; tên phương pháp CV trong reflection được sửa cho khớp triển khai.
-- Nhánh PR được hợp nhất với `origin/main`; xung đột nhật ký được giải quyết bằng cách giữ ghi nhận của cả hai lượt biên tập.
-
-## 29. Review vòng 5 của PR #36
-
-- Codex kiểm chứng các phát hiện trong `PR36_CODE_REVIEW_ROUND_5.md`, hợp nhất bản biên tập Notebook 03 từ `main` và giữ phần tổng kết, reflection đã được xác nhận của nhóm.
-- Các giới hạn snapshot, nhãn rubric Q1–Q5 và tham chiếu lịch sử trong tài liệu kiểm chứng được đồng bộ; code và output phân tích không thay đổi.
-
-## 30. Review vòng 6 của PR #36
-
-- Codex kiểm chứng các nhận xét trong `PR36_CODE_REVIEW_ROUND_6.md`, làm rõ giới hạn về thời điểm ghi nhận từng trường trong snapshot Q6 và cập nhật bảng truy vết theo các heading 6.1–6.9.
-- README giữ phát hiện mức tăng AP CV khi thêm ngân sách cùng cảnh báo chưa tách được giá trị ngân sách khỏi tình trạng thiếu dữ liệu. Code, output và phương pháp phân tích không thay đổi.
+| Người phụ trách | Nội dung cần xác nhận trước khi nộp |
+|---|---|
+| **Bùi Đặng Khả Tuân · Q1, Q5** | Tự kiểm tra bốn trạng thái tài chính, sự khác nhau giữa độ bao phủ và tỷ trọng, và đúng tập ID bàn giao cho Q5. Xác nhận đâu là phần mình làm trong Cleaning V2. Tự giải thích approximate ROI, biến đổi log, bootstrap, OLS, độ nhạy và giới hạn của mẫu tài chính. |
+| **Nguyễn Thế Anh · Q2, Q3** | Tự kiểm tra parser thể loại, mẫu Q2, cách dùng Spearman và bootstrap, ngưỡng phiếu và các CI so với English ở Q3. Xác nhận phần mã, hình, diễn giải mình đã tự thực hiện và chỉnh phản tư theo những việc thực tế. |
+| **Phạm Anh Tuấn · Q4, Q6** | Xác nhận phương pháp Q4 đang dùng và phần hồi quy thuộc lịch sử. Tự kiểm tra CV theo năm, đầu vào dễ gây leakage, pipeline, AP và ngưỡng OOF. Xác nhận đối tượng sử dụng Q6 và giới hạn của cohort 2018–2023 trong kết luận và phản tư. |
+| **Cả nhóm** | Bổ sung tên công cụ hoặc người chạy cho các mục nguồn cũ còn thiếu khi có bằng chứng. Đối chiếu các phần nhận hỗ trợ trực tiếp với Section 6, tự thực hiện phần phân tích, câu trả lời và phản tư dùng để nộp, đồng thời trao đổi với giảng viên về trường hợp còn chưa rõ. Khi ghi nhận tự kiểm chứng, nêu tệp, phiên bản, dữ liệu và phần đã kiểm tra. |
+
+Báo cáo PR #36 ghi ba thành viên đã xác nhận phần phản tư mang tên mình ngày 26/11/2026. Khi tự chạy hoặc đối chiếu phân tích, mỗi người ghi riêng phần mình đã kiểm tra. [Ghi nhận ngày xác nhận](https://github.com/ahtuan171/what-makes-movies-popular/blob/982512b/docs/PR36_FIX_VERIFICATION.md#L14)
