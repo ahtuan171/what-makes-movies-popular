@@ -87,3 +87,12 @@ Dựa trên các bằng chứng đã kiểm tra và thông tin hiển thị trê
 
 \[6] Creative Commons. *Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)*. https://creativecommons.org/licenses/by-nc-sa/4.0/ (truy cập 2026-10-12).
 
+
+
+## Cleaning V2 và kiểm tra đầu ra
+
+Chạy `python src/cleaning.py` từ thư mục gốc sau khi đặt CSV vào `data/raw/`. Pipeline giữ nguyên nhãn ngôn ngữ gốc, loại 61 dòng trùng hoàn toàn và gom các nhãn thể loại/hãng hợp lệ theo ID. Danh sách nhãn được bỏ trùng và sắp xếp tất định. Nhãn trống và `Unspecified` được loại sau khi cắt khoảng trắng. Pipeline cũng chuẩn hóa khoảng trắng và xuống dòng trước khi nhận diện `Not provided` và `No Tagline`.
+
+Giá trị 0 ở ngân sách, doanh thu và thời lượng được biểu diễn là thiếu. Trong 212 phim có điểm và số phiếu cùng bằng 0, điểm được đặt thành thiếu. Hai phim có điểm 0 và số phiếu dương (ID 854661 và 1040861) giữ nguyên điểm và được ghi nhận trong cảnh báo.
+
+`movies.csv` có 9.961 ID duy nhất, gồm 4.487 phim đủ ngân sách và doanh thu. `movies_long.csv` có 83.678 dòng và cùng tập ID. `cleaning_report.json` ghi số lượng, dữ liệu thiếu và kết quả xác thực. SHA-256 của `movies.csv` dùng để kiểm chứng Q5 và Q6 là `8cae1a889381a30b3218d753318b8e63c24a611ac666b3f18a2008b989e44d18`.

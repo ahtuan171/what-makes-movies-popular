@@ -151,6 +151,7 @@ activemq-data/
 
 # Environments
 .env
+.env.local
 .envrc
 .venv
 env/
@@ -227,10 +228,11 @@ data/processed/*
 !data/processed/.gitkeep
 /9616 UNIQUE IMDB.csv
 
-# Temporary files
+# Temporary files, local editor and QA artifacts
 *.tmp
 *.swp
 *~
+/.qa/
 
 # Editors, OS and tooling
 .vscode/
