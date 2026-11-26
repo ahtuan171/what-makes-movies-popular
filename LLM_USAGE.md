@@ -165,3 +165,8 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 
 - Theo yêu cầu của nhóm, Codex rà soát dấu hiệu trình bày máy móc dựa trên ví dụ từ một cuộc trao đổi Gemini về tài liệu khác. Codex trực tiếp rút bớt nhãn in đậm lặp lại, sửa các câu động cơ nghiên cứu theo cùng khuôn và làm rõ một số câu diễn giải hồi quy Q5. Các đề xuất về đối tượng sử dụng trong mục Đặt vấn đề vẫn cần người phụ trách xác nhận.
 - Chỉ Markdown của Notebook 02 được sửa. Mã phân tích, output, số liệu, biểu đồ và quy tắc chọn mẫu được giữ nguyên.
+
+## 24. Chỉnh văn phong Notebook 02 bằng no-ai-slop
+
+- Theo yêu cầu của nhóm, Codex dùng skill `no-ai-slop` để phát hiện nhãn mở đầu lặp lại, chữ đậm không cần thiết và câu chuyển ý máy móc trong Markdown của Notebook 02. Codex sửa các đoạn đã nêu và một số lỗi viết hoa, câu chữ tại kết luận Q2–Q3; mã phân tích, số liệu và output được giữ nguyên.
+- Các thành viên phụ trách cần tự đọc lại diễn giải và chịu trách nhiệm về nội dung dùng để nộp theo quy định môn học.
