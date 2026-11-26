@@ -115,6 +115,10 @@ what-makes-movies-popular/
 
 Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. Điểm popularity phản ánh thời điểm ghi nhận. Điều kiện lọc ảnh hưởng thành phần mẫu đánh giá và tài chính. Số tiền tính bằng USD danh nghĩa. Q6 đo phân loại hồi cứu, với cohort 2018–2023 từng được quan sát trong quá trình phát triển.
 
+## Tổng kết đồ án
+
+Phần tổng kết chi tiết gồm các phát hiện chính, giới hạn, hướng phát triển và phản tư của từng thành viên nằm tại [mục 13 của Notebook 03](notebooks/03_ml_question.ipynb). Các hướng phát triển ưu tiên là thu thập nhiều snapshot có mốc thời gian rõ ràng, đánh giá trên một cohort chưa từng được dùng trong quá trình phát triển và bổ sung metadata có thời điểm khả dụng được xác minh.
+
 ## Liêm chính học thuật và việc sử dụng LLM
 
 Đề bài quy định vai trò gia sư cho LLM. [Nhật ký LLM](LLM_USAGE.md) ghi các lần hỗ trợ đáng kể, gồm chỉnh code, trình bày và QA. Thành viên chịu trách nhiệm tự kiểm chứng và giải thích nội dung bài nộp.
