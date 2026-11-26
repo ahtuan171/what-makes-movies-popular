@@ -130,3 +130,8 @@ Notebook outputs and conclusions are checked against the project data by the tea
 - Codex đối chiếu hai PR, đề xuất giao thức thống nhất và trực tiếp chuyển preprocessing theo fold, model selection, OOF threshold, chẩn đoán và bảng kết quả từ hai triển khai cũ vào Notebook 03 và module Q6. Codex cũng chạy kiểm tra trên Cleaning V2 và ghi kết quả kỹ thuật trong `docs/Q6_FINAL_QA.md`.
 - Phần kết luận và reflection học thuật do nhóm tự viết sau khi kiểm chứng theo quy định môn học.
 - Trong lượt hoàn thiện PR #29, Codex rà soát logic, bổ sung biểu đồ và bảng bằng chứng từ kết quả sẵn có, viết ba test hồi quy Q6 và đối chiếu lần chạy kernel sạch trước/sau.
+
+
+## 18. Dọn kho mã nguồn
+
+Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo cáo QA đã được thay thế, cập nhật đường dẫn và chạy kiểm thử. Các tên tệp cũ trong nhật ký ghi lại công việc tại thời điểm thực hiện. Bản gốc còn trong lịch sử Git. [Tài liệu phát triển](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs) · [Notebook tham chiếu](https://github.com/ahtuan171/what-makes-movies-popular/tree/9884c3a8e90765b43b2ab3a5598c2332875e1aea/notebooks)
