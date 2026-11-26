@@ -155,3 +155,8 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 
 - Theo yêu cầu của nhóm, Codex chỉnh trực tiếp Markdown Q1–Q5: thêm mục Đặt vấn đề có đánh số, chuẩn hóa tiêu đề, sửa phần giới thiệu, thuật ngữ nội bộ và một số câu văn. README được đồng bộ thuật ngữ. Các đoạn động cơ và kết luận do sinh viên viết được giữ về nội dung; Codex không thêm kết luận phân tích mới.
 - Codex đối chiếu source mã phân tích và output số với bản trước biên tập, chạy notebook từ kernel sạch, kiểm tra số ID tài chính Q1–Q5 và ghi kết quả trong PR #34. Các phần còn thiếu về đối tượng sử dụng và quyết định được hỗ trợ cần người phụ trách bổ sung trước khi nộp, theo quy định sử dụng LLM của môn học.
+
+## 22. Biên tập cuối phần động cơ nghiên cứu và thuật ngữ Notebook 02
+
+- Theo yêu cầu của nhóm, Codex đề xuất và chỉnh trực tiếp các mục Đặt vấn đề Q1–Q5, rà soát văn phong tiếng Việt, thuật ngữ và dấu câu trong Markdown Notebook 02, đồng thời đồng bộ một số tên gọi trong README. Các mô tả về đối tượng sử dụng và giá trị thực tiễn là **đề xuất biên tập của LLM**, cần từng người phụ trách xác nhận; chúng không được xem là nội dung do sinh viên tự viết hoặc động cơ đã được sinh viên xác nhận.
+- Codex không thay đổi phép phân tích, mã nguồn, quy tắc lọc mẫu, số liệu hoặc kết luận học thuật của nhóm. Nhóm cần tự đọc lại, chỉnh sửa và xác nhận nội dung trước khi nộp theo quy định sử dụng LLM của môn học.
