@@ -160,3 +160,8 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 
 - Theo yêu cầu của nhóm, Codex đề xuất và chỉnh trực tiếp các mục Đặt vấn đề Q1–Q5, rà soát văn phong tiếng Việt, thuật ngữ và dấu câu trong Markdown Notebook 02, đồng thời đồng bộ một số tên gọi trong README. Các mô tả về đối tượng sử dụng và giá trị thực tiễn là **đề xuất biên tập của LLM**, cần từng người phụ trách xác nhận; chúng không được xem là nội dung do sinh viên tự viết hoặc động cơ đã được sinh viên xác nhận.
 - Codex không thay đổi phép phân tích, mã nguồn, quy tắc lọc mẫu, số liệu hoặc kết luận học thuật của nhóm. Nhóm cần tự đọc lại, chỉnh sửa và xác nhận nội dung trước khi nộp theo quy định sử dụng LLM của môn học.
+
+## 23. Rà soát văn phong AI trong Notebook 02
+
+- Theo yêu cầu của nhóm, Codex rà soát dấu hiệu trình bày máy móc dựa trên ví dụ từ một cuộc trao đổi Gemini về tài liệu khác. Codex trực tiếp rút bớt nhãn in đậm lặp lại, sửa các câu động cơ nghiên cứu theo cùng khuôn và làm rõ một số câu diễn giải hồi quy Q5. Các đề xuất về đối tượng sử dụng trong mục Đặt vấn đề vẫn cần người phụ trách xác nhận.
+- Chỉ Markdown của Notebook 02 được sửa. Mã phân tích, output, số liệu, biểu đồ và quy tắc chọn mẫu được giữ nguyên.
