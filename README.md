@@ -16,7 +16,7 @@ Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn
 
 ### Phân công câu hỏi và công việc
 
-Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Bảng được cập nhật theo tiến độ thống nhất và triển khai của nhóm.
+Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Bảng thể hiện người phụ trách cuối cùng; lịch sử commit và các ghi nhận trong `LLM_USAGE.md` phản ánh cả những đóng góp trước khi đổi phân công.
 
 | # | Câu hỏi | Người phụ trách | Loại & tiêu chí chiều sâu |
 |---|---|---|---|
@@ -27,6 +27,8 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 | 5 | Ngân sách liên hệ với doanh thu thế nào, và tỷ suất sinh lời gần đúng khác ra sao theo thể loại và thời kỳ? | Phạm Anh Tuấn | Phân tích non-ML: **D2, D3, D4, D5, D6** |
 | 6 | Các đặc trưng của phim có giúp nhận diện và xếp hạng những phim có độ phổ biến cao trên TMDB tốt hơn các mô hình cơ sở hay không? | Phạm Anh Tuấn | Học máy, mục 4.3; Notebook 03 |
 
+Theo mục 5 của đề bài, mỗi thành viên trình bày hai câu mình phụ trách và cần giải thích được cả những phần khác của bài nộp khi được hỏi.
+
 ## Dữ liệu
 
 **9500+ Popular Movies TMDB**, được đăng trên Kaggle bởi tài khoản `tushargoel04`.
@@ -36,7 +38,7 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 - Giấy phép hiển thị trên Kaggle: **CC BY-NC-SA 4.0** (chỉ dùng phi thương mại; áp dụng yêu cầu ghi nguồn và chia sẻ tương tự)
 - Tệp cục bộ: `9616 UNIQUE IMDB.csv` (tên tệp gây nhầm lẫn: dữ liệu đến từ TMDB chứ không phải IMDb, và có 9.961 `id` phim khác nhau chứ không phải 9.616)
 
-Nguồn gốc, các lưu ý về giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](DATA_SOURCES.md). Phương thức thu thập và thời điểm snapshot chưa được xác minh.
+Nguồn gốc, giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](DATA_SOURCES.md). Trong các mục Kaggle đã kiểm tra, chưa tìm thấy notebook công khai liên quan; kết luận này không bao quát mọi nơi có thể đăng phân tích. Phương thức thu thập và thời điểm ghi nhận từng trường chưa được xác minh.
 
 ### Quy trình và đơn vị phân tích
 
@@ -121,7 +123,7 @@ Các phát hiện chính, giới hạn và hướng phát triển được trìn
 
 ## Phản tư cá nhân
 
-> Phần phản tư do từng người đứng tên tự rà soát và xác nhận trước khi nộp; các điểm cần đối chiếu được ghi trong `LLM_USAGE.md`.
+> Mỗi thành viên cần tự sửa và xác nhận phần phản tư mang tên mình trước khi nộp. Các đoạn dựa trên phân công cũ và các tuyên bố về phần tự thực hiện vẫn cần đối chiếu; xem `LLM_USAGE.md`.
 
 - **Phạm Anh Tuấn (24120238 - Nhóm trưởng, phụ trách Q5, Q6, điều phối & pipeline):**
   - *Khó khăn và cách giải quyết:* Thách thức lớn nhất là tránh rò rỉ dữ liệu (data leakage) và hiện tượng concept drift giữa dữ liệu quá khứ và giai đoạn 2018–2023 trong bài toán ML; việc đồng bộ pipeline hồi quy Q4 và phân loại Q6 đòi hỏi kiểm soát chặt chẽ cross-validation. Em đã giải quyết bằng cách chia fold thủ công theo năm phát hành với các cửa sổ thời gian mở rộng, đóng gói toàn bộ tiền xử lý vào `sklearn.pipeline.Pipeline` và viết unit test xác thực.
