@@ -18,14 +18,14 @@ Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn
 
 Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi), mỗi câu có một người phụ trách, mỗi thành viên phụ trách hai câu, và có ít nhất một câu được trả lời bằng mô hình học máy. Bảng được cập nhật theo tiến độ thống nhất và triển khai của nhóm.
 
-| # | Câu hỏi | Người phụ trách | Loại |
+| # | Câu hỏi | Người phụ trách | Loại & Tiêu chí chiều sâu |
 |---|---|---|---|
-| 1 | Việc thiếu dữ liệu ngân sách và doanh thu có liên quan đến đặc điểm của phim hay không, và lọc complete-case làm thay đổi cơ cấu mẫu như thế nào? | Bùi Đặng Khả Tuân | Phân tích, non-ML |
-| 2 | Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? | Nguyễn Thế Anh | Phân tích, non-ML (trước đây là Q6) |
-| 3 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích, non-ML (trước đây là Q5) |
-| 4 | Mối liên hệ giữa thời lượng và điểm đánh giá, có xét thể loại, thời kỳ và lượt bình chọn | Phạm Anh Tuấn | Phân tích, non-ML (giữ nguyên Q4) |
-| 5 | Mối liên hệ giữa ngân sách và doanh thu theo thể loại và thời kỳ phát hành | Bùi Đặng Khả Tuân | Phân tích, non-ML (trước đây là Q1) |
-| 6 | Phân loại hồi cứu phim có popularity cao trong snapshot TMDB | Phạm Anh Tuấn | ML (trước đây là Q2; triển khai ở Notebook 03) |
+| 1 | Việc thiếu dữ liệu ngân sách và doanh thu có liên quan đến đặc điểm của phim hay không, và lọc complete-case làm thay đổi cơ cấu mẫu như thế nào? | Bùi Đặng Khả Tuân | Phân tích (Non-ML): **D3, D4, D5, D6** |
+| 2 | Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? | Nguyễn Thế Anh | Phân tích (Non-ML): **D2, D3, D4, D5, D6** |
+| 3 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích (Non-ML): **D4, D5, D6** |
+| 4 | Mối liên hệ giữa thời lượng và điểm đánh giá, có xét thể loại, thời kỳ và lượt bình chọn | Phạm Anh Tuấn | Phân tích (Non-ML): **D3, D4, D5, D6** |
+| 5 | Mối liên hệ giữa ngân sách và doanh thu theo thể loại và thời kỳ phát hành | Bùi Đặng Khả Tuân | Phân tích (Non-ML): **D2, D3, D4, D5, D6** |
+| 6 | Phân loại hồi cứu phim có popularity cao trong snapshot TMDB | Phạm Anh Tuấn | Học máy (ML mục 4.3; kết hợp **D2, D3, D5**) |
 
 ## Dữ liệu
 
@@ -37,6 +37,8 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 - Tệp cục bộ: `9616 UNIQUE IMDB.csv` (tên tệp gây nhầm lẫn: dữ liệu đến từ TMDB chứ không phải IMDb, và có 9.961 `id` phim khác nhau chứ không phải 9.616)
 
 Nguồn gốc, các lưu ý về giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](DATA_SOURCES.md). Phương thức thu thập và thời điểm snapshot chưa được xác minh.
+
+- **Khai báo về công trình công khai (Declare existing work):** Tại thời điểm kiểm tra trên Kaggle, bộ dữ liệu có mục Code = 0 (chưa có public notebook nào liên quan được công bố). Toàn bộ 6 câu hỏi nghiên cứu, quy trình tiền xử lý và mã nguồn phân tích trong đồ án này đều do nhóm tự thiết kế và triển khai độc lập từ đầu.
 
 ### Quy trình và đơn vị phân tích
 
@@ -57,7 +59,7 @@ Trình bày theo thứ tự nghiên cứu chuẩn hóa Q1 – Q6:
 - **Q3 — Ngôn ngữ và điểm đánh giá:** Mẫu chính có 8.615 phim thuộc 10 nhóm ngôn ngữ (Kruskal–Wallis H = 418,239, p = 1,75 × 10⁻⁸⁴, epsilon² = 0,0476). Khi nâng ngưỡng từ trên 0 lên ít nhất 20 phiếu, chênh lệch trung vị Korean so với English đổi từ −0,10 thành +0,70 điểm. Mẫu mới giữ 45,33% phim Korean và 97,08% phim English trong mẫu có phiếu. Các so sánh cùng thập niên dùng khoảng tin cậy khám phá, chưa hiệu chỉnh cho nhiều phép so sánh.
 - **Q4 — Thời lượng và điểm đánh giá:** Trên 9.665 phim, Pearson r = 0,2622 và Spearman ρ = 0,3007. Hồi quy điều chỉnh có hệ số thời lượng 0,0678 điểm/10 phút (CI bootstrap 95% [0,0599; 0,0771]). Mô hình bậc hai tăng nhẹ R² trong mẫu từ 0,3734 lên 0,3757. Đây là các liên hệ quan sát được.
 - **Q5 — Ngân sách, Doanh thu và Approximate ROI:** Trên 4.487 phim complete-case (coverage 45,05%), Pearson log-scale = 0,6407 và Spearman = 0,6748. Median revenue/budget là 2,54x (median approximate ROI 153,74%); Music và Romance có median ROI cao nhất trong các thể loại đủ mẫu, lần lượt 194,55% và 190,75%. Era trước 1980 có median multiplier 6,00x nhưng coverage chỉ 48,13%; era 2020–2023 chỉ đạt 12,73%. Hệ số log-budget của hồi quy là 0,8756 (R² trong mẫu 0,4459); sau khi bỏ thử 7 phim có budget dưới 10.000 USD, hệ số là 0,8848 và median ROI gần như không đổi. Đây là liên hệ mô tả trên USD danh nghĩa, không phải lợi nhuận ròng hay bằng chứng nhân quả.
-- **Q6 — Phân loại hồi cứu popularity (trước đây là Q2):** Random Forest với metadata và ngân sách được chọn trên Development (AP CV 0,6520). Trên cohort 2018–2023, AP là 0,5556, so với 0,3953 của Dummy và 0,5148 của Logistic chỉ dùng năm. Logistic metadata đạt 0,5600 trên Holdout. PR #29 tích hợp đóng góp từ #20 và #28, hai phiên bản đã quan sát cohort này. Xem [kiểm chứng PR #29](https://github.com/ahtuan171/what-makes-movies-popular/blob/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs/Q6_FINAL_QA.md).
+- **Q6 — Phân loại hồi cứu popularity:** Random Forest với metadata và ngân sách được chọn trên Development (AP CV 0,6520). Trên cohort 2018–2023, AP là 0,5556, so với 0,3953 của Dummy và 0,5148 của Logistic chỉ dùng năm. Logistic metadata đạt 0,5600 trên Holdout. PR #29 tích hợp đóng góp từ #20 và #28, hai phiên bản đã quan sát cohort này. Xem [kiểm chứng PR #29](https://github.com/ahtuan171/what-makes-movies-popular/blob/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs/Q6_FINAL_QA.md).
 
 ## Cấu trúc kho mã nguồn
 
