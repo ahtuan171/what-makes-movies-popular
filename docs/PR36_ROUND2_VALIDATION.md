@@ -10,7 +10,7 @@
 | R2-04 | **Đúng.** Cell 39 tính từng cột trên mẫu không thiếu riêng, không phải cùng mẫu 4.487 phim. | Ghi rõ 5.133 phim cho ngân sách, 5.424 phim cho doanh thu và mẫu complete-case 4.487 phim. |
 | R2-05 | **Đúng.** Source cell 30 chứa `U+0007` trước `pprox`. | Thay bằng LaTeX `\\approx`; quét ký tự điều khiển ở cả ba notebook. |
 | R2-06 | **Đúng, đã được con người xác nhận.** | Ba thành viên xác nhận phần mang tên mình ngày 26/11/2026; Notebook 03 đã cập nhật trạng thái. |
-| R2-07 | **Đúng theo công việc thực tế.** PR #36 đã dùng Codex nhưng log dừng ở mục 23. | Bổ sung mục 24 trong `LLM_USAGE.md` với phạm vi và giới hạn đúng thực tế. |
+| R2-07 | **Đúng theo công việc thực tế.** PR #36 đã dùng Codex nhưng log dừng ở mục 23 tại thời điểm review vòng 2. | Đã bổ sung mục “Rà soát và hoàn thiện PR #36” trong `LLM_USAGE.md` (mục 24 tại thời điểm vòng 2, nay là mục 26 sau khi hợp nhất các lượt biên tập). |
 | V02 | **Khoảng trống bằng chứng CI, không phải lỗi runtime.** | Chạy lại local sau sửa; CI vẫn là tùy chọn, không phải yêu cầu rubric đã xác nhận. |
 
 ## Điều kiện kiểm tra sau sửa

@@ -25,7 +25,7 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 | 3 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích non-ML: **D4, D5, D6** |
 | 4 | Thời lượng phim liên hệ với điểm đánh giá thế nào trong toàn mẫu, theo thể loại và thập niên? | Phạm Anh Tuấn | Phân tích non-ML: **D3, D4, D5, D6** |
 | 5 | Ngân sách liên hệ với doanh thu thế nào, và tỷ suất sinh lời gần đúng khác ra sao theo thể loại và thời kỳ? | Bùi Đặng Khả Tuân | Phân tích non-ML: **D2, D3, D4, D5, D6** |
-| 6 | Phân loại hồi cứu phim có popularity cao trong snapshot TMDB | Phạm Anh Tuấn | ML mục 4.3; kết hợp **D2, D3, D5** |
+| 6 | Các đặc trưng của phim có giúp nhận diện và xếp hạng những phim có độ phổ biến cao trên TMDB tốt hơn các mô hình cơ sở hay không? | Phạm Anh Tuấn | Học máy, mục 4.3; Notebook 03 |
 
 ## Dữ liệu
 
@@ -46,7 +46,7 @@ CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đ�
 |---|---|
 | [01 · Nguồn và chất lượng dữ liệu](notebooks/01_collection_exploration.ipynb) | Kiểm tra CSV gốc và giải thích các bước tiền xử lý |
 | [02 · Phân tích Q1–Q5](notebooks/02_analysis.ipynb) | Phân tích độ bao phủ, popularity, điểm đánh giá và tài chính |
-| [03 · Học máy Q6](notebooks/03_ml_question.ipynb) | Phân loại hồi cứu bằng metadata và đánh giá trên cohort phát hành muộn hơn |
+| [03 · Học máy Q6](notebooks/03_ml_question.ipynb) | Phân loại hồi cứu bằng các đặc trưng mô tả và đánh giá trên nhóm phim phát hành muộn hơn |
 
 ## Kết quả chính
 
@@ -57,7 +57,7 @@ Trình bày theo thứ tự nghiên cứu chuẩn hóa Q1 – Q6:
 - **Q3 — Ngôn ngữ gốc và điểm đánh giá:** Mẫu chính có 8.615 phim thuộc 10 nhóm ngôn ngữ (Kruskal–Wallis H = 418,239, p = 1,75 × 10⁻⁸⁴, epsilon² = 0,0476). Phim tiếng Hàn có trung vị thấp hơn phim tiếng Anh 0,10 điểm ở mẫu có trên 0 phiếu, rồi cao hơn 0,70 điểm ở mẫu có ít nhất 20 phiếu. Đây là thay đổi quan sát được khi đổi điều kiện chọn mẫu. Mẫu mới giữ 45,33% phim Korean và 97,08% phim English trong mẫu có phiếu. Các so sánh cùng thập niên dùng khoảng tin cậy khám phá, chưa hiệu chỉnh cho nhiều phép so sánh.
 - **Q4 — Thời lượng phim và điểm đánh giá:** Trên 9.665 phim, Spearman ρ = 0,3007 (CI bootstrap 95% [0,2823; 0,3193]). Trung vị điểm theo nhóm thời lượng không tăng đều. Hệ số theo thể loại và thập niên khác nhau; ba kịch bản chọn mẫu vẫn cho liên hệ dương. Đây là liên hệ quan sát được, không phải tác động nhân quả.
 - **Q5 — Ngân sách, doanh thu và tỷ suất sinh lời gần đúng:** Trên 4.487 phim có đầy đủ dữ liệu tài chính (45,05% toàn bộ phim), Pearson log10 = 0,6407 và Spearman = 0,6748. Trung vị ROI gần đúng là 153,74%. Trung vị ROI theo thể loại và thời kỳ được trình bày cùng CI bootstrap và độ bao phủ. OLS log10 doanh thu theo log10 ngân sách, 9 biến chỉ báo thể loại và các biến chỉ báo thời kỳ có hệ số ngân sách 0,8756, R² = 0,4459 và Adjusted R² = 0,4441; mô hình đơn biến trên cùng mẫu có R² = 0,4105 và Adjusted R² = 0,4103. Bỏ 7 phim có ngân sách dưới 10.000 USD làm ROI trung bình thay đổi nhiều hơn ROI trung vị. USD là giá danh nghĩa và ROI gần đúng không phải lợi nhuận ròng.
-- **Q6 — Phân loại hồi cứu popularity:** Trên tập Development, thêm ngân sách làm AP CV của Random Forest tăng 0,0696; cấu hình metadata và ngân sách được chọn với AP CV 0,6520. Trên cohort 2018–2023, mô hình đã chọn đạt AP 0,5556, so với 0,3953 của Dummy và 0,5148 của Logistic chỉ dùng năm. Logistic metadata đạt 0,5600 trên cohort này. Cohort 2018–2023 từng được dùng để so sánh đặc trưng, nên không phải tập đánh giá độc lập hoàn toàn. Xem [kiểm chứng PR #29](https://github.com/ahtuan171/what-makes-movies-popular/blob/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs/Q6_FINAL_QA.md).
+- **Q6 — Phân loại hồi cứu phim có độ phổ biến cao:** Random Forest với các đặc trưng mô tả và ngân sách được chọn trên tập phát triển (AP CV 0,6520). Trên nhóm phim 2018–2023, AP là 0,5556, so với 0,3953 của Dummy và 0,5148 của Logistic Regression chỉ dùng năm. Logistic Regression với các đặc trưng mô tả đạt 0,5600 trên tập kiểm tra theo thời gian. PR #29 tích hợp đóng góp từ #20 và #28, hai phiên bản đã quan sát nhóm phim này. Xem [kiểm chứng PR #29](https://github.com/ahtuan171/what-makes-movies-popular/blob/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs/Q6_FINAL_QA.md).
 
 ## Cấu trúc kho mã nguồn
 
@@ -113,7 +113,7 @@ what-makes-movies-popular/
 
 ## Giới hạn
 
-Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. Điểm popularity phản ánh thời điểm ghi nhận. Điều kiện lọc ảnh hưởng thành phần mẫu đánh giá và tài chính. Số tiền tính bằng USD danh nghĩa. Q6 đo phân loại hồi cứu, với cohort 2018–2023 từng được quan sát trong quá trình phát triển.
+Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. Điểm popularity phản ánh thời điểm ghi nhận. Điều kiện lọc ảnh hưởng thành phần mẫu đánh giá và tài chính. Số tiền tính bằng USD danh nghĩa. Q6 đo phân loại hồi cứu trên dữ liệu TMDB tại thời điểm thu thập, không kiểm chứng dự báo trước phát hành. Nhóm phim 2018–2023 từng được quan sát trong quá trình phát triển; đánh giá độc lập cần dữ liệu chưa từng dùng và giao thức cố định trước khi xem kết quả.
 
 ## Kết luận và hướng phát triển
 

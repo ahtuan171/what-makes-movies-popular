@@ -32,7 +32,7 @@ Ngày kiểm tra: 26/11/2026. Nhánh: `feat/spec-compliance-restoration`.
 ## Kiểm chứng sau code review vòng 2
 
 - R2-01 đến R2-05 đã được xác nhận và sửa trong Notebook 01: thống kê CSV thô, diễn giải Pearson, zero-to-missing/MAR–MNAR, phạm vi mẫu và ký tự BEL trong LaTeX.
-- `LLM_USAGE.md` đã bổ sung mục 24 phản ánh đúng đợt hỗ trợ PR #36.
+- `LLM_USAGE.md` đã bổ sung mục “Rà soát và hoàn thiện PR #36” phản ánh đúng đợt hỗ trợ (mục 24 tại thời điểm bổ sung, nay là mục 26).
 - Cleaning và unit test chạy lại: **16/16 PASS**.
 - Smoke notebook: **9 PASS, 0 error**.
 - Notebook 01/02/03 chạy lại lần lượt **22/22**, **41/41**, **16/16** code cells, không có error output.

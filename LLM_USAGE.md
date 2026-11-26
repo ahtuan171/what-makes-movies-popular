@@ -171,19 +171,31 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 - Theo yêu cầu của nhóm, Codex dùng skill `no-ai-slop` để phát hiện nhãn mở đầu lặp lại, chữ đậm không cần thiết và câu chuyển ý máy móc trong Markdown của Notebook 02. Codex sửa các đoạn đã nêu và một số lỗi viết hoa, câu chữ tại kết luận Q2–Q3; mã phân tích, số liệu và output được giữ nguyên.
 - Các thành viên phụ trách cần tự đọc lại diễn giải và chịu trách nhiệm về nội dung dùng để nộp theo quy định môn học.
 
-## 25. Rà soát và hoàn thiện PR #36
+## 25. Biên tập cuối Notebook 03 (Q6)
+
+- Codex hỗ trợ biên tập lời mở đầu, mục Đặt vấn đề, hệ thống đề mục 6.1–6.9 và thuật ngữ tiếng Việt; giữ nguyên thứ tự và nội dung mã phân tích Q6. README được đồng bộ với câu hỏi nghiên cứu và phạm vi phân loại hồi cứu.
+- Động cơ thực tiễn về việc ưu tiên hồ sơ thiếu điểm phổ biến là tình huống giả định do LLM đề xuất. Phạm Anh Tuấn cần tự xác nhận nhu cầu, đối tượng sử dụng và nội dung học thuật này trước khi nộp; không trình bày đề xuất chưa được xác nhận như phần tự viết của sinh viên.
+- Mọi diễn giải và kết luận cuối cùng vẫn do người phụ trách câu hỏi tự kiểm chứng, điều chỉnh và chịu trách nhiệm theo quy định môn học.
+- Theo yêu cầu tiếp theo của nhóm, Codex dùng skill `no-ai-slop` để rà soát và rút gọn các đoạn lặp ý, lời nhắc người đọc chung chung và câu chuyển bước theo khuôn trong Markdown Notebook 03. Codex không thay đổi mã phân tích hoặc kết quả.
+
+## 26. Rà soát và hoàn thiện PR #36
 
 - **Công cụ:** Codex được sử dụng để đọc hai báo cáo code review, đối chiếu các phát hiện với source/output notebook và đề cương, đề xuất rồi áp dụng các sửa đổi được nhóm yêu cầu.
 - **Phạm vi hỗ trợ:** Sửa nhãn phương pháp Q2–Q3; hiệu chỉnh diễn giải về phạm vi Q6, tương quan Pearson, zero-to-missing và missingness; lọc placeholder khỏi thống kê hãng; phân biệt thống kê CSV thô, thống kê hợp lệ riêng theo biến và mẫu complete-case; sửa ký tự điều khiển trong công thức; cập nhật README và tài liệu truy vết/kiểm chứng.
 - **Kiểm chứng kỹ thuật:** Codex chạy `src/cleaning.py`, 16 unit tests, smoke notebook và lần lượt Notebook 01–03 trong `movie_ds-env` trên CSV local. Nhóm cần đọc output và tự xác nhận các kết luận học thuật trước khi nộp.
 - **Xác nhận nội dung:** Ba thành viên đã xác nhận phần Individual Reflection mang tên mình ngày 26/11/2026. Codex không viết thay hoặc xác nhận trải nghiệm cá nhân của thành viên.
 
-## 26. Rà soát văn phong ngoài Notebook 02–03
+## 27. Rà soát văn phong ngoài Notebook 02–03
 
 - Theo yêu cầu của nhóm, Codex dùng bộ quy tắc `no-ai-slop` để rà README, Notebook 01, tài liệu và comment/docstring trong mã nguồn. Codex rút gọn các câu quảng bá, bỏ từ nhấn mạnh không cần thiết và giữ nguyên số liệu, phương pháp cùng kết luận.
 - Notebook 02 và Notebook 03 nằm ngoài phạm vi chỉnh sửa của lượt này.
 
-## 27. Review vòng 4 của PR #36
+## 28. Review vòng 4 của PR #36
 
 - Codex đối chiếu các nhận xét trong `PR36_CODE_REVIEW_ROUND_4.md` với source, output và trạng thái Git. Câu so sánh doanh thu theo thập niên được làm rõ là mức tăng tuyệt đối; tên phương pháp CV trong reflection được sửa cho khớp triển khai.
 - Nhánh PR được hợp nhất với `origin/main`; xung đột nhật ký được giải quyết bằng cách giữ ghi nhận của cả hai lượt biên tập.
+
+## 29. Review vòng 5 của PR #36
+
+- Codex kiểm chứng các phát hiện trong `PR36_CODE_REVIEW_ROUND_5.md`, hợp nhất bản biên tập Notebook 03 từ `main` và giữ phần tổng kết, reflection đã được xác nhận của nhóm.
+- Các giới hạn snapshot, nhãn rubric Q1–Q5 và tham chiếu lịch sử trong tài liệu kiểm chứng được đồng bộ; code và output phân tích không thay đổi.
