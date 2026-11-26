@@ -199,3 +199,8 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 
 - Codex kiểm chứng các phát hiện trong `PR36_CODE_REVIEW_ROUND_5.md`, hợp nhất bản biên tập Notebook 03 từ `main` và giữ phần tổng kết, reflection đã được xác nhận của nhóm.
 - Các giới hạn snapshot, nhãn rubric Q1–Q5 và tham chiếu lịch sử trong tài liệu kiểm chứng được đồng bộ; code và output phân tích không thay đổi.
+
+## 30. Review vòng 6 của PR #36
+
+- Codex kiểm chứng các nhận xét trong `PR36_CODE_REVIEW_ROUND_6.md`, làm rõ giới hạn về thời điểm ghi nhận từng trường trong snapshot Q6 và cập nhật bảng truy vết theo các heading 6.1–6.9.
+- README giữ phát hiện mức tăng AP CV khi thêm ngân sách cùng cảnh báo chưa tách được giá trị ngân sách khỏi tình trạng thiếu dữ liệu. Code, output và phương pháp phân tích không thay đổi.

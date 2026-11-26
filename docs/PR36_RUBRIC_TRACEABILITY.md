@@ -31,12 +31,12 @@ Không có câu nào khai báo D1 vì repository không dùng dataset thứ hai 
 
 | Yêu cầu | Bằng chứng tĩnh trong Notebook 03 | Trạng thái |
 |---|---|---|
-| Bài toán, người dùng, đặc trưng lúc chấm và leakage | Mục 1–4 định nghĩa phân loại/xếp hạng hồi cứu, tình huống sử dụng, cột loại và giới hạn thời điểm metadata. | Có; cần bảo vệ giới hạn snapshot. |
-| Split phù hợp | Development trước 2018, temporal holdout 2018–2023 và CV theo thời gian. | Có; holdout từng được quan sát khi so sánh đặc trưng. |
-| Ít nhất hai mô hình và baseline | Dummy, Logistic Regression và Random Forest trong pipeline. | Có. |
-| Tune/CV và metric | AP là metric chính; chọn mô hình bằng CV trên Development; ngưỡng từ OOF. | Đã chạy lại, không có error output. |
-| Phân tích lỗi | FNR/FPR theo năm, tình trạng ngân sách, ngôn ngữ và thể loại. | Có. |
-| Giải thích mô hình và trả lời câu hỏi | Permutation importance, ablation, kết luận và giới hạn. | Có. |
+| Bài toán, người dùng, đặc trưng lúc chấm và leakage | Mục 6.1–6.3 định nghĩa phân loại/xếp hạng hồi cứu, tình huống sử dụng, đầu vào bị loại và giới hạn thời điểm metadata. | Có; giới hạn snapshot được nêu rõ. |
+| Split phù hợp | Mục 6.2.1–6.2.2: Development trước 2018, tập kiểm tra 2018–2023 và CV theo cửa sổ thời gian mở rộng. | Có; tập kiểm tra từng được quan sát khi so sánh đặc trưng. |
+| Ít nhất hai mô hình và baseline | Mục 6.4–6.6: Dummy, Logistic Regression và Random Forest trong pipeline. | Có. |
+| Tune/CV và metric | Mục 6.4–6.6: AP là metric chính; chọn mô hình bằng CV trên Development; ngưỡng từ OOF. | Đã chạy lại, không có error output. |
+| Phân tích lỗi | Mục 6.7: FNR/FPR theo năm, tình trạng ngân sách, ngôn ngữ và thể loại. | Có. |
+| Giải thích mô hình và trả lời câu hỏi | Mục 6.8–6.9: permutation importance, ablation, kết luận và giới hạn. | Có. |
 
 Các mã D2, D3, D5 ghi cạnh Q6 chỉ là mô tả kỹ thuật bổ sung; rubric ML được đánh giá theo sáu yêu cầu riêng ở trên.
 
