@@ -20,7 +20,7 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 
 | # | Câu hỏi | Người phụ trách | Loại |
 |---|---|---|---|
-| 1 | Mức độ đầy đủ của dữ liệu ngân sách và doanh thu khác nhau thế nào theo ngôn ngữ gốc và thời kỳ phát hành, và lọc complete-case làm thay đổi cơ cấu mẫu như thế nào? | Bùi Đặng Khả Tuân | Phân tích, non-ML |
+| 1 | Mức độ đầy đủ của dữ liệu ngân sách và doanh thu khác nhau thế nào theo ngôn ngữ gốc và thời kỳ phát hành, và chỉ giữ phim có đầy đủ dữ liệu tài chính làm thay đổi cơ cấu mẫu như thế nào? | Bùi Đặng Khả Tuân | Phân tích, non-ML |
 | 2 | Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? | Nguyễn Thế Anh | Phân tích, non-ML (trước đây là Q6) |
 | 3 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích, non-ML (trước đây là Q5) |
 | 4 | Thời lượng phim liên hệ với điểm đánh giá thế nào trong toàn mẫu, theo thể loại và thập niên? | Phạm Anh Tuấn | Phân tích, non-ML |
@@ -40,11 +40,11 @@ Nguồn gốc, các lưu ý về giấy phép và những điều chưa thể x�
 
 ### Quy trình và đơn vị phân tích
 
-CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đến 2023. Một ID có thể lặp theo tổ hợp thể loại và hãng. Cleaning V2 bỏ 61 dòng trùng hoàn toàn, gom nhãn theo ID và chuẩn hóa giá trị thiếu.
+CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đến 2023. Một ID có thể lặp theo tổ hợp thể loại và hãng. Bước tiền xử lý ở Notebook 01 bỏ 61 dòng trùng hoàn toàn, gom nhãn theo ID và chuẩn hóa giá trị thiếu.
 
 | Notebook | Vai trò |
 |---|---|
-| [01 · Nguồn và chất lượng dữ liệu](notebooks/01_collection_exploration.ipynb) | Kiểm toán CSV gốc và đọc báo cáo Cleaning V2 |
+| [01 · Nguồn và chất lượng dữ liệu](notebooks/01_collection_exploration.ipynb) | Kiểm tra CSV gốc và giải thích các bước tiền xử lý |
 | [02 · Phân tích Q1–Q5](notebooks/02_analysis.ipynb) | Phân tích độ bao phủ, popularity, điểm đánh giá và tài chính |
 | [03 · Học máy Q6](notebooks/03_ml_question.ipynb) | Phân loại hồi cứu bằng metadata và đánh giá trên cohort phát hành muộn hơn |
 
@@ -52,7 +52,7 @@ CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đ�
 
 Trình bày theo thứ tự nghiên cứu chuẩn hóa Q1 – Q6:
 
-- **Q1 — Thiếu dữ liệu tài chính & nguy cơ thiên lệch chọn mẫu:** Complete-case filtering chỉ giữ 4.487/9.961 phim (45,05%) và loại 54,95%. Tỷ trọng phim tiếng Anh tăng từ 72,29% lên 90,97% (+18,68 điểm phần trăm), còn giai đoạn 2020–2023 giảm từ 24,93% xuống 7,04%. Mức độ đầy đủ của dữ liệu tài chính liên hệ với nhóm ngôn ngữ (Chi-square = 1.452,30, Cramér's V = 0,382) và thời kỳ phát hành (Chi-square = 1.666,66, Cramér's V = 0,409). Dữ liệu không phân biệt được MAR với MNAR và chưa xác định hướng hoặc độ lớn sai lệch trong các ước lượng Q5.
+- **Q1 — Thiếu dữ liệu tài chính & nguy cơ thiên lệch chọn mẫu:** Việc chỉ giữ phim đủ dữ liệu tài chính để lại 4.487/9.961 phim (45,05%) và loại 54,95%. Tỷ trọng phim tiếng Anh tăng từ 72,29% lên 90,97% (+18,68 điểm phần trăm), còn giai đoạn 2020–2023 giảm từ 24,93% xuống 7,04%. Mức độ đầy đủ của dữ liệu tài chính liên hệ với nhóm ngôn ngữ (Chi-square = 1.452,30, Cramér's V = 0,382) và thời kỳ phát hành (Chi-square = 1.666,66, Cramér's V = 0,409). Dữ liệu không phân biệt được MAR với MNAR và chưa xác định hướng hoặc độ lớn sai lệch trong các ước lượng Q5.
 - **Q2 — Số thể loại và popularity:** Trong 9.899 phim có thể loại hợp lệ, liên hệ dương rất yếu (Spearman ρ = 0,0974, CI bootstrap 95% [0,0782; 0,1167], epsilon² = 0,0110). Trung vị nhóm 1 và 2 gần như bằng nhau, còn nhóm 3 nhỉnh hơn nhóm ≥4. Sau khi loại phim trên P99, ρ = 0,0961. Các ước lượng theo thời kỳ có khoảng tin cậy riêng và chưa có kiểm định trực tiếp giữa các thập niên. Popularity đo tại một snapshot TMDB, còn số nhãn có thể phản ánh cách gắn thẻ.
 - **Q3 — Ngôn ngữ và điểm đánh giá:** Mẫu chính có 8.615 phim thuộc 10 nhóm ngôn ngữ (Kruskal–Wallis H = 418,239, p = 1,75 × 10⁻⁸⁴, epsilon² = 0,0476). Khi nâng ngưỡng từ trên 0 lên ít nhất 20 phiếu, chênh lệch trung vị Korean so với English đổi từ −0,10 thành +0,70 điểm. Mẫu mới giữ 45,33% phim Korean và 97,08% phim English trong mẫu có phiếu. Các so sánh cùng thập niên dùng khoảng tin cậy khám phá, chưa hiệu chỉnh cho nhiều phép so sánh.
 - **Q4 — Thời lượng và điểm đánh giá:** Trên 9.665 phim, Spearman ρ = 0,3007 (CI bootstrap 95% [0,2823; 0,3193]). Trung vị điểm theo nhóm thời lượng không tăng đều. Hệ số theo thể loại và thập niên khác nhau; ba kịch bản chọn mẫu vẫn cho liên hệ dương. Đây là liên hệ quan sát được, không phải tác động nhân quả.
@@ -72,7 +72,7 @@ what-makes-movies-popular/
 ├── 00_environment_smoke_test.ipynb
 ├── data/
 │   ├── raw/                     # CSV tải về
-│   └── processed/               # đầu ra Cleaning V2
+│   └── processed/               # đầu ra sau tiền xử lý
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb
 │   ├── 02_analysis.ipynb        # Q1–Q5
@@ -108,7 +108,7 @@ what-makes-movies-popular/
    - `movies_long.csv`: giữ các tổ hợp thể loại/hãng sản xuất có trong dữ liệu gốc sau khi bỏ **61 dòng trùng hoàn toàn**, còn **83.678 dòng**;
    - `cleaning_report.json`: số dòng đầu vào/đầu ra, số dòng trùng và số giá trị thiếu theo cột ở cấp phim.
    
-7. **Chạy theo thứ tự 01 → 02 → 03** để theo dõi luồng phân tích. Chọn kernel `movie_ds-env` và dùng **Restart Kernel and Run All Cells** cho từng notebook. Notebook 01 đọc CSV gốc và báo cáo Cleaning V2. Notebook 02 và 03 chạy độc lập từ `movies.csv`.
+7. **Chạy theo thứ tự 01 → 02 → 03** để theo dõi luồng phân tích. Chọn kernel `movie_ds-env` và dùng **Restart Kernel and Run All Cells** cho từng notebook. Notebook 01 đọc CSV gốc và ghi lại quá trình tiền xử lý. Notebook 02 và 03 chạy độc lập từ `movies.csv`.
 8. **Chạy kiểm thử** từ thư mục gốc bằng `python -m unittest discover -s tests -q`.
 
 ## Giới hạn

@@ -150,3 +150,8 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 - Codex chạy toàn bộ notebook tích hợp từ kernel sạch, kiểm tra ID mẫu Q5, đối chiếu bảng kết quả và xem các hình đã lưu. Nhóm cần tự xác nhận đối tượng sử dụng và quyết định mà mỗi câu hỏi hỗ trợ, nhất là Q2 và Q3.
 
 - Theo yêu cầu của nhóm, Codex rút gọn Q1 thành sáu mục, bỏ phân tích Mann–Whitney U và các bảng kiểm tra độ vững lặp lại, giữ kiểm tra cỡ ô và ba hình chính. Codex cập nhật các tham chiếu đến phạm vi Q1 trong tổng hợp và README, chạy lại Notebook 02 từ kernel sạch và đối chiếu output cùng ID mẫu. Chủ câu hỏi cần duyệt phần kết luận sau khi bỏ mệnh đề về popularity.
+
+## 21. Biên tập cuối Notebook 02 trên PR #34
+
+- Theo yêu cầu của nhóm, Codex chỉnh trực tiếp Markdown Q1–Q5: thêm mục Đặt vấn đề có đánh số, chuẩn hóa tiêu đề, sửa phần giới thiệu, thuật ngữ nội bộ và một số câu văn. README được đồng bộ thuật ngữ. Các đoạn động cơ và kết luận do sinh viên viết được giữ về nội dung; Codex không thêm kết luận phân tích mới.
+- Codex đối chiếu source mã phân tích và output số với bản trước biên tập, chạy notebook từ kernel sạch, kiểm tra số ID tài chính Q1–Q5 và ghi kết quả trong PR #34. Các phần còn thiếu về đối tượng sử dụng và quyết định được hỗ trợ cần người phụ trách bổ sung trước khi nộp, theo quy định sử dụng LLM của môn học.
