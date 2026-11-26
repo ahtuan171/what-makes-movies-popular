@@ -2,7 +2,7 @@
 
 Đồ án cuối kỳ môn **CSC17104 – Lập trình cho Khoa học Dữ liệu**, Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (fit@hcmus).
 
-Nhóm thực hiện một quy trình khoa học dữ liệu hoàn chỉnh, có thể tái lập trên một bộ dữ liệu phim công khai: thu thập và ghi chép nguồn dữ liệu, khám phá và làm sạch dữ liệu, đặt câu hỏi, rồi trả lời bằng phân tích, trực quan hoá và học máy. Chủ đề xuyên suốt là **điều gì quyết định độ nổi tiếng, điểm đánh giá của khán giả và doanh thu phòng vé của một bộ phim**: thể loại, ngân sách, ngôn ngữ, thời lượng, giai đoạn phát hành, hãng sản xuất và nhiều yếu tố khác.
+Nhóm thực hiện một quy trình khoa học dữ liệu hoàn chỉnh, có thể tái lập trên một bộ dữ liệu phim công khai: thu thập và ghi chép nguồn dữ liệu, khám phá và làm sạch dữ liệu, đặt câu hỏi, rồi trả lời bằng phân tích, trực quan hoá và học máy. Chủ đề xuyên suốt là **những đặc điểm nào đi cùng độ nổi tiếng, điểm đánh giá của khán giả và doanh thu phòng vé của một bộ phim**: thể loại, ngân sách, ngôn ngữ, thời lượng, giai đoạn phát hành, hãng sản xuất và nhiều yếu tố khác.
 
 Công cụ: Python 3.15, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Seaborn, JupyterLab, Conda, Git & GitHub.
 
@@ -36,61 +36,17 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 - Giấy phép hiển thị trên Kaggle: **CC BY-NC-SA 4.0** (chỉ dùng phi thương mại; áp dụng yêu cầu ghi nguồn và chia sẻ tương tự)
 - Tệp cục bộ: `9616 UNIQUE IMDB.csv` (tên tệp gây nhầm lẫn: dữ liệu đến từ TMDB chứ không phải IMDb, và có 9.961 `id` phim khác nhau chứ không phải 9.616)
 
-Nguồn gốc, các lưu ý về giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](DATA_SOURCES.md). Tóm lại, người đăng **không công bố** phương pháp thu thập, vì vậy nhóm mô tả là **chưa xác minh** và không khẳng định việc dùng API hay cào dữ liệu.
+Nguồn gốc, các lưu ý về giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](DATA_SOURCES.md). Phương thức thu thập và thời điểm snapshot chưa được xác minh.
 
-### Lý do chọn bộ dữ liệu
+### Quy trình và đơn vị phân tích
 
-Bản đầy đủ nằm ở mục 0 của [notebooks/01_collection_exploration.ipynb](notebooks/01_collection_exploration.ipynb); khi sửa ở đâu thì sửa cả hai nơi.
+CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đến 2023. Một ID có thể lặp theo tổ hợp thể loại và hãng. Cleaning V2 bỏ 61 dòng trùng hoàn toàn, gom nhãn theo ID và chuẩn hóa giá trị thiếu.
 
-1. Chủ đề phim ảnh gần gũi, ai cũng có trải nghiệm riêng nên câu hỏi và kết quả dễ trình bày và dễ kiểm chứng bằng trực giác. Bộ dữ liệu có cả biến định lượng (`budget`, `revenue`, `runtime`, `vote_average`, `popularity`), biến phân loại (`genres`, `original_language`, `production_companies`) và biến thời gian (`release_date`, 1920–2023), đủ để đặt 6 câu hỏi ở nhiều góc độ, trong đó có một câu dùng học máy.
-2. Dữ liệu thô: số 0 dùng thay cho giá trị thiếu, dạng long format lặp phim nhiều lần, chuỗi giữ chỗ như `Not provided`. Điều này phù hợp yêu cầu và buộc nhóm phải ghi lại từng quyết định tiền xử lý.
-3. Kết quả có ý nghĩa thực tế: nhà sản xuất, hãng phát hành và nền tảng streaming quan tâm yếu tố nào đi cùng với độ nổi tiếng, điểm đánh giá và doanh thu.
-4. Quy mô phù hợp (83.739 dòng, 9.961 phim, 14 cột) và giấy phép cho phép dùng trong học tập.
-
-### Kích thước và cấu trúc
-
-- **83.739 dòng × 14 cột**, gồm **9.961 phim khác nhau** (`id`), phát hành từ năm **1920 đến 2023**.
-- Tệp ở dạng **long format**: với hầu hết các phim (9.942 trên 9.961) có một dòng cho mỗi tổ hợp *(thể loại, hãng sản xuất)*. 8.122 phim có nhiều hơn một thể loại, nên một phim có thể xuất hiện tới 105 lần với các cột còn lại bị lặp lại. Cần loại trùng về một dòng mỗi phim, hoặc gộp có chủ đích, trước khi tính bất kỳ thống kê nào.
-- 61 dòng trùng khớp hoàn toàn với một dòng khác.
-
-| Cột | Mô tả |
+| Notebook | Vai trò |
 |---|---|
-| `id` | Mã phim trên TMDB |
-| `title` | Tên phim |
-| `release_date` | Ngày và giờ phát hành, định dạng `dd-mm-YYYY HH:MM` |
-| `genres` | Một nhãn thể loại mỗi dòng (ví dụ: Drama, Action, Comedy) |
-| `original_language` | Ngôn ngữ gốc, dưới dạng tên (ví dụ: English, Japanese) |
-| `vote_average` | Điểm đánh giá trung bình của khán giả, từ 0–10 |
-| `vote_count` | Số lượt bình chọn làm nên `vote_average` |
-| `popularity` | Điểm độ nổi tiếng của TMDB (chỉ là ảnh chụp tại một thời điểm, không phải thước đo ổn định) |
-| `overview` | Tóm tắt nội dung (văn bản tự do) |
-| `budget` | Ngân sách sản xuất, tính bằng USD |
-| `production_companies` | Một hãng sản xuất mỗi dòng |
-| `revenue` | Doanh thu phòng vé, tính bằng USD |
-| `runtime` | Thời lượng, tính bằng phút |
-| `tagline` | Khẩu hiệu quảng bá (văn bản tự do) |
-
-### Các vấn đề chất lượng dữ liệu đã biết
-
-Được phát hiện trong lần kiểm tra đầu tiên; phần xử lý đầy đủ nằm trong `notebooks/01_collection_exploration.ipynb`.
-
-- **Số 0 được dùng để biểu thị dữ liệu thiếu**: trong 9.961 phim, 4.828 phim có `budget = 0`, 4.537 phim có `revenue = 0` và 147 phim có `runtime = 0`. Đây là các giá trị chưa biết chứ không phải số 0 thật, và phải được xử lý rõ ràng thay vì đưa vào tính trung bình. Các cột tiền tệ trải trên khoảng giá trị rất rộng (doanh thu lên tới khoảng 2,9 tỷ USD), nên bị lệch phải mạnh.
-- **Có điểm đánh giá nhưng không có lượt bình chọn**: 212 phim có `vote_count = 0`, và 214 phim có `vote_average = 0`, nên điểm đánh giá của các phim này không mang thông tin.
-- **Chuỗi giữ chỗ thay vì ô trống**: `overview` chứa `Not provided` và `tagline` chứa `No Tagline` (17.261 dòng).
-- **Lệch về ngôn ngữ**: tiếng Anh chiếm ưu thế (7.201 trên 9.961 phim), tiếp theo là tiếng Nhật (716), tiếng Hàn (394), tiếng Tây Ban Nha (355) và tiếng Pháp (298).
-- **Độ nổi tiếng chỉ là tại một thời điểm**: giá trị `popularity` nhỏ nhất vào khoảng 7,4, phản ánh cách chọn ra danh sách "phim nổi tiếng", nên dữ liệu không phải là mẫu ngẫu nhiên của mọi bộ phim.
-- **Phạm vi**: mô tả trên Kaggle có nhắc tới cả chương trình truyền hình lẫn phim; phạm vi nhóm sử dụng sẽ được nêu dựa trên tệp dữ liệu thực tế.
-
-## Câu hỏi
-
-Thứ tự câu hỏi nghiên cứu được chuẩn hóa theo độ phức tạp phân tích tăng dần (từ kiểm toán mẫu, phân tích phân nhóm đến mô hình hóa và học máy):
-
-- **Q1:** Việc thiếu dữ liệu ngân sách và doanh thu có liên quan đến đặc điểm của phim hay không, và việc chỉ sử dụng các phim có đầy đủ dữ liệu tài chính làm thay đổi cơ cấu mẫu phân tích như thế nào? (Bùi Đặng Khả Tuân)
-- **Q2:** Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? (Nguyễn Thế Anh)
-- **Q3:** Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành không? (Nguyễn Thế Anh)
-- **Q4 (giữ nguyên Q4):** Thời lượng phim có liên hệ với điểm đánh giá như thế nào khi xét thể loại, giai đoạn phát hành và số lượt bình chọn? (Phạm Anh Tuấn)
-- **Q5 (trước đây là Q1):** Trong các phim có đủ dữ liệu tài chính (kế thừa tập hợp con từ Q1), ngân sách và doanh thu liên hệ ra sao theo thể loại và giai đoạn phát hành? (Bùi Đặng Khả Tuân)
-- **Q6 (trước đây là Q2):** Các metadata của phim có giúp phân loại hồi cứu phim thuộc nhóm popularity cao trong snapshot TMDB tốt hơn baseline không? (Phạm Anh Tuấn · ML được tổ chức tại `notebooks/03_ml_question.ipynb`).
+| [01 · Nguồn và chất lượng dữ liệu](notebooks/01_collection_exploration.ipynb) | Kiểm toán CSV gốc và đọc báo cáo Cleaning V2 |
+| [02 · Phân tích Q1–Q5](notebooks/02_analysis.ipynb) | Phân tích độ bao phủ, popularity, điểm đánh giá và tài chính |
+| [03 · Học máy Q6](notebooks/03_ml_question.ipynb) | Phân loại hồi cứu bằng metadata và đánh giá trên cohort phát hành muộn hơn |
 
 ## Kết quả chính
 
@@ -105,31 +61,10 @@ Trình bày theo thứ tự nghiên cứu chuẩn hóa Q1 – Q6:
 
 ## Cấu trúc kho mã nguồn
 
-Cấu trúc thư mục (theo yêu cầu của môn học; các mục đánh dấu ⏳ chưa hoàn thành: còn để trống hoặc chưa được tạo):
-
-```
-what-makes-movies-popular/
-├── README.md
-├── DATA_SOURCES.md              # nguồn gốc, giấy phép và lưu ý về dữ liệu
-├── Project-Description.pdf      # đề bài của môn học
-├── LICENSE
-├── environment.yml              # môi trường Conda `movie_ds-env`
-├── 00_environment_smoke_test.ipynb   # kiểm tra môi trường (smoke test)
-├── LLM_USAGE.md                 # ⏳ ghi chép việc sử dụng công cụ LLM
-├── data/
-│   ├── raw/                     # tệp CSV gốc (không commit)
-│   └── processed/               # dữ liệu đã làm sạch (không commit)
-├── src/                         # các module Python tái sử dụng
-├── notebooks/
-│   ├── 00_environment_smoke_test.ipynb   # kiểm tra môi trường (smoke test)
-│   ├── 01_collection_exploration.ipynb   # khám phá và kiểm toán dữ liệu
-│   ├── 02_analysis.ipynb                 # phân tích thống kê chuyên sâu 5 câu hỏi non-ML (Q1–Q5)
-│   ├── 03_ml_question.ipynb              # câu hỏi học máy Q6 (phân loại hồi cứu popularity)
-│   ├── 02_analysis_q3_q1.ipynb           # [Tham chiếu gốc] phân tích Q3 & Q1 cũ
-│   ├── 02_analysis_Q2_Q4.ipynb           # [Tham chiếu gốc] phân tích Q4 & thiết kế ML cũ
-│   └── 02_analysis_Q5_Q6.ipynb           # [Tham chiếu gốc] phân tích Q5 & Q6 cũ
-└── slides.pdf                   # ⏳ chưa được tạo
-```
+- `notebooks/` chứa ba notebook chính cùng ba bản tham chiếu gốc của thành viên, được giữ để đối chiếu lịch sử.
+- `src/` chứa Cleaning V2 và pipeline Q6. `tests/` kiểm tra hai module.
+- `data/raw/` chứa CSV tải về, còn `data/processed/` chứa đầu ra Cleaning V2. Git theo dõi các tệp giữ thư mục.
+- `docs/` lưu báo cáo QA và thiết kế lịch sử. [Đề bài](Project-Description.pdf) và [nhật ký LLM](LLM_USAGE.md) nằm ở thư mục gốc.
 
 ## Cách chạy
 
@@ -158,11 +93,16 @@ what-makes-movies-popular/
    - `movies_long.csv`: giữ các tổ hợp thể loại/hãng sản xuất có trong dữ liệu gốc sau khi bỏ **61 dòng trùng hoàn toàn**, còn **83.678 dòng**;
    - `cleaning_report.json`: số dòng đầu vào/đầu ra, số dòng trùng và số giá trị thiếu theo cột ở cấp phim.
    
-7. **Chạy các notebook theo thứ tự** trong `notebooks/`: `01_collection_exploration` → `02_analysis` → `03_ml_question`.
+7. **Chạy theo thứ tự 01 → 02 → 03** để theo dõi luồng phân tích. Chọn kernel `movie_ds-env` và dùng **Restart Kernel and Run All Cells** cho từng notebook. Notebook 01 đọc CSV gốc và báo cáo Cleaning V2. Notebook 02 và 03 chạy độc lập từ `movies.csv`.
+8. **Chạy kiểm thử** từ thư mục gốc bằng `python -m unittest discover -s tests -q`.
+
+## Giới hạn
+
+Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. Điểm popularity phản ánh thời điểm ghi nhận. Điều kiện lọc ảnh hưởng thành phần mẫu đánh giá và tài chính. Số tiền tính bằng USD danh nghĩa. Q6 đo phân loại hồi cứu, với cohort 2018–2023 từng được quan sát trong quá trình phát triển.
 
 ## Liêm chính học thuật và việc sử dụng LLM
 
-Công cụ LLM chỉ được dùng như một người hướng dẫn (giải thích khái niệm, lỗi và các hàm thư viện), không dùng để viết phần phân tích. Mỗi lần sử dụng đáng kể đều được ghi lại trong `LLM_USAGE.md`. Mọi thành viên phải có khả năng giải thích từng dòng của bài nộp.
+Đề bài quy định vai trò gia sư cho LLM. [Nhật ký LLM](LLM_USAGE.md) ghi các lần hỗ trợ đáng kể, gồm chỉnh code, trình bày và QA. Thành viên chịu trách nhiệm tự kiểm chứng và giải thích nội dung bài nộp.
 
 ## Giấy phép và ghi nguồn
 

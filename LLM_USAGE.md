@@ -130,3 +130,8 @@ Notebook outputs and conclusions are checked against the project data by the tea
 - Codex đối chiếu hai PR, đề xuất giao thức thống nhất và trực tiếp chuyển preprocessing theo fold, model selection, OOF threshold, chẩn đoán và bảng kết quả từ hai triển khai cũ vào Notebook 03 và module Q6. Codex cũng chạy kiểm tra trên Cleaning V2 và ghi kết quả kỹ thuật trong `docs/Q6_FINAL_QA.md`.
 - Phần kết luận và reflection học thuật do nhóm tự viết sau khi kiểm chứng theo quy định môn học.
 - Trong lượt hoàn thiện PR #29, Codex rà soát logic, bổ sung biểu đồ và bảng bằng chứng từ kết quả sẵn có, viết ba test hồi quy Q6 và đối chiếu lần chạy kernel sạch trước/sau.
+
+## 18. Hoàn thiện trình bày và tái lập
+
+- Codex hỗ trợ trực tiếp chỉnh cấu trúc, mạch kể, diễn giải dựa trên kết quả hiện có, nhãn biểu đồ và README. Codex thêm phần đọc báo cáo Cleaning V2 ở Notebook 01, tách các ô dài ở Q5 và giải thích thêm chỉ số Q6.
+- Codex hỗ trợ tái tạo dữ liệu, chạy notebook độc lập, đối chiếu đầu ra và rà soát tệp. Nhóm cần tự kiểm chứng và chuẩn bị nội dung học thuật dùng trong bài nộp theo quy định môn học.
