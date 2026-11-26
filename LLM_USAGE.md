@@ -171,3 +171,4 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 - Codex hỗ trợ biên tập lời mở đầu, mục Đặt vấn đề, hệ thống đề mục 6.1–6.9 và thuật ngữ tiếng Việt; giữ nguyên thứ tự và nội dung mã phân tích Q6. README được đồng bộ với câu hỏi nghiên cứu và phạm vi phân loại hồi cứu.
 - Động cơ thực tiễn về việc ưu tiên hồ sơ thiếu điểm độ phổ biến là tình huống giả định do LLM đề xuất. Phạm Anh Tuấn cần tự xác nhận nhu cầu, đối tượng sử dụng và nội dung học thuật này trước khi nộp; không trình bày đề xuất chưa được xác nhận như phần tự viết của sinh viên.
 - Mọi diễn giải và kết luận cuối cùng vẫn do người phụ trách câu hỏi tự kiểm chứng, điều chỉnh và chịu trách nhiệm theo quy định môn học.
+- Theo yêu cầu tiếp theo của nhóm, Codex dùng skill `no-ai-slop` để rà soát và rút gọn các đoạn lặp ý, lời nhắc người đọc chung chung và câu chuyển bước theo khuôn trong Markdown Notebook 03. Codex không thay đổi mã phân tích hoặc kết quả.
