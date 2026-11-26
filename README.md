@@ -21,10 +21,10 @@ Môn học yêu cầu **2 × n câu hỏi** (n = 3 thành viên → 6 câu hỏi
 | # | Câu hỏi | Người phụ trách | Loại & tiêu chí chiều sâu |
 |---|---|---|---|
 | 1 | Mức độ đầy đủ của dữ liệu ngân sách và doanh thu khác nhau thế nào theo ngôn ngữ gốc và thời kỳ phát hành, và chỉ giữ phim có đầy đủ dữ liệu tài chính làm thay đổi cơ cấu mẫu như thế nào? | Bùi Đặng Khả Tuân | Phân tích non-ML: **D3, D4, D5, D6** |
-| 2 | Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? | Nguyễn Thế Anh | Phân tích non-ML: **D2, D3, D4, D5, D6** |
+| 2 | Số lượng thể loại được gắn cho một phim có liên hệ với `popularity` trên TMDB hay không, và mối liên hệ này thay đổi thế nào giữa các giai đoạn phát hành? | Bùi Đặng Khả Tuân | Phân tích non-ML: **D2, D3, D4, D5, D6** |
 | 3 | Chênh lệch điểm đánh giá giữa các nhóm ngôn ngữ gốc có còn đáng kể khi chỉ xét phim đủ lượt bình chọn và so sánh trong cùng giai đoạn phát hành hay không? | Nguyễn Thế Anh | Phân tích non-ML: **D4, D5, D6** |
-| 4 | Thời lượng phim liên hệ với điểm đánh giá thế nào trong toàn mẫu, theo thể loại và thập niên? | Phạm Anh Tuấn | Phân tích non-ML: **D3, D4, D5, D6** |
-| 5 | Ngân sách liên hệ với doanh thu thế nào, và tỷ suất sinh lời gần đúng khác ra sao theo thể loại và thời kỳ? | Bùi Đặng Khả Tuân | Phân tích non-ML: **D2, D3, D4, D5, D6** |
+| 4 | Thời lượng phim liên hệ với điểm đánh giá thế nào trong toàn mẫu, theo thể loại và thập niên? | Nguyễn Thế Anh | Phân tích non-ML: **D3, D4, D5, D6** |
+| 5 | Ngân sách liên hệ với doanh thu thế nào, và tỷ suất sinh lời gần đúng khác ra sao theo thể loại và thời kỳ? | Phạm Anh Tuấn | Phân tích non-ML: **D2, D3, D4, D5, D6** |
 | 6 | Các đặc trưng của phim có giúp nhận diện và xếp hạng những phim có độ phổ biến cao trên TMDB tốt hơn các mô hình cơ sở hay không? | Phạm Anh Tuấn | Học máy, mục 4.3; Notebook 03 |
 
 ## Dữ liệu

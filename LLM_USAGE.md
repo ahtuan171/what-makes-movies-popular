@@ -100,9 +100,9 @@ Với phần phân tích, câu trả lời hoặc phản tư do AI trực tiếp
 
 | Người phụ trách | Nội dung cần xác nhận trước khi nộp |
 |---|---|
-| **Bùi Đặng Khả Tuân · Q1, Q5** | Tự kiểm tra bốn trạng thái tài chính, sự khác nhau giữa độ bao phủ và tỷ trọng, và đúng tập ID bàn giao cho Q5. Xác nhận đâu là phần mình làm trong Cleaning V2. Tự giải thích approximate ROI, biến đổi log, bootstrap, OLS, độ nhạy và giới hạn của mẫu tài chính. |
-| **Nguyễn Thế Anh · Q2, Q3** | Tự kiểm tra parser thể loại, mẫu Q2, cách dùng Spearman và bootstrap, ngưỡng phiếu và các CI so với English ở Q3. Xác nhận phần mã, hình, diễn giải mình đã tự thực hiện và chỉnh phản tư theo những việc thực tế. |
-| **Phạm Anh Tuấn · Q4, Q6** | Xác nhận phương pháp Q4 đang dùng và phần hồi quy thuộc lịch sử. Tự kiểm tra CV theo năm, đầu vào dễ gây leakage, pipeline, AP và ngưỡng OOF. Xác nhận đối tượng sử dụng Q6 và giới hạn của cohort 2018–2023 trong kết luận và phản tư. |
+| **Bùi Đặng Khả Tuân · Q1, Q2** | Tự kiểm tra bốn trạng thái tài chính, độ bao phủ và tỷ trọng ở Q1; parser thể loại, mẫu Q2, Spearman, bootstrap và cách gộp số nhãn. Xác nhận phần mã, hình, diễn giải và phản tư theo những việc thực tế đã làm. |
+| **Nguyễn Thế Anh · Q3, Q4** | Tự kiểm tra ngưỡng phiếu và các CI so với English ở Q3; mẫu thời lượng, Spearman, phân tích theo thể loại và thời kỳ, cùng kiểm tra độ vững ở Q4. Xác nhận phần hồi quy Q4 thuộc lịch sử nếu có nêu trong phản tư. |
+| **Phạm Anh Tuấn · Q5, Q6** | Tự giải thích mẫu tài chính, tỷ suất sinh lời gần đúng, biến đổi log, bootstrap, OLS và độ nhạy ở Q5. Tự kiểm tra CV theo năm, đầu vào dễ gây rò rỉ dữ liệu, pipeline, AP và ngưỡng OOF ở Q6; xác nhận giới hạn của nhóm phim 2018–2023. |
 | **Cả nhóm** | Bổ sung tên công cụ hoặc người chạy cho các mục nguồn cũ còn thiếu khi có bằng chứng. Đối chiếu các phần nhận hỗ trợ trực tiếp với Section 6, tự thực hiện phần phân tích, câu trả lời và phản tư dùng để nộp, đồng thời trao đổi với giảng viên về trường hợp còn chưa rõ. Khi ghi nhận tự kiểm chứng, nêu tệp, phiên bản, dữ liệu và phần đã kiểm tra. |
 
 Báo cáo PR #36 ghi ba thành viên đã xác nhận phần phản tư mang tên mình ngày 26/11/2026. Khi tự chạy hoặc đối chiếu phân tích, mỗi người ghi riêng phần mình đã kiểm tra. [Ghi nhận ngày xác nhận](https://github.com/ahtuan171/what-makes-movies-popular/blob/982512b/docs/PR36_FIX_VERIFICATION.md#L14)
