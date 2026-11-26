@@ -67,5 +67,3 @@ Ngoài các câu hỏi nghiên cứu, ChatGPT, Codex và LLM chưa rõ tên hỗ
 Các bảng trên mô tả hỗ trợ và cách kết quả xuất hiện trong đồ án theo lịch sử Git; chưa xác định đầy đủ phần từng sinh viên tự thực hiện, sửa hoặc kiểm chứng. Các lượt chạy do AI thực hiện không phải bằng chứng sinh viên tự chạy. Một số ghi nhận cũ chưa rõ tên công cụ hoặc người thực hiện.
 
 Theo phân công cuối, Bùi Đặng Khả Tuân phụ trách Q1–Q2, Nguyễn Thế Anh phụ trách Q3–Q4, Phạm Anh Tuấn phụ trách Q5–Q6. Mỗi người cần bổ sung cách mình thực sự sử dụng hoặc điều chỉnh kết quả AI, tự viết phân tích, câu trả lời và phản tư, đồng thời giải thích được bài nộp. Những phần AI trực tiếp triển khai hoặc viết cần được đối chiếu với mục 6 và trao đổi với giảng viên nếu chưa rõ phạm vi cho phép; khai báo hoặc chạy lại không tự chứng minh tuân thủ.
-
-[Báo cáo lịch sử](https://github.com/ahtuan171/what-makes-movies-popular/blob/982512b/docs/PR36_FIX_VERIFICATION.md#L14) ghi ba thành viên xác nhận phản tư ngày 26/11/2026; điều này không xác nhận các tuyên bố cụ thể trong bản hiện tại hoặc các sửa đổi sau đó.
