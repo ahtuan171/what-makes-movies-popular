@@ -96,6 +96,8 @@ Với phần phân tích, câu trả lời hoặc phản tư do AI trực tiếp
 
 | Codex | Rà cuối PR #36 theo `main` mới nhất và đối chiếu Notebook 01–03. | Trực tiếp biên tập Markdown Notebook 01, chuẩn hóa khối thông tin Q1–Q5, bỏ đánh số mục tổng kết Notebook 03 và sửa README; dùng `no-ai-slop` chọn lọc. Đối chiếu mã, đầu ra đã lưu, kết quả làm sạch và kiểm thử. | Không sửa ô mã, đầu ra phân tích hoặc phản tư cá nhân. Các điểm cần chủ câu hỏi tự đối chiếu được [báo trên PR #36](https://github.com/ahtuan171/what-makes-movies-popular/pull/36#issuecomment-7194032841). | **Cần thành viên xác nhận** nội dung nộp và phản tư thuộc phần việc của mình. |
 
+| Codex | Rà phần phản tư cá nhân trong README theo phân công Q1–Q6 cuối và đề bài. | Đối chiếu phản tư với README, Notebook 02/03 và nhật ký; chỉ sửa nhãn trình bày và cú pháp Markdown, cập nhật mô tả PR, nêu lỗi thực tế và câu hỏi gợi ý cho người đứng tên. | [Nhận xét trên PR #36](https://github.com/ahtuan171/what-makes-movies-popular/pull/36#issuecomment-7194717456); không viết lại lời kể cá nhân hoặc xác nhận thay sinh viên. | **Cần từng thành viên tự sửa và xác nhận** phản tư cùng các tuyên bố về phần tự thực hiện. |
+
 ## 7. Kiểm chứng của thành viên và trách nhiệm học thuật
 
 | Người phụ trách | Nội dung cần xác nhận trước khi nộp |
