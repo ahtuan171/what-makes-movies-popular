@@ -148,3 +148,5 @@ Codex hỗ trợ kiểm tra phụ thuộc, xóa notebook phát triển và báo 
 
 - Ở lượt tích hợp cuối, nhóm yêu cầu Codex chuẩn hóa trình bày, gộp các ô liên quan và chuyển Q1–Q3 vào Notebook 02 trên nền `main`. Codex giữ các kết luận của sinh viên, bỏ lặp khoảng cách độ bao phủ Anh so với các ngôn ngữ còn lại trong bảng kiểm tra độ vững, và giữ phép so sánh Cramér’s V giữa các cách gộp.
 - Codex chạy toàn bộ notebook tích hợp từ kernel sạch, kiểm tra ID mẫu Q5, đối chiếu bảng kết quả và xem các hình đã lưu. Nhóm cần tự xác nhận đối tượng sử dụng và quyết định mà mỗi câu hỏi hỗ trợ, nhất là Q2 và Q3.
+
+- Theo yêu cầu của nhóm, Codex rút gọn Q1 thành sáu mục, bỏ phân tích Mann–Whitney U và các bảng kiểm tra độ vững lặp lại, giữ kiểm tra cỡ ô và ba hình chính. Codex cập nhật các tham chiếu đến phạm vi Q1 trong tổng hợp và README, chạy lại Notebook 02 từ kernel sạch và đối chiếu output cùng ID mẫu. Chủ câu hỏi cần duyệt phần kết luận sau khi bỏ mệnh đề về popularity.
