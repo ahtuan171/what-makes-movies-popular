@@ -11,7 +11,7 @@ Ngày kiểm tra: 26/11/2026. Nhánh: `feat/spec-compliance-restoration`.
 | F05 | Đã sửa | Tách Q4/Q5; Pearson gần 0 được diễn giải là liên hệ tuyến tính quan sát được rất yếu, không phải tính độc lập. Notebook 01 cũng được sửa cùng nguyên tắc. |
 | F06 | Đã sửa | Phân biệt quy ước zero-to-missing với cơ chế missingness; nêu giới hạn MCAR/MAR/MNAR. |
 | F07 | Đã sửa và chạy lại | Cell hãng sản xuất loại NaN/rỗng/`Unspecified`, đếm ID duy nhất, xử lý tập rỗng và dùng nhãn biểu đồ trung tính. Kết quả mới: 9.880 hãng hợp lệ; 6.409 hãng một phim (64,87%); 190 hãng xuất hiện trong trên 20 phim. |
-| F08 | Chờ xác nhận con người | Notebook 03 đánh dấu ba đoạn reflection là bản nháp; từng thành viên phải tự chỉnh và xác nhận phần của mình. |
+| F08 | Đã xác nhận ngày 26/11/2026 | Ba thành viên đã đọc, chỉnh và xác nhận phần reflection mang tên mình; Notebook 03 đã ghi nhận trạng thái này. |
 | V01 | Đã chạy kiểm chứng local | Đã đọc rubric, chạy cleaning, unit test, smoke test và lần lượt Notebook 01–03 trên CSV local. Không có error output. GitHub CI/check vẫn nằm ngoài lần kiểm chứng local này. |
 
 ## Kết quả kiểm tra đã chạy
@@ -27,7 +27,7 @@ Ngày kiểm tra: 26/11/2026. Nhánh: `feat/spec-compliance-restoration`.
 
 ## Việc còn lại trước khi đóng review
 
-1. Ba thành viên xác nhận reflection của chính mình và đối chiếu `LLM_USAGE.md`.
+1. Trước khi nộp, đối chiếu lần cuối reflection đã xác nhận với `LLM_USAGE.md`.
 
 ## Kiểm chứng sau code review vòng 2
 
@@ -37,4 +37,4 @@ Ngày kiểm tra: 26/11/2026. Nhánh: `feat/spec-compliance-restoration`.
 - Smoke notebook: **9 PASS, 0 error**.
 - Notebook 01/02/03 chạy lại lần lượt **22/22**, **41/41**, **16/16** code cells, không có error output.
 - Quét toàn bộ source notebook không còn ký tự điều khiển ngoài newline, carriage return và tab.
-- R2-06 vẫn **PENDING** vì cần từng thành viên tự xác nhận reflection.
+- R2-06 đã **RESOLVED ngày 26/11/2026** sau khi ba thành viên xác nhận reflection mang tên mình.

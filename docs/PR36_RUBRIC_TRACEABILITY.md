@@ -42,7 +42,7 @@ Các mã D2, D3, D5 ghi cạnh Q6 chỉ là mô tả kỹ thuật bổ sung; rub
 
 ## Mục 3.5 và README
 
-Notebook 03 mục 13 có Key Findings, Limitations, Future Work và Individual Reflection. README bắt buộc chứa key findings và cách chạy theo mục 4 của đề cương; README đã liên kết tới phần tổng kết chi tiết. Phản tư cá nhân đang ở trạng thái bản nháp chờ từng thành viên xác nhận.
+Notebook 03 mục 13 có Key Findings, Limitations, Future Work và Individual Reflection. README bắt buộc chứa key findings và cách chạy theo mục 4 của đề cương; README đã liên kết tới phần tổng kết chi tiết. Ba thành viên đã xác nhận phần phản tư mang tên mình ngày 26/11/2026.
 
 ## Bằng chứng chạy
 

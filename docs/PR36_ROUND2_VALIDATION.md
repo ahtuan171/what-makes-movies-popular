@@ -9,7 +9,7 @@
 | R2-03 | **Đúng.** Cell 0/17 và bullet dẫn tới Q1 vẫn có câu vượt quá bằng chứng. | Ghi zero-to-missing là quy ước, nêu ý nghĩa từng bản ghi chưa xác minh và giữ giới hạn MAR/MNAR. |
 | R2-04 | **Đúng.** Cell 39 tính từng cột trên mẫu không thiếu riêng, không phải cùng mẫu 4.487 phim. | Ghi rõ 5.133 phim cho ngân sách, 5.424 phim cho doanh thu và mẫu complete-case 4.487 phim. |
 | R2-05 | **Đúng.** Source cell 30 chứa `U+0007` trước `pprox`. | Thay bằng LaTeX `\\approx`; quét ký tự điều khiển ở cả ba notebook. |
-| R2-06 | **Đúng, cần con người xác nhận.** | Giữ cảnh báo bản nháp; chưa bỏ cho tới khi ba thành viên tự xác nhận. |
+| R2-06 | **Đúng, đã được con người xác nhận.** | Ba thành viên xác nhận phần mang tên mình ngày 26/11/2026; Notebook 03 đã cập nhật trạng thái. |
 | R2-07 | **Đúng theo công việc thực tế.** PR #36 đã dùng Codex nhưng log dừng ở mục 23. | Bổ sung mục 24 trong `LLM_USAGE.md` với phạm vi và giới hạn đúng thực tế. |
 | V02 | **Khoảng trống bằng chứng CI, không phải lỗi runtime.** | Chạy lại local sau sửa; CI vẫn là tùy chọn, không phải yêu cầu rubric đã xác nhận. |
 
@@ -20,4 +20,4 @@
 - **PASS:** Không còn ký tự điều khiển bất thường trong source của cả ba notebook.
 - **PASS:** Cleaning hoàn tất; unit test 16/16; smoke notebook 9 PASS, 0 error.
 - **PASS:** Notebook 01 chạy 22/22 code cells, Notebook 02 chạy 41/41, Notebook 03 chạy 16/16; không có error output.
-- **PENDING:** Reflection tiếp tục ghi rõ trạng thái chưa được từng thành viên xác nhận.
+- **RESOLVED ngày 26/11/2026:** Ba thành viên đã xác nhận reflection mang tên mình.
