@@ -228,7 +228,8 @@ data/processed/*
 !data/processed/.gitkeep
 /9616 UNIQUE IMDB.csv
 
-# Local editor and QA artifacts
+# Temporary files, local editor and QA artifacts
+*.tmp
 *.swp
 *~
 /.qa/
