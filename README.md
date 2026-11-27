@@ -52,8 +52,6 @@ CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đ�
 
 ## Kết quả chính
 
-Trình bày theo thứ tự nghiên cứu chuẩn hóa Q1 – Q6:
-
 - **Q1 — Thiếu dữ liệu tài chính và thiên lệch chọn mẫu:** Việc chỉ giữ phim đủ dữ liệu tài chính để lại 4.487/9.961 phim (45,05%) và loại 54,95%. Tỷ trọng phim tiếng Anh tăng từ 72,29% lên 90,97% (+18,68 điểm phần trăm), còn giai đoạn 2020–2023 giảm từ 24,93% xuống 7,04%. Mức độ đầy đủ của dữ liệu tài chính liên hệ với nhóm ngôn ngữ (Chi-square = 1.452,30, Cramér's V = 0,382) và thời kỳ phát hành (Chi-square = 1.666,66, Cramér's V = 0,409). Dữ liệu không phân biệt được MAR với MNAR và chưa xác định hướng hoặc độ lớn sai lệch trong các ước lượng Q5.
 - **Q2 — Số lượng thể loại và mức độ phổ biến:** Trong 9.899 phim có thể loại hợp lệ, liên hệ dương rất yếu (Spearman ρ = 0,0974, CI bootstrap 95% [0,0782; 0,1167], epsilon² = 0,0110). Trung vị nhóm 1 và 2 gần như bằng nhau, còn nhóm 3 nhỉnh hơn nhóm ≥4. Sau khi loại phim trên P99, ρ = 0,0961. Các ước lượng theo thời kỳ có khoảng tin cậy riêng và chưa có kiểm định trực tiếp giữa các thập niên. Popularity đo tại một snapshot TMDB, còn số nhãn có thể phản ánh cách gắn thẻ.
 - **Q3 — Ngôn ngữ gốc và điểm đánh giá:** Mẫu chính có 8.615 phim thuộc 10 nhóm ngôn ngữ (Kruskal–Wallis H = 418,239, p = 1,75 × 10⁻⁸⁴, epsilon² = 0,0476). Phim tiếng Hàn có trung vị thấp hơn phim tiếng Anh 0,10 điểm ở mẫu có trên 0 phiếu, rồi cao hơn 0,70 điểm ở mẫu có ít nhất 20 phiếu. Đây là thay đổi quan sát được khi đổi điều kiện chọn mẫu. Mẫu mới giữ 45,33% phim Korean và 97,08% phim English trong mẫu có phiếu. Các so sánh cùng thập niên dùng khoảng tin cậy khám phá, chưa hiệu chỉnh cho nhiều phép so sánh.
@@ -113,26 +111,24 @@ Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. 
 
 ## Kết luận và hướng phát triển
 
-Các phát hiện chính, giới hạn và hướng phát triển được trình bày tại [phần tổng kết của Notebook 03](notebooks/03_ml_question.ipynb). Phản tư của từng thành viên nằm trong README bên dưới. Các hướng phát triển ưu tiên là thu thập nhiều snapshot có mốc thời gian rõ ràng, đánh giá trên một cohort chưa từng được dùng trong quá trình phát triển và bổ sung metadata có thời điểm khả dụng được xác minh.
+[Notebook 03](notebooks/03_ml_question.ipynb) tổng kết các kết quả và giới hạn của đồ án. Để đánh giá tiếp, nhóm cần thu thập nhiều snapshot có mốc thời gian rõ ràng, thử mô hình trên một nhóm phim chưa dùng trong quá trình phát triển và xác minh thời điểm từng trường metadata có thể được biết đến.
 
 ## Phản tư cá nhân
 
-> Mỗi thành viên cần tự sửa và xác nhận phần phản tư mang tên mình trước khi nộp. Các đoạn dựa trên phân công cũ và các tuyên bố về phần tự thực hiện vẫn cần đối chiếu; xem `LLM_USAGE.md`.
-
 - **Phạm Anh Tuấn (24120238 - Nhóm trưởng, phụ trách Q5, Q6, điều phối & pipeline):**
-  - *Khó khăn và cách giải quyết:* Thách thức lớn nhất là tránh rò rỉ dữ liệu (data leakage) và hiện tượng concept drift giữa dữ liệu quá khứ và giai đoạn 2018–2023 trong bài toán ML; việc đồng bộ pipeline hồi quy Q4 và phân loại Q6 đòi hỏi kiểm soát chặt chẽ cross-validation. Em đã giải quyết bằng cách chia fold thủ công theo năm phát hành với các cửa sổ thời gian mở rộng, đóng gói toàn bộ tiền xử lý vào `sklearn.pipeline.Pipeline` và viết unit test xác thực.
-  - *Bài học rút ra:* Hiểu sâu sắc rằng chia tập ngẫu nhiên (random K-Fold) rất nguy hiểm khi dữ liệu có yếu tố thời gian; nắm vững cách diễn giải sai số thực tế và tầm quan trọng của tính tái lập (reproducibility) trong làm việc nhóm qua Git.
-  - *Sử dụng LLM:* Sử dụng LLM như gia sư để rà soát kiến trúc Pipeline, kiểm tra các giả định hồi quy OLS (heteroskedasticity, VIF) và gợi ý các kỹ thuật chẩn đoán mô hình ML (Permutation Importance, Precision-Recall Curve). Mọi code và số liệu thực nghiệm đều được em tự chạy và đối chiếu trực tiếp trên kernel `movie_ds-env`.
+  - *Khó khăn và cách giải quyết:* Với bài toán ML, em cần tránh rò rỉ dữ liệu giữa các giai đoạn phát hành và kiểm tra sự thay đổi của dữ liệu theo thời gian. Em chia các fold theo năm phát hành với cửa sổ mở rộng, đưa bước tiền xử lý vào `sklearn.pipeline.Pipeline` và viết unit test để kiểm tra pipeline.
+  - *Bài học rút ra:* Chia tập ngẫu nhiên bằng K-Fold có thể cho kết quả lạc quan khi dữ liệu gắn với thời gian. Em cũng học cách xem xét sai số của mô hình và dùng Git để giữ các bước phân tích có thể tái lập.
+  - *Sử dụng LLM:* Em hỏi LLM về cấu trúc Pipeline, các giả định của hồi quy OLS (heteroskedasticity, VIF) và cách chẩn đoán mô hình bằng Permutation Importance, Precision-Recall Curve. Em chạy và đối chiếu code, số liệu trên kernel `movie_ds-env`.
 
 - **Bùi Đặng Khả Tuân (24120236 - Thành viên, phụ trách Q1, Q2, tiền xử lý & làm sạch dữ liệu):**
-  - *Khó khăn và cách giải quyết:* Đối mặt với dữ liệu tài chính bị thiếu nặng nề (gần 55%) và bị che giấu dưới dạng số 0; phân phối ngân sách và doanh thu bị lệch phải cực đoan với các bom tấn doanh thu hàng tỷ USD. Em đã vượt qua bằng cách xây dựng quy trình kiểm toán missingness chặt chẽ (Q1), tính toán Approximate ROI và sử dụng Bootstrap 95% CI cho trung vị thay vì trung bình cộng số học.
-  - *Bài học rút ra:* Nhận thức rõ ràng về nguy cơ thiên lệch chọn mẫu (selection bias) khi phân tích complete-case; học được cách sử dụng kiểm định phi tham số và kỹ thuật bootstrap để đo lường độ bất định khi dữ liệu vi phạm giả định phân phối chuẩn.
-  - *Sử dụng LLM:* Sử dụng LLM để giải thích các thuật toán kiểm định tính độc lập (Chi-square test, Cramér's V) và hỗ trợ debug hàm làm sạch dữ liệu đa nhãn trong `src/cleaning.py`. Em tự kiểm tra logic và đối chiếu từng bảng số dòng đầu vào/đầu ra.
+  - *Khó khăn và cách giải quyết:* Gần 55% phim không có đủ dữ liệu tài chính; một số giá trị thiếu được ghi là 0. Ngân sách và doanh thu cũng lệch phải do có những phim đạt doanh thu hàng tỷ USD. Em kiểm tra mức độ thiếu dữ liệu ở Q1, tính ROI gần đúng và dùng khoảng tin cậy bootstrap 95% cho trung vị thay vì dựa vào trung bình.
+  - *Bài học rút ra:* Chỉ phân tích phim có đủ dữ liệu tài chính có thể làm lệch mẫu. Em dùng kiểm định phi tham số và bootstrap để đánh giá độ bất định khi phân phối dữ liệu không đáp ứng giả định chuẩn.
+  - *Sử dụng LLM:* Em hỏi LLM cách đọc kết quả Chi-square và Cramér's V, rồi dùng gợi ý của LLM khi sửa hàm làm sạch dữ liệu đa nhãn trong `src/cleaning.py`. Em kiểm tra lại logic và số dòng đầu vào, đầu ra.
 
 - **Nguyễn Thế Anh (24120164 - Thành viên, phụ trách Q3, Q4, kiểm định giả thuyết thống kê):**
-  - *Khó khăn và cách giải quyết:* Xử lý đa nhãn thể loại phức tạp khi mỗi phim có thể mang từ 1 đến 6 thể loại (Q2) và chênh lệch điểm đánh giá thay đổi khi các ngôn ngữ có quy mô số lượt bình chọn rất khác nhau (Q3). Em đã vượt qua bằng cách phân tầng theo thập niên, dùng Kruskal–Wallis kèm epsilon², bootstrap CI khám phá chưa hiệu chỉnh và phân tích độ nhạy ở các ngưỡng trên 0, ít nhất 20 và ít nhất 100 phiếu.
-  - *Bài học rút ra:* Hiểu được vai trò của phân tầng theo biến quan sát và nguy cơ participation bias khi các nhóm có cỡ mẫu hoặc mức độ quan tâm rất khác nhau. Sự đổi dấu khi thay ngưỡng chọn mẫu không tự chứng minh Simpson's paradox hoặc cho thấy đã kiểm soát hết biến gây nhiễu.
-  - *Sử dụng LLM:* Sử dụng LLM để tra cứu cú pháp và cách diễn giải các chỉ số kích thước hiệu ứng (epsilon-squared $\epsilon^2$, rank-biserial), cũng như tinh chỉnh cách trình bày biểu đồ violin và boxplot trên Seaborn. Mọi kết quả kiểm định đều được em tự chạy kiểm chứng trực tiếp bằng thư viện SciPy.
+  - *Khó khăn và cách giải quyết:* Mỗi phim có thể mang từ 1 đến 6 thể loại (Q2), còn số lượt bình chọn khác nhau nhiều giữa các nhóm ngôn ngữ (Q3). Em phân tầng theo thập niên, dùng Kruskal–Wallis kèm epsilon² và khoảng tin cậy bootstrap chưa hiệu chỉnh. Với Q3, em kiểm tra thêm các ngưỡng trên 0, ít nhất 20 và ít nhất 100 phiếu.
+  - *Bài học rút ra:* Phân tầng giúp em thấy kết quả thay đổi khi so sánh các nhóm có cỡ mẫu và số lượt bình chọn khác nhau. Việc chênh lệch đổi dấu khi thay ngưỡng phiếu chưa đủ để kết luận có Simpson's paradox hay đã kiểm soát hết biến gây nhiễu.
+  - *Sử dụng LLM:* Em tra cứu cú pháp và cách diễn giải epsilon-squared $\epsilon^2$, rank-biserial, cùng cách trình bày biểu đồ violin và boxplot trong Seaborn. Em chạy lại các kiểm định bằng SciPy để đối chiếu kết quả.
 
 ## Liêm chính học thuật và việc sử dụng LLM
 
