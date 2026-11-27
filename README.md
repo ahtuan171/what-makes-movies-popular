@@ -38,7 +38,7 @@ Theo mục 5 của đề bài, mỗi thành viên trình bày hai câu mình ph�
 - Giấy phép hiển thị trên Kaggle: **CC BY-NC-SA 4.0** (chỉ dùng phi thương mại; áp dụng yêu cầu ghi nguồn và chia sẻ tương tự)
 - Tệp cục bộ: `9616 UNIQUE IMDB.csv` (tên tệp gây nhầm lẫn: dữ liệu đến từ TMDB chứ không phải IMDb, và có 9.961 `id` phim khác nhau chứ không phải 9.616)
 
-Nguồn gốc, giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](DATA_SOURCES.md). Trong các mục Kaggle đã kiểm tra, chưa tìm thấy notebook công khai liên quan; kết luận này không bao quát mọi nơi có thể đăng phân tích. Phương thức thu thập và thời điểm ghi nhận từng trường chưa được xác minh.
+Nguồn gốc, giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](https://github.com/ahtuan171/what-makes-movies-popular/blob/850a86f39561c0e8b3373b8b60e8f8170d7597db/DATA_SOURCES.md). Trong các mục Kaggle đã kiểm tra, chưa tìm thấy notebook công khai liên quan; kết luận này không bao quát mọi nơi có thể đăng phân tích. Phương thức thu thập và thời điểm ghi nhận từng trường chưa được xác minh.
 
 ### Quy trình và đơn vị phân tích
 
@@ -66,28 +66,23 @@ Trình bày theo thứ tự nghiên cứu chuẩn hóa Q1 – Q6:
 ```
 what-makes-movies-popular/
 ├── README.md
-├── DATA_SOURCES.md
-├── LLM_USAGE.md
-├── Project-Description.pdf
-├── LICENSE
 ├── environment.yml
-├── 00_environment_smoke_test.ipynb
+├── LLM_USAGE.md
 ├── data/
-│   ├── raw/                     # CSV tải về
-│   └── processed/               # đầu ra sau tiền xử lý
-├── notebooks/
-│   ├── 01_collection_exploration.ipynb
-│   ├── 02_analysis.ipynb        # Q1–Q5
-│   └── 03_ml_question.ipynb     # Q6
+│   ├── raw/
+│   └── processed/
 ├── src/
-└── tests/
+└── notebooks/
+    ├── 01_collection_exploration.ipynb
+    ├── 02_analysis.ipynb
+    └── 03_ml_question.ipynb
 ```
 
 ## Cách chạy
 
 1. **Clone kho mã nguồn**
    ```bash
-   git clone https://github.com/ahtuan171/what-makes-movies-popular.git
+   git clone --branch submission/final-project https://github.com/ahtuan171/what-makes-movies-popular.git
    cd what-makes-movies-popular
    ```
 2. **Tạo và kích hoạt môi trường** (tên môi trường là `movie_ds-env`, gồm Python 3.15.0, JupyterLab, IPyKernel, NumPy, pandas, SciPy, scikit-learn, Matplotlib và Seaborn với phiên bản cố định trong `environment.yml`)
@@ -99,8 +94,8 @@ what-makes-movies-popular/
    ```bash
    python -m ipykernel install --user --name movie_ds-env --display-name "Python (movie_ds-env)"
    ```
-4. **Kiểm tra môi trường.** Chạy `jupyter lab`, mở `00_environment_smoke_test.ipynb`, chọn kernel thuộc `movie_ds-env` rồi chọn **Kernel → Restart Kernel and Run All Cells**. Cả 9 mục phải có `✅ PASS` và không có `⚠️`. Nếu sửa phiên bản trong `environment.yml`, nhớ cập nhật phiên bản mong đợi trong notebook này.
-5. **Tải dữ liệu.** Các tệp dữ liệu lớn và *không* được commit (xem `.gitignore`). Tải tệp CSV từ [trang Kaggle](https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb) và đặt vào `data/raw/` (tên tệp: `9616 UNIQUE IMDB.csv`).
+4. **Mở JupyterLab.** Chạy `jupyter lab` trong môi trường `movie_ds-env`.
+5. **Tải dữ liệu.** Để tệp CSV và các đầu ra tiền xử lý ở máy cục bộ. Khi commit, chỉ stage tệp cần nộp. Tải tệp CSV từ [trang Kaggle](https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb) và đặt vào `data/raw/` (tên tệp: `9616 UNIQUE IMDB.csv`).
 6. **Sinh dữ liệu đã làm sạch.** Sau khi kích hoạt môi trường và tải CSV, chạy từ thư mục repo:
    ```bash
    python src/cleaning.py
@@ -111,7 +106,6 @@ what-makes-movies-popular/
    - `cleaning_report.json`: số dòng đầu vào/đầu ra, số dòng trùng và số giá trị thiếu theo cột ở cấp phim.
    
 7. **Chạy theo thứ tự 01 → 02 → 03** để theo dõi luồng phân tích. Chọn kernel `movie_ds-env` và dùng **Restart Kernel and Run All Cells** cho từng notebook. Notebook 01 đọc CSV gốc và ghi lại quá trình tiền xử lý. Notebook 02 và 03 chạy độc lập từ `movies.csv`.
-8. **Chạy kiểm thử** từ thư mục gốc bằng `python -m unittest discover -s tests -q`.
 
 ## Giới hạn
 
@@ -146,5 +140,34 @@ Các phát hiện chính, giới hạn và hướng phát triển được trìn
 
 ## Giấy phép và ghi nguồn
 
-- Mã nguồn và tài liệu của dự án: [Giấy phép MIT](LICENSE).
-- Dữ liệu: © những người tạo ra nó. Bộ dữ liệu được hiển thị trên Kaggle theo giấy phép CC BY-NC-SA 4.0 và được khai báo là đến từ TMDB; nhóm chỉ dùng cho mục đích giáo dục, phi thương mại. Sản phẩm này sử dụng dữ liệu TMDB do người đăng bộ dữ liệu khai báo nhưng không được TMDB bảo trợ hay chứng nhận. Xem [DATA_SOURCES.md](DATA_SOURCES.md) để biết chi tiết và các lưu ý.
+- Mã nguồn và tài liệu của dự án: Giấy phép MIT bên dưới.
+- Dữ liệu: © những người tạo ra nó. Bộ dữ liệu được hiển thị trên Kaggle theo giấy phép CC BY-NC-SA 4.0 và được khai báo là đến từ TMDB; nhóm chỉ dùng cho mục đích giáo dục, phi thương mại. Sản phẩm này sử dụng dữ liệu TMDB do người đăng bộ dữ liệu khai báo nhưng không được TMDB bảo trợ hay chứng nhận. Xem [DATA_SOURCES.md](https://github.com/ahtuan171/what-makes-movies-popular/blob/850a86f39561c0e8b3373b8b60e8f8170d7597db/DATA_SOURCES.md) để biết chi tiết và các lưu ý.
+
+<details>
+<summary>Toàn văn giấy phép MIT</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 Ah Tuấn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>

@@ -2,7 +2,7 @@
 
 ## 1. Giới thiệu
 
-Đồ án **What Makes Movies Popular?** – CSC17104, Programming for Data Science. Theo [mục 6 của đề bài](Project-Description.pdf#page=5), LLM được dùng như gia sư; sinh viên phải tự viết phân tích, câu trả lời và phản tư. Nhật ký ghi công cụ, yêu cầu và cách sử dụng kết quả, kể cả những lần AI trực tiếp sửa mã hoặc văn bản.
+Đồ án **What Makes Movies Popular?** – CSC17104, Programming for Data Science. Theo [mục 6 của đề bài](https://github.com/ahtuan171/what-makes-movies-popular/blob/850a86f39561c0e8b3373b8b60e8f8170d7597db/Project-Description.pdf#page=5), LLM được dùng như gia sư; sinh viên phải tự viết phân tích, câu trả lời và phản tư. Nhật ký ghi công cụ, yêu cầu và cách sử dụng kết quả, kể cả những lần AI trực tiếp sửa mã hoặc văn bản.
 
 Các công cụ được ghi nhận gồm ChatGPT, Codex, GitHub Copilot và một số LLM chưa xác định tên trong nhật ký cũ. Codex cũng tham khảo ví dụ văn phong từ một cuộc trao đổi về tài liệu khác với Gemini, không có bằng chứng Gemini trực tiếp sửa đồ án. Tên Q1–Q6 theo phân công cuối; phân công này không xác định tác giả của các phiên bản trước.
 
