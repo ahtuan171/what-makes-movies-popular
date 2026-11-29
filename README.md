@@ -46,9 +46,9 @@ CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đ�
 
 | Notebook | Vai trò |
 |---|---|
-| [01 · Nguồn và chất lượng dữ liệu](notebooks/01_collection_exploration.ipynb) | Kiểm tra CSV gốc và giải thích các bước tiền xử lý |
-| [02 · Phân tích Q1–Q5](notebooks/02_analysis.ipynb) | Phân tích độ bao phủ, độ phổ biến, điểm đánh giá và tài chính |
-| [03 · Học máy Q6 và tổng kết đồ án](notebooks/03_ml_question.ipynb) | Phân loại hồi cứu và tổng kết Q1–Q6 |
+| [01 · Nguồn và chất lượng dữ liệu] | Kiểm tra CSV gốc và giải thích các bước tiền xử lý |
+| [02 · Phân tích Q1–Q5] | Phân tích độ bao phủ, độ phổ biến, điểm đánh giá và tài chính |
+| [03 · Học máy Q6 và tổng kết đồ án] | Phân loại hồi cứu và tổng kết Q1–Q6 |
 
 ## Kết quả chính
 
@@ -57,7 +57,7 @@ CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đ�
 - **Q3 — Ngôn ngữ gốc và điểm đánh giá:** Mẫu chính có 8.615 phim thuộc 10 nhóm ngôn ngữ (Kruskal–Wallis H = 418,239, p = 1,75 × 10⁻⁸⁴, epsilon² = 0,0476). Phim tiếng Hàn có trung vị thấp hơn phim tiếng Anh 0,10 điểm ở mẫu có trên 0 phiếu, rồi cao hơn 0,70 điểm ở mẫu có ít nhất 20 phiếu. Đây là thay đổi quan sát được khi đổi điều kiện chọn mẫu. Mẫu mới giữ 45,33% phim Korean và 97,08% phim English trong mẫu có phiếu. Các so sánh cùng thập niên dùng khoảng tin cậy khám phá, chưa hiệu chỉnh cho nhiều phép so sánh.
 - **Q4 — Thời lượng phim và điểm đánh giá:** Trên 9.665 phim, Spearman ρ = 0,3007 (CI bootstrap 95% [0,2823; 0,3193]). Trung vị điểm theo nhóm thời lượng không tăng đều. Hệ số theo thể loại và thập niên khác nhau; ba kịch bản chọn mẫu vẫn cho liên hệ dương. Đây là liên hệ quan sát được, không phải tác động nhân quả.
 - **Q5 — Ngân sách, doanh thu và tỷ suất sinh lời gần đúng:** Trên 4.487 phim có đầy đủ dữ liệu tài chính (45,05% toàn bộ phim), Pearson log10 = 0,6407 và Spearman = 0,6748. Trung vị ROI gần đúng là 153,74%. Trung vị ROI theo thể loại và thời kỳ được trình bày cùng CI bootstrap và độ bao phủ. OLS log10 doanh thu theo log10 ngân sách, 9 biến chỉ báo thể loại và các biến chỉ báo thời kỳ có hệ số ngân sách 0,8756, R² = 0,4459 và Adjusted R² = 0,4441; mô hình đơn biến trên cùng mẫu có R² = 0,4105 và Adjusted R² = 0,4103. Bỏ 7 phim có ngân sách dưới 10.000 USD làm ROI trung bình thay đổi nhiều hơn ROI trung vị. USD là giá danh nghĩa và ROI gần đúng không phải lợi nhuận ròng.
-- **Q6 — Phân loại hồi cứu phim có độ phổ biến cao:** Random Forest với các đặc trưng mô tả và ngân sách được chọn trên tập phát triển (AP CV 0,6520). Thêm ngân sách làm AP CV của Random Forest tăng 0,0696, nhưng thí nghiệm chưa tách được giá trị ngân sách khỏi tình trạng thiếu dữ liệu. Trên nhóm phim 2018–2023, AP là 0,5556, so với 0,3953 của Dummy và 0,5148 của Logistic Regression chỉ dùng năm. Logistic Regression với các đặc trưng mô tả đạt 0,5600 trên tập kiểm tra theo thời gian. PR #29 tích hợp đóng góp từ #20 và #28, hai phiên bản đã quan sát nhóm phim này. Xem [kiểm chứng PR #29](https://github.com/ahtuan171/what-makes-movies-popular/blob/9884c3a8e90765b43b2ab3a5598c2332875e1aea/docs/Q6_FINAL_QA.md).
+- **Q6 — Phân loại hồi cứu phim có độ phổ biến cao:** Random Forest với các đặc trưng mô tả và ngân sách được chọn trên tập phát triển (AP CV 0,6520). Thêm ngân sách làm AP CV của Random Forest tăng 0,0696, nhưng thí nghiệm chưa tách được giá trị ngân sách khỏi tình trạng thiếu dữ liệu. Trên nhóm phim 2018–2023, AP là 0,5556, so với 0,3953 của Dummy và 0,5148 của Logistic Regression chỉ dùng năm. Logistic Regression với các đặc trưng mô tả đạt 0,5600 trên tập kiểm tra theo thời gian.
 
 ## Cấu trúc kho mã nguồn
 
