@@ -38,7 +38,14 @@ Theo mục 5 của đề bài, mỗi thành viên trình bày hai câu mình ph�
 - Giấy phép hiển thị trên Kaggle: **CC BY-NC-SA 4.0** (chỉ dùng phi thương mại; áp dụng yêu cầu ghi nguồn và chia sẻ tương tự)
 - Tệp cục bộ: `9616 UNIQUE IMDB.csv` (tên tệp gây nhầm lẫn: dữ liệu đến từ TMDB chứ không phải IMDb, và có 9.961 `id` phim khác nhau chứ không phải 9.616)
 
-Nguồn gốc, giấy phép và những điều chưa thể xác minh (tác giả gốc, phương pháp thu thập, thời điểm thu thập) được ghi trong [DATA_SOURCES.md](https://github.com/ahtuan171/what-makes-movies-popular/blob/850a86f39561c0e8b3373b8b60e8f8170d7597db/DATA_SOURCES.md). Trong các mục Kaggle đã kiểm tra, chưa tìm thấy notebook công khai liên quan; kết luận này không bao quát mọi nơi có thể đăng phân tích. Phương thức thu thập và thời điểm ghi nhận từng trường chưa được xác minh.
+<details>
+<summary>Thông tin nguồn dữ liệu và những điều chưa xác minh</summary>
+
+Bộ dữ liệu được phân phối trên Kaggle bởi tài khoản `tushargoel04`. Người đăng khai báo TMDB là nguồn thông tin; nhóm chưa xác minh độc lập nguồn gốc của từng trường dữ liệu hoặc danh tính tác giả gốc. Giấy phép **CC BY-NC-SA 4.0** là giấy phép hiển thị trên trang Kaggle, chưa phải xác nhận rằng người đăng có quyền cấp phép cho toàn bộ nội dung từ TMDB.
+
+Trong các mục Kaggle đã kiểm tra, nhóm chưa tìm thấy notebook công khai liên quan. Phương thức thu thập, thời điểm thu thập và thời điểm ghi nhận từng trường dữ liệu cũng chưa được xác minh. Xem [hồ sơ nguồn dữ liệu đầy đủ](https://github.com/ahtuan171/what-makes-movies-popular/blob/850a86f39561c0e8b3373b8b60e8f8170d7597db/DATA_SOURCES.md) để biết bằng chứng và phạm vi kiểm tra.
+
+</details>
 
 ### Quy trình và đơn vị phân tích
 
@@ -46,9 +53,9 @@ CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đ�
 
 | Notebook | Vai trò |
 |---|---|
-| [01 · Nguồn và chất lượng dữ liệu] | Kiểm tra CSV gốc và giải thích các bước tiền xử lý |
-| [02 · Phân tích Q1–Q5] | Phân tích độ bao phủ, độ phổ biến, điểm đánh giá và tài chính |
-| [03 · Học máy Q6 và tổng kết đồ án] | Phân loại hồi cứu và tổng kết Q1–Q6 |
+| [01 · Nguồn và chất lượng dữ liệu](notebooks/01_collection_exploration.ipynb) | Kiểm tra CSV gốc và giải thích các bước tiền xử lý |
+| [02 · Phân tích Q1–Q5](notebooks/02_analysis.ipynb) | Phân tích độ bao phủ, độ phổ biến, điểm đánh giá và tài chính |
+| [03 · Học máy Q6 và tổng kết đồ án](notebooks/03_ml_question.ipynb) | Phân loại hồi cứu và tổng kết Q1–Q6 |
 
 ## Kết quả chính
 
