@@ -1,5 +1,7 @@
 # Điều gì làm nên một bộ phim nổi tiếng? (What Makes Movies Popular?)
 
+[Kho mã nguồn trên GitHub](https://github.com/ahtuan171/what-makes-movies-popular)
+
 Đồ án cuối kỳ môn **CSC17104 – Lập trình cho Khoa học Dữ liệu**, Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (fit@hcmus).
 
 Đồ án dùng một bộ dữ liệu phim công khai để thực hành quy trình khoa học dữ liệu có thể tái lập: ghi nguồn, khám phá và làm sạch dữ liệu, đặt câu hỏi, phân tích, trực quan hoá và xây dựng mô hình học máy. Nhóm tập trung vào mối liên hệ giữa độ phổ biến, điểm đánh giá, doanh thu với thể loại, ngân sách, ngôn ngữ, thời lượng, giai đoạn phát hành và hãng sản xuất.
