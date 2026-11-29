@@ -64,6 +64,7 @@ CSV gốc gồm 83.739 dòng, 14 cột và 9.961 phim phát hành từ 1920 đ�
 ```
 what-makes-movies-popular/
 ├── README.md
+├── slides.pdf
 ├── environment.yml
 ├── LLM_USAGE.md
 ├── data/
@@ -137,7 +138,7 @@ Snapshot TMDB chứa các phim được chọn theo tiêu chí chưa xác minh. 
 ## Giấy phép và ghi nguồn
 
 - Mã nguồn và tài liệu của dự án: Giấy phép MIT bên dưới.
-- Dữ liệu: © những người tạo ra nó. Bộ dữ liệu được hiển thị trên Kaggle theo giấy phép CC BY-NC-SA 4.0 và được khai báo là đến từ TMDB; nhóm chỉ dùng cho mục đích giáo dục, phi thương mại. Sản phẩm này sử dụng dữ liệu TMDB do người đăng bộ dữ liệu khai báo nhưng không được TMDB bảo trợ hay chứng nhận. Xem [DATA_SOURCES.md](https://github.com/ahtuan171/what-makes-movies-popular/blob/850a86f39561c0e8b3373b8b60e8f8170d7597db/DATA_SOURCES.md) để biết chi tiết và các lưu ý.
+- Dữ liệu: © những người tạo ra nó. Bộ dữ liệu được hiển thị trên Kaggle theo giấy phép CC BY-NC-SA 4.0 và được khai báo là đến từ TMDB; nhóm chỉ dùng cho mục đích giáo dục, phi thương mại. Sản phẩm này sử dụng dữ liệu TMDB do người đăng bộ dữ liệu khai báo nhưng không được TMDB bảo trợ hay chứng nhận.
 
 <details>
 <summary>Toàn văn giấy phép MIT</summary>
