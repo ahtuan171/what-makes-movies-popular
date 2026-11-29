@@ -39,13 +39,13 @@ Theo mục 5 của đề bài, mỗi thành viên trình bày hai câu mình ph�
 - Tệp cục bộ: `9616 UNIQUE IMDB.csv` (tên tệp gây nhầm lẫn: dữ liệu đến từ TMDB chứ không phải IMDb, và có 9.961 `id` phim khác nhau chứ không phải 9.616)
 
 <details>
-<summary>Thông tin nguồn dữ liệu</summary>
+<summary><strong>Thông tin nguồn dữ liệu</strong> — bấm để xem hồ sơ đầy đủ</summary>
 
 **Ngày kiểm tra nguồn:** 2026-10-12
 
 **Mục đích:** Ghi nhận nguồn gốc, tác giả/người đăng, giấy phép và phương thức thu thập dữ liệu để phục vụ việc sử dụng dữ liệu có trách nhiệm và có thể truy xuất.
 
-### 1\. Thông tin nhận diện
+#### 1\. Thông tin nhận diện
 
 |Trường|Kết quả kiểm tra|Trạng thái / ghi chú|
 |-|-|-|
@@ -61,15 +61,15 @@ Theo mục 5 của đề bài, mỗi thành viên trình bày hai câu mình ph�
 |Phương thức thu thập dữ liệu|Chưa xác minh được|Chưa tìm được bằng chứng đủ tin cậy để kết luận bộ dữ liệu được tạo bằng TMDB API, web scraping, nguồn trung gian hay kết hợp nhiều nguồn. Cũng chưa xác minh được tác giả có công bố mã thu thập, endpoint API, thời điểm truy vấn hoặc quy trình làm sạch dữ liệu hay không. Vì trang Kaggle có nội dung động và thông tin chi tiết không đọc được đầy đủ trong lần kiểm tra này, kết luận chính xác là “chưa xác minh được”, không phải khẳng định chắc chắn rằng tác giả không công bố.|
 |Phiên bản / ngày thu thập dữ liệu gốc|Chưa xác minh được|Ghi lại ngày tải và phiên bản khi nhóm lấy dữ liệu thực tế.|
 
-### 2\. Đánh giá phương thức thu thập
+#### 2\. Đánh giá phương thức thu thập
 
-#### 2.1. Bằng chứng từ phần About Dataset
+##### 2.1. Bằng chứng từ phần About Dataset
 
 Phần About Dataset do người dùng cung cấp mô tả TMDB là nguồn thông tin về phim và chương trình truyền hình, liệt kê các trường như tên, ngày phát hành, thể loại, ngôn ngữ gốc, điểm đánh giá, số lượt đánh giá, độ phổ biến, tóm tắt, ngân sách, hãng sản xuất, doanh thu và thời lượng. Phần này cũng tuyên bố bộ dữ liệu có **hơn 9.500 tiêu đề duy nhất** và nêu các trường hợp sử dụng như phân tích xu hướng, hệ thống gợi ý và phân tích cảm xúc.
 
 Đây là bằng chứng rằng **mô tả của uploader tuyên bố dữ liệu có liên quan đến TMDB**; bản thân đoạn mô tả chưa đủ để xác minh độc lập nguồn gốc của từng trường dữ liệu.
 
-#### 2.2. Phần mô tả có công bố cách thu thập hay không?
+##### 2.2. Phần mô tả có công bố cách thu thập hay không?
 
 Trong đoạn About Dataset đã kiểm tra, tác giả **không nêu rõ**:
 
@@ -84,11 +84,11 @@ Tài liệu chính thức của TMDB xác nhận TMDB API là một phương th�
 
 **Kết luận:** Trong những mục đã kiểm tra (About Dataset và trạng thái Code/Public Notebook trên trang Kaggle), chưa tìm thấy công bố hoặc bằng chứng đủ để xác định phương thức thu thập dữ liệu ban đầu. Có thể ghi “phương thức thu thập chưa được công bố trong các tài liệu đã kiểm tra/chưa xác minh được”; không nên tự kết luận là API hoặc scraping.
 
-#### 2.3. Đối chiếu với tệp CSV
+##### 2.3. Đối chiếu với tệp CSV
 
 Theo xác nhận của người thực hiện, phần kiểm tra CSV đã hoàn tất và kết quả được xác nhận là đúng. Vì vậy, hồ sơ này không yêu cầu kiểm tra lại CSV. Phần cần kết luận ở đây là nguồn gốc, giấy phép và cách thu thập dữ liệu. Lưu ý rằng phần About Dataset mô tả cả phim và chương trình truyền hình, trong khi tên bộ dữ liệu nhấn mạnh “Popular Movies”; phạm vi dữ liệu được sử dụng trong dự án nên được mô tả theo CSV thực tế đã kiểm tra, không chỉ dựa vào phần giới thiệu.
 
-### 3\. Điều kiện sử dụng và ghi công
+#### 3\. Điều kiện sử dụng và ghi công
 
 Giấy phép được hiển thị cho bản phân phối trên Kaggle là **CC BY-NC-SA 4.0** (Attribution-NonCommercial-ShareAlike 4.0 International) \[6]. Theo giấy phép này, khi sử dụng/chia sẻ tài liệu trong phạm vi được cấp phép, cần ghi công phù hợp, dẫn liên kết giấy phép, nêu các thay đổi; không được sử dụng cho mục đích thương mại; và khi chia sẻ tài liệu chuyển thể thuộc phạm vi giấy phép thì phải áp dụng giấy phép tương thích theo điều kiện ShareAlike. Xem toàn văn tại [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
@@ -97,13 +97,13 @@ Giấy phép được hiển thị cho bản phân phối trên Kaggle là **CC 
 * FAQ của TMDB yêu cầu ghi nhận TMDB là nguồn dữ liệu/hình ảnh, đồng thời nêu yêu cầu hiển thị thông báo ghi công trong ứng dụng sử dụng API \[2]. Nếu áp dụng TMDB API/nội dung TMDB, hãy đối chiếu thông báo và logo theo hướng dẫn chính thức, không tự suy diễn rằng chỉ cần trích dẫn trong báo cáo là đủ.
 * Không khẳng định TMDB là tác giả hoặc chủ sở hữu của mọi trường trong tệp Kaggle nếu chưa có tài liệu xác nhận phạm vi dữ liệu và quyền sở hữu tương ứng.
 
-### 4\. Mẫu ghi công tạm thời trong báo cáo
+#### 4\. Mẫu ghi công tạm thời trong báo cáo
 
 > Bộ dữ liệu “9500+ Popular Movies TMDB” được lấy từ trang Kaggle do tài khoản `tushargoel04` đăng tải. Trường License trên Kaggle được ghi nhận là **CC BY-NC-SA 4.0**. Phần About Dataset nêu TMDB (*The Movie Database*) là nguồn dữ liệu được khai báo, nhưng chưa xác minh độc lập việc trích xuất trực tiếp, phương thức thu thập, tác giả gốc và thẩm quyền cấp phép đối với toàn bộ dữ liệu nguồn. Nguồn: [Kaggle dataset page](https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb), truy cập ngày 2026-10-12. Giấy phép được hiển thị: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Tài liệu chính thức TMDB: [Developer FAQ](https://developer.themoviedb.org/docs/faq) và [API Terms of Use](https://www.themoviedb.org/api-terms-of-use?language=en-CA).
 
 **Lưu ý:** Đây là bản ghi nhận nguồn gốc có bảo lưu đối với thông tin chưa xác minh, không phải kết luận pháp lý rằng bộ dữ liệu được phép tái phân phối hoặc sử dụng trong mọi loại dự án.
 
-### 5\. Kết luận tổng hợp
+#### 5\. Kết luận tổng hợp
 
 Dựa trên các bằng chứng đã kiểm tra và thông tin hiển thị trên trang Kaggle, có thể kết luận như sau:
 
@@ -115,7 +115,7 @@ Dựa trên các bằng chứng đã kiểm tra và thông tin hiển thị trê
 
 **Kết luận chung:** Hồ sơ đã ghi nhận được URL Kaggle, tài khoản uploader, nguồn TMDB được khai báo, giấy phép hiển thị và kết quả kiểm tra về notebook/mã công khai. Tuy nhiên, nguồn gốc trực tiếp của từng trường dữ liệu, danh tính/tư cách tác giả gốc, phương thức thu thập và thẩm quyền cấp phép đối với dữ liệu TMDB vẫn chưa được xác minh độc lập. Với thông tin hiện có, nên mô tả phương thức thu thập là “chưa xác minh được từ các tài liệu công khai đã kiểm tra”, thay vì khẳng định API hoặc scraping. Nếu dự án sẽ được công bố rộng rãi, dùng thương mại hoặc dùng dữ liệu cho AI/ML, hãy kiểm tra điều khoản TMDB hiện hành và xin xác nhận/quyền cần thiết trước khi triển khai \[2, 5].
 
-### 6\. Tài liệu tham khảo
+#### 6\. Tài liệu tham khảo
 
 \[1] Kaggle. *9500+ Popular Movies TMDB*. https://www.kaggle.com/datasets/tushargoel04/9500plus-popular-movies-tmdb (truy cập 2026-10-12).
 
@@ -131,7 +131,7 @@ Dựa trên các bằng chứng đã kiểm tra và thông tin hiển thị trê
 
 
 
-### Cleaning V2 và kiểm tra đầu ra
+#### Cleaning V2 và kiểm tra đầu ra
 
 Chạy `python src/cleaning.py` từ thư mục gốc sau khi đặt CSV vào `data/raw/`. Pipeline giữ nguyên nhãn ngôn ngữ gốc, loại 61 dòng trùng hoàn toàn và gom các nhãn thể loại/hãng hợp lệ theo ID. Danh sách nhãn được bỏ trùng và sắp xếp tất định. Nhãn trống và `Unspecified` được loại sau khi cắt khoảng trắng. Pipeline cũng chuẩn hóa khoảng trắng và xuống dòng trước khi nhận diện `Not provided` và `No Tagline`.
 
@@ -140,6 +140,8 @@ Giá trị 0 ở ngân sách, doanh thu và thời lượng được biểu di�
 `movies.csv` có 9.961 ID duy nhất, gồm 4.487 phim đủ ngân sách và doanh thu. `movies_long.csv` có 83.678 dòng và cùng tập ID. `cleaning_report.json` ghi số lượng, dữ liệu thiếu và kết quả xác thực. SHA-256 của `movies.csv` dùng để kiểm chứng Q5 và Q6 là `8cae1a889381a30b3218d753318b8e63c24a611ac666b3f18a2008b989e44d18`.
 
 </details>
+
+---
 
 ### Quy trình và đơn vị phân tích
 
